@@ -226,8 +226,19 @@ def guion(st):
             L.append(("top", txt, ["clasificación", "empatados", "adelantas"]))
         else:
             L.append(("top", "Así queda el top cinco. ¿Está tu pueblo?", ["top", "cinco", "tu"]))
-    L.append(("cta", f"Comenta tu pueblo y tu provincia para sumar votos. ¿Quién conquistará más en el episodio {letras(sig)}?", ["Comenta", "votos", "conquistará"]))
+    premio = premio_voz(st)
+    L.append(("cta", (premio + " " if premio else "") + f"Comenta tu pueblo y tu provincia para sumar votos. ¿Quién conquistará más en el episodio {letras(sig)}?",
+              ["Comenta", "votos", "conquistará"] + (["Novedad", "vídeo", "dedicado", "propio"] if premio else [])))
     return L
+
+
+def premio_voz(st):
+    """Premio de la temporada (config.json → premio): se anuncia en su episodio y se recuerda después. Sin fecha
+    final: la temporada termina cuando toda España está conquistada."""
+    pr = (st.get("config") or {}).get("premio")
+    if not pr or st["episodio"] < pr.get("desde", 10 ** 6):
+        return ""
+    return pr["voz_anuncio"] if st["episodio"] == pr["desde"] else pr.get("voz_recuerda", "")
 
 
 # ───── vídeo ─────
