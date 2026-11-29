@@ -139,6 +139,9 @@ def texto_conquista(temporada, ep):
                   if st.get("votos_pendientes") else
                   f"{st['votos_nuevos']} votos nuevos, {len(P)} pueblos en juego y el {pct} % de España ya tiene dueño.")
     pide = (f"Comenta tu pueblo y tu provincia: cada cuenta suma un voto y conquista territorio en el episodio {ep + 1}.")
+    pr = (st.get("config") or {}).get("premio")
+    if pr and ep >= pr.get("desde", 10 ** 6):
+        cuerpo += "\n\n" + (pr["texto_anuncio"] if ep == pr["desde"] else pr.get("texto_recuerda", ""))
     return f"{cab}\n\n{cuerpo}\n\n{pide}", ["#tupuebloconquistaespaña", "#españa", "#pueblos", "#mapa"]
 
 
