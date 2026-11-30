@@ -1,0 +1,99 @@
+# NIVEL OCULTO · «Render retos» (diciembre): silueta, duelo de comunidades y preguntas por niveles (2D, gratis).
+# SOLO manual y desde main (RENDER). Mismo control de calidad que el quiz (formato, sonoridad −14 LUFS, pico real,
+# silencios, planos congelados). Artefactos de 7 días. No publica nada.
+name: Render retos
+
+on:
+  workflow_dispatch:
+    inputs:
+      retos:
+        description: 'Retos y voz, separados por comas: id:voz:velocidad (p. ej. silueta-1:em_alex:1.0,duelo-1:em_alex:1.12)'
+        required: true
+      confirmar:
+        description: 'Escribe RENDER para confirmar'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  preparar:
+    if: ${{ !github.event.repository.private && github.ref == 'refs/heads/main' && inputs.confirmar == 'RENDER' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      matriz: ${{ steps.m.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - id: m
+        env:
+          RETOS: ${{ inputs.retos }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          inc = []
+          for x in os.environ["RETOS"].split(","):
+              rid, voz, vel = (x.strip().split(":") + ["em_alex", "1.12"])[:3]
+              assert re.fullmatch(r"[a-z0-9-]+", rid) and re.fullmatch(r"[a-z_]+", voz) and re.fullmatch(r"[0-9.]+", vel), x
+              assert os.path.exists(f"render3d/simula/retos/{rid}.json"), rid
+              inc.append({"reto": rid, "voz": voz, "vel": vel, "id": f"reto-{rid}-{voz}-{vel.replace('.', '')}"})
+          assert 1 <= len(inc) <= 6
+          print("matriz=" + json.dumps({"include": inc}))
+          PY
+
+  render:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.preparar.outputs.matriz) }}
+    env:
+      ID: ${{ matrix.id }}
+      RETO: retos/${{ matrix.reto }}.json
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: render3d/requirements-paquete.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-v1
+      - name: Herramientas gratuitas (ffmpeg, Inter, espeak-ng, Kokoro y PyTorch en CPU)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter espeak-ng > /dev/null
+          python -m pip install -q --upgrade pip
+          python -m pip install -q "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu \
+            || python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q --only-binary=:all: --no-binary=docopt -r render3d/requirements-paquete.txt
+      - name: Voz (Kokoro)
+        working-directory: render3d/simula
+        run: |
+          mkdir -p "$RUNNER_TEMP/voz" "$RUNNER_TEMP/out/$ID"
+          python retos.py guion "$RETO" "$RUNNER_TEMP/voz/guion.json"
+          python ../gravedad/voz.py "$RUNNER_TEMP/voz" --guion "$RUNNER_TEMP/voz/guion.json" --motor kokoro --voz "${{ matrix.voz }}" --speed "${{ matrix.vel }}"
+      - name: Fotogramas y montaje (música y efectos)
+        working-directory: render3d/simula
+        run: |
+          OUT="$RUNNER_TEMP/out/$ID"
+          python retos.py frames "$RUNNER_TEMP/voz" "$RUNNER_TEMP/frames"
+          python montaje.py retos --narracion "$RUNNER_TEMP/voz" --frames "$RUNNER_TEMP/frames" --out "$OUT/$ID.mp4"
+          rm -rf "$RUNNER_TEMP/frames"
+          python zona_segura.py "$OUT/$ID.mp4" "$OUT/$ID-zona-segura.jpg" || true
+      - name: Control de calidad
+        run: python3 tools/qc_video.py "$RUNNER_TEMP/out/$ID/$ID.mp4" --hoja "$RUNNER_TEMP/out/$ID/$ID-hoja.jpg" --resumen "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.id }}
+          path: ${{ runner.temp }}/out/${{ matrix.id }}/
+          retention-days: 7
+          if-no-files-found: error

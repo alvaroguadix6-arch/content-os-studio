@@ -1,0 +1,56 @@
+{
+ "tipo": "silueta",
+ "gancho": "¿Reconoces estas 5 provincias solo por su silueta?",
+ "sub": "Del nivel 1 al 5 · cada vez más difícil",
+ "voz_gancho": "Cinco provincias. Solo su silueta. ¿Llegas al nivel cinco?",
+ "cierre": "¿Cuántas has acertado?",
+ "cierre_sub": "Comenta tu nota y reta a alguien de tu provincia",
+ "voz_cierre": "¿Cuántas has acertado? Escríbelo en los comentarios y reta a alguien que diga que se sabe el mapa.",
+ "fuentes": [
+  "Instituto Geográfico Nacional: límites provinciales",
+  "Confederación Hidrográfica del Duero (nacimiento en Picos de Urbión, Soria)",
+  "Ayuntamientos de Teruel y Ávila"
+ ],
+ "preguntas": [
+  {
+   "provincia": "Asturias",
+   "respuesta": "Asturias",
+   "tiempo": 5,
+   "pista": null,
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Asturias!"
+  },
+  {
+   "provincia": "Madrid",
+   "respuesta": "Madrid",
+   "tiempo": 6,
+   "pista": null,
+   "voz_q": "Nivel dos. ¿Qué provincia es?",
+   "voz_a": "¡Madrid!"
+  },
+  {
+   "provincia": "Soria",
+   "respuesta": "Soria",
+   "tiempo": 7,
+   "pista": "Aquí nace el Duero",
+   "voz_q": "Nivel tres. ¿Qué provincia es?",
+   "voz_a": "¡Soria!"
+  },
+  {
+   "provincia": "Teruel",
+   "respuesta": "Teruel",
+   "tiempo": 8,
+   "pista": "La ciudad de los Amantes",
+   "voz_q": "Nivel cuatro. ¿Qué provincia es?",
+   "voz_a": "¡Teruel!"
+  },
+  {
+   "provincia": "Ávila",
+   "respuesta": "Ávila",
+   "tiempo": 9,
+   "pista": "Murallas medievales casi intactas",
+   "voz_q": "Nivel cinco. ¿Qué provincia es?",
+   "voz_a": "¡Ávila!"
+  }
+ ]
+}

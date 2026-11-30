@@ -1,0 +1,54 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Hasta qué nivel llegas?",
+ "sub": "Del 1 (fácil) al 5 (imposible)",
+ "voz_gancho": "Cinco niveles. El último es solo para expertos. ¿Hasta dónde llegas?",
+ "cierre": "¿Hasta qué nivel has llegado?",
+ "cierre_sub": "Comenta tu nivel y reta a un amigo",
+ "voz_cierre": "¿Hasta qué nivel has llegado? Comenta tu nivel y reta a un amigo.",
+ "fuentes": [
+  "Instituto Geográfico Nacional: límites provinciales"
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Madrid",
+   "respuesta": "Madrid",
+   "tiempo": 5,
+   "voz_q": "Nivel uno. ¿Qué provincia está iluminada?",
+   "voz_a": "¡Madrid!"
+  },
+  {
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Murcia",
+   "respuesta": "Murcia",
+   "tiempo": 6,
+   "voz_q": "Nivel dos. ¿Qué provincia está iluminada?",
+   "voz_a": "¡Murcia!"
+  },
+  {
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Cáceres",
+   "respuesta": "Cáceres",
+   "tiempo": 7,
+   "voz_q": "Nivel tres. ¿Qué provincia está iluminada?",
+   "voz_a": "¡Cáceres!"
+  },
+  {
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Palencia",
+   "respuesta": "Palencia",
+   "tiempo": 8,
+   "voz_q": "Nivel cuatro. ¿Qué provincia está iluminada?",
+   "voz_a": "¡Palencia!"
+  },
+  {
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "La Rioja",
+   "respuesta": "La Rioja",
+   "tiempo": 9,
+   "voz_q": "Nivel cinco. ¿Qué provincia está iluminada?",
+   "voz_a": "¡La Rioja!"
+  }
+ ]
+}
