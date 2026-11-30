@@ -240,7 +240,7 @@ class Video:
         self.tipo = self.R["tipo"]
         self.Q = self.R["preguntas"]
         self.L = {l["key"]: l for l in nar["lines"]}
-        self.duration = self.L["outro"]["end"] + 1.3
+        self.duration = self.L["outro"]["end"] + (0.7 if self.tipo == "niveles" else 1.3)   # cierre corto: bucle
         self.scenes = [(0.0, "gancho")] + [(self.L[f"q{i}"]["start"] - 0.1, f"q{i}") for i in range(1, len(self.Q) + 1)] + [(self.L["outro"]["start"] - 0.1, "outro")]
         self._cache = {}
         self.full_pr = fit(PEN, (115, 500, 965, 1140))
@@ -279,6 +279,12 @@ class Video:
                 k += 1.0
             ev += [(ar - 0.08, "shimmer", 0.45), (ar, "pop", 0.6), (ar + 0.02, "boom", 0.25 if i < len(self.Q) else 0.5)]
             ev.append((qs - 0.05, "riser", 0.18))
+            if self.tipo == "niveles" and i > 1:   # cambio de nivel con impacto; el extremo con retumbo
+                ev += [(qs - 0.1, "whoosh", 0.5), (qs + 0.12, "boom", 0.35)]
+                if i == len(self.Q):
+                    ev.append((qs, "rumble", 0.35))
+            if self.tipo == "niveles":
+                ev.append((ar + 0.25, "shimmer", 0.3))
         ev.append((self.L["outro"]["start"] - 0.1, "riser", 0.3))
         return ev
 
@@ -411,35 +417,120 @@ class Video:
         tx, ty = 540 + (cx - 540) * 0.35, 900 + (cy - 900) * 0.35   # la provincia se acerca al centro sin salirse
         return (tx - (cx - ox) * z, ty - (cy - oy) * z, k * z)
 
+    NIV = [("FÁCIL", GREEN), ("NORMAL", (130, 215, 120)), ("DIFÍCIL", YEL), ("EXPERTO", (255, 140, 60)), ("EXTREMO", RED)]
+
+    def nivel(self, i):
+        return self.NIV[min(i, len(self.NIV)) - 1] if i < len(self.Q) else self.NIV[-1]
+
+    def vecinas(self, n):
+        x0, y0, x1, y1 = bbox([n])
+        mx, my = (x1 - x0) * 0.45, (y1 - y0) * 0.45
+        out = []
+        for m in PEN:
+            a0, b0, a1, b1 = bbox([m])
+            if a1 >= x0 - mx and a0 <= x1 + mx and b1 >= y0 - my and b0 <= y1 + my:
+                out.append(m)
+        return out
+
     def f_niveles(self, im, i, t):
+        """v3: cada nivel con una vista distinta (mapa, silueta, región, pregunta, comparación), panel grande con la
+        pregunta, transición de nivel, partículas, revelado con destello y dato curioso en el panel."""
         q = self.Q[i - 1]
         qs, qe, ar, ae = self.tramos(i)
-        niv = [("FÁCIL", GREEN), ("NORMAL", (130, 215, 120)), ("DIFÍCIL", YEL), ("EXPERTO", (255, 140, 60)), ("EXTREMO", RED)][i - 1]
+        nombre, col = self.nivel(i)
         rev = t >= ar
         n = q.get("provincia")
-        # cámara: entra ampliando hacia la zona de la pregunta; en el revelado empuja un poco más
-        z = 1.0 + 0.22 * ease((t - qs) / 1.2) + (0.08 * ease((t - ar) / 0.5) if rev else 0)
-        mostrar = q.get("mostrar", True)
-        # si la provincia es la respuesta (no se muestra), la cámara no se acerca a ella hasta el revelado
-        if n and (mostrar or rev):
-            pr = self.zoom_pr(n, z if mostrar else 1.0 + 0.3 * ease((t - ar) / 0.6))
-        else:
-            ox, oy, k = self.big_pr
-            zz = 1.0 + 0.06 * ease((t - qs) / 3)
-            pr = (540 - (540 - ox) * zz, 890 - (890 - oy) * zz, k * zz)
-        im.alpha_composite(capa_mapa(PEN, pr))
-        if n and (mostrar or rev):
-            col = YEL if rev else niv[1]
-            hl_a = 1.0 if rev else 0.55 + 0.45 * math.sin((t - qs) * 4) ** 2
-            im.alpha_composite(capa_mapa([n], pr, hl=[n], hl_col=col, hl_a=hl_a, sombra=False, fill=col, borde=col))
+        vista = q.get("vista") or ("mapa" if q.get("mostrar", True) else "pregunta")
+        extremo = i == len(self.Q)
+        if extremo:   # ambiente de nivel extremo: halo rojo que late
+            a = int(60 + 40 * math.sin(t * 5))
+            v = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(v).rectangle([0, 0, W, H], outline=(255, 40, 60, a), width=120)
+            im.alpha_composite(v.filter(ImageFilter.GaussianBlur(60)))
+        particulas(im, t, col)
+        if vista == "silueta":
+            self.v_silueta(im, q, n, qs, ar, t)
+        elif vista == "region":
+            box = (110, 640, 970, 1220)
+            vec = self.vecinas(n)
+            pr = fit(vec, box)
+            u = ease((t - qs) / 0.6)
+            im.alpha_composite(_fade(self.cached(("reg", n), lambda: capa_mapa(vec, pr, fill=(40, 48, 120), borde=(110, 140, 220))), u))
+            hl_a = 1.0 if rev else 0.5 + 0.5 * math.sin((t - qs) * 4) ** 2
+            c = YEL if rev else col
+            im.alpha_composite(capa_mapa([n], pr, hl=[n], hl_col=c, hl_a=hl_a, sombra=False, fill=c, borde=c))
+        elif vista == "comparar":
+            self.v_comparar(im, q, qs, ar, t)
+        else:   # mapa (provincia iluminada) o pregunta (mapa en penumbra con «?»; la respuesta aparece al revelar)
+            mostrar = vista == "mapa"
+            z = 1.0 + 0.22 * ease((t - qs) / 1.2) + (0.08 * ease((t - ar) / 0.5) if rev else 0)
+            if n and (mostrar or rev):
+                pr = self.zoom_pr(n, z if mostrar else 1.0 + 0.3 * ease((t - ar) / 0.6))
+            else:
+                ox, oy, k = self.big_pr
+                zz = 1.0 + 0.06 * ease((t - qs) / 3)
+                pr = (540 - (540 - ox) * zz, 890 - (890 - oy) * zz, k * zz)
+            im.alpha_composite(capa_mapa(PEN, pr, alpha=1.0 if (mostrar or rev) else 0.45))
+            if n and (mostrar or rev):
+                c = YEL if rev else col
+                hl_a = 1.0 if rev else 0.55 + 0.45 * math.sin((t - qs) * 4) ** 2
+                im.alpha_composite(capa_mapa([n], pr, hl=[n], hl_col=c, hl_a=hl_a, sombra=False, fill=c, borde=c))
+            if not rev and not mostrar:
+                s = 1 + 0.08 * math.sin((t - qs) * 5)
+                glow_text(im, (540, 930), "?", font("Black", int(300 * s)), col=WHITE, glow=col, r=30, a=ease((t - qs) / 0.4))
         if rev:
             destello(im, t - ar)
-        chip(im, 540, 340, f"NIVEL {i} · {niv[0]}", bg=niv[1], sz=46, sc=back((t - qs) / 0.35))
-        titular(im, q["pregunta"], qs + 0.1, t, y=440, sz=44)
+            confeti(im, t - ar)
+        # cabecera: nivel + panel con la pregunta (o el dato curioso tras el revelado)
+        chip(im, 540, 322, f"NIVEL {i} · {nombre}", bg=col, sz=44, sc=back((t - qs) / 0.35))
+        dato = q.get("dato")
+        if rev and dato and t >= ar + 0.5:
+            panel(im, "¿SABÍAS QUE…?", dato, YEL, a=ease((t - ar - 0.5) / 0.3), sz=48)
+        else:
+            panel(im, None, q["pregunta"], col, a=ease((t - qs - 0.05) / 0.3), sz=60 if len(q["pregunta"]) < 40 else 54)
         if not rev:
             temporizador(im, 540, 1300, qe, ar - qe, t)
         else:
             chip(im, 540, 1300, q["respuesta"].upper(), sz=62, sc=back((t - ar) / 0.35))
+            if t >= ar + 0.25 and t < ar + 1.3:   # «NIVEL SUPERADO» breve
+                u = (t - ar - 0.25) / 1.05
+                glow_text(im, (540, 1218), "NIVEL SUPERADO" if not extremo else "¡NIVEL EXTREMO SUPERADO!",
+                          font("Black", 40), col=GREEN, glow=GREEN, r=10, a=min(1, u * 4, (1 - u) * 3))
+        transicion(im, i, nombre, col, t - (qs - 0.1))
+
+    def v_silueta(self, im, q, n, qs, ar, t):
+        p_sil = fit([n], (200, 640, 880, 1200))
+        if t < ar:
+            u = back((t - qs) / 0.5)
+            lay = self.cached(("sil", n), lambda: capa_mapa([n], p_sil, sil=True, sombra=False))
+            sc = 0.6 + 0.4 * u
+            if sc < 0.999:
+                lay = lay.resize((int(W * sc), int(H * sc)), Image.BILINEAR)
+                im.alpha_composite(lay, (int(540 - 540 * sc), int(920 - 920 * sc)))
+            else:
+                im.alpha_composite(lay)
+        else:   # la silueta vuela a su sitio en el mapa
+            u = ease((t - ar) / 0.9)
+            im.alpha_composite(_fade(self.cached(("big",), lambda: capa_mapa(PEN, self.big_pr)), u))
+            im.alpha_composite(capa_mapa([n], lerp_pr(p_sil, self.big_pr, u), hl=[n], fill=YEL, borde=YEL, sombra=False))
+
+    def v_comparar(self, im, q, qs, ar, t):
+        """Dos provincias a la MISMA escala (A a la izquierda, B a la derecha); al revelar, la ganadora en amarillo."""
+        A, B = q["opciones"]
+        boxA, boxB = (110, 640, 525, 1100), (555, 640, 970, 1100)
+        k = min(fit([A], boxA)[2], fit([B], boxB)[2])
+        prA, prB = fit([A], boxA, k), fit([B], boxB, k)
+        rev = t >= ar
+        u = back((t - qs) / 0.5)
+        for side, (m, pr, x) in enumerate(((A, prA, 318), (B, prB, 762))):
+            win = m == q["provincia"]
+            c = YEL if rev and win else ((70, 70, 110) if rev else (CYAN if side == 0 else (255, 150, 200)))
+            lay = self.cached(("cmp", m, rev, win), lambda m=m, pr=pr, c=c: capa_mapa([m], pr, fill=tuple(int(v * 0.55) for v in c), borde=c,
+                                                                                     hl=[m] if rev and win else None, hl_col=YEL))
+            im.alpha_composite(lay, (int((1 - min(1, u)) * (-220 if side == 0 else 220)), 0))
+            chip(im, x, 1140, m.upper(), bg=c, fg=INK if c != (70, 70, 110) else WHITE, sz=30, a=min(1, max(0, u)))
+        if not rev:
+            glow_text(im, (540, 900), "VS", font("Black", max(8, int(110 * max(0.2, min(1.2, u))))), col=YEL, glow=(255, 80, 140), r=18)
 
     def outro(self, im, t):
         o = self.L["outro"]["start"] - 0.1
@@ -449,6 +540,74 @@ class Video:
             im.alpha_composite(_fade(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)), 0.3), (0, 220))
         yb = titular(im, self.R["cierre"], o, t, y=470, sz=66)
         chip(im, 540, yb + 40, self.R["cierre_sub"], bg=YEL, fg=INK, sz=36, a=min(1, max(0, (t - o - 0.4) / 0.3)))
+
+
+def panel(im, titulo, txt, col, a=1.0, sz=60):
+    """Panel grande y legible bajo el nivel (y 370-620): texto blanco con contorno sobre fondo oscuro con borde de color."""
+    if a <= 0:
+        return
+    d = ImageDraw.Draw(im)
+    f = font("Black", sz)
+    lines = wrap(d, txt.upper(), f, 880)
+    while len(lines) > 3 and sz > 36:
+        sz -= 4
+        f = font("Black", sz)
+        lines = wrap(d, txt.upper(), f, 880)
+    th = 40 if titulo else 0
+    hgt = th + len(lines) * (sz + 8) + 40
+    y0 = 372
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dl = ImageDraw.Draw(lay)
+    dl.rounded_rectangle([60, y0, 1020, y0 + hgt], 34, fill=(12, 10, 40, int(225 * a)), outline=col + (int(255 * a),), width=5)
+    if titulo:
+        dl.text((540, y0 + 34), titulo, font=font("Black", 30), fill=col + (int(255 * a),), anchor="mm")
+    for k, ln in enumerate(lines):
+        dl.text((540, y0 + 20 + th + k * (sz + 8) + sz / 2), ln, font=f, fill=(255, 255, 255, int(255 * a)), anchor="mm",
+                stroke_width=2, stroke_fill=INK + (int(255 * a),))
+    im.alpha_composite(lay)
+
+
+_RNG = np.random.default_rng(7)
+_PX, _PY, _PV, _PS = _RNG.uniform(0, W, 46), _RNG.uniform(0, H, 46), _RNG.uniform(20, 70, 46), _RNG.uniform(2, 5, 46)
+_CA, _CV, _CC = _RNG.uniform(0, 2 * math.pi, 70), _RNG.uniform(500, 1400, 70), _RNG.integers(0, 4, 70)
+
+
+def particulas(im, t, col):
+    """Motas de luz que suben despacio (sensación de videojuego, sin distraer)."""
+    d = ImageDraw.Draw(im)
+    for x, y, v, s in zip(_PX, _PY, _PV, _PS):
+        yy = (y - v * t) % H
+        a = int(90 + 60 * math.sin(t * 2 + x))
+        d.ellipse([x - s, yy - s, x + s, yy + s], fill=col + (a,))
+
+
+def confeti(im, dt):
+    """Estallido al acertar: confeti que sale del centro y cae."""
+    if dt > 1.2:
+        return
+    d = ImageDraw.Draw(im)
+    cols = (YEL, GREEN, CYAN, (255, 120, 200))
+    for ang, v, c in zip(_CA, _CV, _CC):
+        x = 540 + math.cos(ang) * v * dt
+        y = 900 + math.sin(ang) * v * dt + 900 * dt * dt
+        s = 9 * (1 - dt / 1.2) + 2
+        d.rectangle([x - s, y - s / 2, x + s, y + s / 2], fill=cols[c] + (int(255 * (1 - dt / 1.2)),))
+
+
+def transicion(im, i, nombre, col, dt):
+    """Cambio de nivel (0,55 s): barrido diagonal del color del nivel con «NIVEL N» enorme."""
+    if dt < 0 or dt > 0.55 or i == 1:
+        return
+    u = dt / 0.55
+    x = -1400 + 3200 * ease(u)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.polygon([(x, 0), (x + 900, 0), (x + 500, H), (x - 400, H)], fill=col + (235,))
+    d.polygon([(x + 920, 0), (x + 980, 0), (x + 580, H), (x + 520, H)], fill=(255, 255, 255, 200))
+    im.alpha_composite(lay)
+    a = min(1, u * 5, (1 - u) * 4)
+    glow_text(im, (540, 860), f"NIVEL {i}", font("Black", 150), col=WHITE, glow=col, r=24, a=a)
+    glow_text(im, (540, 1000), nombre, font("Black", 70), col=INK if col != RED else WHITE, glow=WHITE, r=10, a=a)
 
 
 def destello(im, dt):
@@ -471,14 +630,48 @@ def _fade(lay, a):
 
 VIDEO = Video
 
+SERIES = {"niveles": ("RETO POR NIVELES", RED), "silueta": ("ADIVINA LA SILUETA", CYAN), "duelo": ("DUELO DE COMUNIDADES", BLUE)}
+
+
+def portada(reto, out):
+    """Portada reconocible por serie: banda con el nombre de la serie, titular enorme y el motivo de la serie."""
+    tipo = reto["tipo"]
+    serie, col = SERIES.get(tipo, ("NIVEL OCULTO", YEL))
+    im = fondo(0.0)
+    pr = fit(PEN, (60, 760, 1020, 1400))
+    if tipo == "silueta":
+        n = reto["preguntas"][0]["provincia"]
+        im.alpha_composite(capa_mapa([n], fit([n], (240, 780, 840, 1360)), sil=True, sombra=False))
+        glow_text(im, (540, 1060), "?", font("Black", 260), glow=CYAN, r=30)
+    elif tipo == "duelo":
+        q = reto["preguntas"][0]
+        im.alpha_composite(capa_mapa(q["a"]["provincias"], fit(q["a"]["provincias"], (90, 820, 520, 1300)), fill=(30, 60, 140), borde=BLUE))
+        im.alpha_composite(capa_mapa(q["b"]["provincias"], fit(q["b"]["provincias"], (560, 820, 990, 1300)), fill=(140, 40, 50), borde=RED))
+        glow_text(im, (540, 1060), "VS", font("Black", 160), col=YEL, glow=(255, 80, 140), r=22)
+    else:   # escalera de niveles sobre el mapa
+        im.alpha_composite(capa_mapa(PEN, pr, alpha=0.55))
+        for k, (nom, c) in enumerate(Video.NIV):
+            y = 1330 - k * 118
+            w = 470 + k * 70
+            chip(im, 540, y, f"{k + 1} · {nom}", bg=c, fg=INK if c != RED else WHITE, sz=40 + k * 3)
+            if k == 4:
+                glow_text(im, (540 + w / 2 + 40, y), "?", font("Black", 90), glow=RED, r=16)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 280, W, 372], fill=col)
+    d.text((540, 326), serie, font=font("Black", 50), fill=INK if col != RED and col != BLUE else WHITE, anchor="mm")
+    titular(im, reto.get("titulo_portada", reto["gancho"]), -1, 0, y=470, sz=88)
+    d.text((540, 1500), "N I V E L   O C U L T O", font=font("Bold", 30), fill=(200, 205, 255), anchor="mm")
+    im.convert("RGB").save(out, quality=93)
+
+
 
 def guion(reto):
     """Guion para la voz: gancho corto, pregunta, pausa = tiempo para responder (mín. 5 s), respuesta y cierre."""
-    g, p = [["gancho", reto["voz_gancho"]]], {"gancho": 0.1}
+    g, p = [["gancho", reto["voz_gancho"]]], {"gancho": 0.05 if reto.get("tipo") == "niveles" else 0.1}
     for i, q in enumerate(reto["preguntas"], 1):
         g += [[f"q{i}", q["voz_q"]], [f"a{i}", q["voz_a"]]]
         p[f"q{i}"] = max(3.0, float(q["tiempo"]))
-        p[f"a{i}"] = 0.55
+        p[f"a{i}"] = float(q.get("pausa_a", 0.55))
     g.append(["outro", reto["voz_cierre"]])
     p["outro"] = 0.0
     return {"guion": g, "pausas": p}
@@ -499,6 +692,9 @@ def _render(args):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "portada":
+        portada(json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3])
+        sys.exit()
     if sys.argv[1] == "guion":
         r = json.load(open(sys.argv[2], encoding="utf-8"))
         json.dump(guion(r), open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
