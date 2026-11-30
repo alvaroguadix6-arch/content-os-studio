@@ -7,9 +7,9 @@
  "cierre_sub": "Mándaselo a alguien de la otra comunidad",
  "voz_cierre": "¿Cuántos has acertado? Mándaselo a alguien de la otra comunidad y que lo intente.",
  "fuentes": [
-  "INE: superficie de las comunidades autónomas",
-  "INE: padrón municipal a 1 de enero de 2024",
-  "INE: relación de municipios por comunidad"
+  "INE, Estadística continua de población (1 de enero de 2025): Andalucía 8.663.175 y Cataluña 8.119.550 habitantes",
+  "INE: relación de municipios por comunidad (Castilla y León 2.248, Cataluña 947)",
+  "MAPA, Anuario de Estadística (superficies por comunidad, redondeadas a la centena)"
  ],
  "preguntas": [
   {
@@ -27,8 +27,8 @@
      "Valladolid",
      "Zamora"
     ],
-    "valor": 94226,
-    "texto": "94.226 km²"
+    "valor": 94200,
+    "texto": "≈94.200 km²"
    },
    "b": {
     "nombre": "Castilla-La Mancha",
@@ -39,8 +39,8 @@
      "Guadalajara",
      "Toledo"
     ],
-    "valor": 79409,
-    "texto": "79.409 km²"
+    "valor": 79400,
+    "texto": "≈79.400 km²"
    },
    "ganador": "a",
    "tiempo": 5,
@@ -62,8 +62,8 @@
      "Málaga",
      "Sevilla"
     ],
-    "valor": 8.6,
-    "texto": "8,6 M"
+    "valor": 8.7,
+    "texto": "8,7 M"
    },
    "b": {
     "nombre": "Cataluña",
@@ -73,8 +73,8 @@
      "Lleida",
      "Tarragona"
     ],
-    "valor": 8.0,
-    "texto": "8,0 M"
+    "valor": 8.1,
+    "texto": "8,1 M"
    },
    "ganador": "a",
    "tiempo": 6,
@@ -91,8 +91,8 @@
      "Teruel",
      "Zaragoza"
     ],
-    "valor": 47720,
-    "texto": "47.720 km²"
+    "valor": 47700,
+    "texto": "≈47.700 km²"
    },
    "b": {
     "nombre": "Cataluña",
@@ -102,8 +102,8 @@
      "Lleida",
      "Tarragona"
     ],
-    "valor": 32108,
-    "texto": "32.108 km²"
+    "valor": 32100,
+    "texto": "≈32.100 km²"
    },
    "ganador": "a",
    "tiempo": 6,

@@ -1,1 +1,1 @@
-silueta-1:em_alex:1.0,silueta-1:em_alex:1.18,duelo-1:em_alex:1.12,niveles-1:em_alex:1.12
+duelo-1:em_alex:1.12
