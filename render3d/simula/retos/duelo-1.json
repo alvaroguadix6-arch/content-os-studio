@@ -7,7 +7,7 @@
  "cierre_sub": "Mándaselo a alguien de la otra comunidad",
  "voz_cierre": "¿Cuántos has acertado? Mándaselo a alguien de la otra comunidad y que lo intente.",
  "fuentes": [
-  "INE, Estadística continua de población (1 de enero de 2025): Andalucía 8.663.175 y Cataluña 8.119.550 habitantes",
+  "INE, Estadística continua de población 2026 (provisional): Andalucía 8.778.051 (1-7-2026) y Cataluña ≈8,21 millones (1-4-2026)",
   "INE: relación de municipios por comunidad (Castilla y León 2.248, Cataluña 947)",
   "MAPA, Anuario de Estadística (superficies por comunidad, redondeadas a la centena)"
  ],
@@ -62,8 +62,8 @@
      "Málaga",
      "Sevilla"
     ],
-    "valor": 8.7,
-    "texto": "8,7 M"
+    "valor": 8.8,
+    "texto": "8,8 M"
    },
    "b": {
     "nombre": "Cataluña",
@@ -73,8 +73,8 @@
      "Lleida",
      "Tarragona"
     ],
-    "valor": 8.1,
-    "texto": "8,1 M"
+    "valor": 8.2,
+    "texto": "8,2 M"
    },
    "ganador": "a",
    "tiempo": 6,
