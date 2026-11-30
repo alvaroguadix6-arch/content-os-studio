@@ -131,6 +131,11 @@ def top_rows(P, slots=5):
 
 
 # ───── guion (se genera de los datos; nunca inventa votos) ─────
+def V(ep, *opciones):
+    """Variedad diaria: cada episodio usa otra forma de contar lo mismo (por número de episodio, reproducible)."""
+    return opciones[ep % len(opciones)]
+
+
 def guion(st):
     ep = st["episodio"]
     P = st["pueblos"]
@@ -160,11 +165,21 @@ def guion(st):
         L.append(("intro", f"Episodio {letras(ep)}. Hoy el mapa no se ha movido: {letras_m(len(P))} pueblos esperan tu voto.",
                   ["mapa", "voto"]))
     else:
-        L.append(("intro", f"Episodio {letras(ep)}. {letras_m(nuevos).capitalize()} voto{'s' if nuevos != 1 else ''} nuevo{'s' if nuevos != 1 else ''}" + (f" y {letras_m(len(P))} pueblos en guerra." if len(P) > 1 else "."),
-                  ["votos", "guerra"]))
+        vn = f"{letras_m(nuevos)} voto{'s' if nuevos != 1 else ''} nuevo{'s' if nuevos != 1 else ''}"
+        _e, _d = f"{st['conquistado']:.1f}".split(".")
+        pct = f"{letras(int(_e))} coma {letras(int(_d))}" if int(_d) else letras(int(_e))
+        L.append(("intro", V(ep,
+            f"Episodio {letras(ep)}. {vn.capitalize()}" + (f" y {letras_m(len(P))} pueblos en guerra." if len(P) > 1 else "."),
+            f"Episodio {letras(ep)}. Ayer llegaron {vn} y el mapa ha cambiado.",
+            f"Episodio {letras(ep)}. Ya hay {letras_m(len(P))} pueblos luchando por España, y hoy suman {vn}.",
+            f"Episodio {letras(ep)}. España ya está conquistada al {pct} por ciento. Hoy, {vn}."),
+            ["votos", "guerra", "mapa", "luchando", "conquistada"]))
     lid = P[0]
     if lid["puesto_antes"] == 1:
-        txt = f"{lid['nombre']} sigue en cabeza: {letras_m(lid['votos'])} votos y {letras_m(lid['municipios'])} municipios conquistados."
+        txt = V(ep, f"{lid['nombre']} sigue en cabeza: {letras_m(lid['votos'])} votos y {letras_m(lid['municipios'])} municipios conquistados.",
+                f"Nadie puede con {lid['nombre']}: {letras_m(lid['votos'])} votos y ya manda en {letras_m(lid['municipios'])} municipios.",
+                f"El trono sigue siendo de {lid['nombre']}, con {letras_m(lid['votos'])} votos y {letras_m(lid['municipios'])} municipios.",
+                f"{lid['nombre']} resiste arriba: {letras_m(lid['votos'])} votos y un imperio de {letras_m(lid['municipios'])} municipios.")
     elif lid["nuevo"]:
         txt = f"Y el primer líder es {lid['nombre']}, con {letras_m(lid['votos'])} votos" + (f": ya controla {letras_m(lid['municipios'])} municipios." if lid["municipios"] > 1 else ".")
     else:
@@ -194,21 +209,36 @@ def guion(st):
         s = max(rest, key=lambda p: (p["votos"] - p["votos_antes"], -p["puesto"]))
         g = s["votos"] - s["votos_antes"]
         if s["nuevo"]:
-            txt = f"Entra con fuerza {s['nombre']}: {letras(g)} votos de golpe."
+            txt = V(ep, f"Entra con fuerza {s['nombre']}: {letras(g)} votos de golpe.",
+                    f"Nuevo en el mapa: {s['nombre']} aparece con {letras(g)} votos.",
+                    f"Atención a {s['nombre']}: debuta con {letras(g)} votos.")
         elif s["puesto_antes"] and s["puesto_antes"] > s["puesto"]:
             txt = f"{s['nombre']} sube {letras(s['puesto_antes'] - s['puesto'])} puestos con {letras(g)} votos nuevos."
         else:
-            txt = f"{s['nombre']} suma {letras(g)} votos más."
+            txt = V(ep, f"{s['nombre']} suma {letras(g)} votos más.", f"{s['nombre']} no se rinde: {letras(g)} votos nuevos.",
+                    f"Empujón de {s['nombre']}: {letras(g)} votos más.", f"{s['nombre']} aprieta con {letras(g)} votos.")
         L.append(("salto", txt, [s["nombre"].split()[0], "fuerza", "sube"]))
         st["_salto"] = s["idx"]
     if st["invasiones"]:
         inv = st["invasiones"][0]
         a, d = next(p for p in P if p["idx"] == inv["atacante"]), next(p for p in P if p["idx"] == inv["defensor"])
         n = inv["municipios"]
-        L.append(("invasion", f"¡Invasión! {a['nombre']} le quita {letras(n)} municipio{'s' if n > 1 else ''} a {d['nombre']}.", ["Invasión", "quita"]))
+        cuantos = "un municipio" if n == 1 else f"{letras(n)} municipios"
+        L.append(("invasion", V(ep, f"¡Invasión! {a['nombre']} le quita {cuantos} a {d['nombre']}.",
+                                f"¡Frontera rota! {a['nombre']} le arrebata {cuantos} a {d['nombre']}.",
+                                f"¡Ataque! {d['nombre']} pierde {cuantos} a manos de {a['nombre']}."), ["Invasión", "quita", "Frontera", "Ataque", "pierde"]))
         st["_inv"] = (a["idx"], d["idx"])
-    if st["rivalidades"]:
-        r = st["rivalidades"][0]
+    # rivalidades vivas: solo si alguno de los dos ha sumado hoy (si no, se repetiría igual cada día)
+    vivas = [r for r in st["rivalidades"] if any(p["votos"] > p["votos_antes"] for p in P if p["idx"] in (r["a"], r["b"]))]
+    if len(P) >= 2 and 0 <= P[0]["votos"] - P[1]["votos"] <= 3:
+        a, b = P[0], P[1]
+        dif = a["votos"] - b["votos"]
+        L.append(("rivalidad", V(ep, f"Y arriba, duelo a muerte: {a['nombre']} contra {b['nombre']}." + (" ¡Empatados!" if dif == 0 else f" Solo {letras_m(dif)} voto{'s' if dif > 1 else ''} de diferencia."),
+                                    f"El liderato está en el aire: {b['nombre']} se queda a {letras_m(dif)} voto{'s' if dif != 1 else ''} de {a['nombre']}." if dif else f"¡Empate en cabeza entre {a['nombre']} y {b['nombre']}!"),
+                  ["duelo", "contra", "aire", "Empate", "diferencia"]))
+        st["_riv"] = (a["idx"], b["idx"])
+    elif vivas:
+        r = vivas[0]
         a, b = next(p for p in P if p["idx"] == r["a"]), next(p for p in P if p["idx"] == r["b"])
         if a["votos"] < b["votos"]:
             a, b = b, a
@@ -221,13 +251,22 @@ def guion(st):
         if grp:
             _, puesto, n, v = grp[0]
             arriba = [r[1]["nombre"] for r in top_rows(P) if r[0] == "pueblo"]
-            txt = (f"Así queda la clasificación: {' y '.join(arriba)} arriba, y {letras_m(n)} pueblos empatados a {letras_m(v)} voto{'s' if v != 1 else ''}."
-                   " ¡Un voto más y los adelantas a todos!")
+            arr = ", ".join(arriba[:-1]) + " y " + arriba[-1] if len(arriba) > 1 else (arriba[0] if arriba else "")
+            vv = f"{letras_m(v)} voto{'s' if v != 1 else ''}"
+            txt = V(ep, f"Así queda la clasificación: {arr} arriba, y {letras_m(n)} pueblos empatados a {vv}. ¡Un voto más y los adelantas a todos!",
+                    f"Arriba mandan {arr}. Detrás, {letras_m(n)} pueblos empatados a {vv}: un solo voto los desempata.",
+                    f"Top del día: {arr}. Y ojo, {letras_m(n)} pueblos empatados a {vv} esperan ese voto que los saque del montón.")
             L.append(("top", txt, ["clasificación", "empatados", "adelantas"]))
         else:
-            L.append(("top", "Así queda el top cinco. ¿Está tu pueblo?", ["top", "cinco", "tu"]))
+            L.append(("top", V(ep, "Así queda el top cinco. ¿Está tu pueblo?", "Este es el top cinco de hoy. ¿Ves el tuyo?",
+                                "Top cinco del día. ¿Tu pueblo está dentro o fuera?", "Así está la clasificación. ¿Dónde está tu pueblo?"),
+                      ["top", "cinco", "tu", "clasificación"]))
     premio = premio_voz(st)
-    L.append(("cta", (premio + " " if premio else "") + f"Comenta tu pueblo y tu provincia para sumar votos. ¿Quién conquistará más en el episodio {letras(sig)}?",
+    pide = V(ep, f"Comenta tu pueblo y tu provincia para sumar votos. ¿Quién conquistará más en el episodio {letras(sig)}?",
+             f"Escribe tu pueblo en los comentarios y mañana, en el episodio {letras(sig)}, lo verás en el mapa.",
+             f"Cada comentario es un voto. ¿Tu pueblo dará la sorpresa en el episodio {letras(sig)}?",
+             f"Defiende tu pueblo en los comentarios. Nos vemos en el episodio {letras(sig)}.")
+    L.append(("cta", (premio + " " if premio else "") + pide,
               ["Comenta", "votos", "conquistará"] + (["Novedad", "vídeo", "dedicado", "propio"] if premio else [])))
     return L
 
