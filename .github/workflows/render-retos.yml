@@ -4,11 +4,15 @@
 name: Render retos
 
 on:
+  push:                     # pruebas desde la rama de revisión (sin fusionar): lo lanza render3d/simula/retos/pedido.txt
+    branches: [retos-diciembre]
+    paths: ['render3d/simula/retos/pedido.txt']
   workflow_dispatch:
     inputs:
       retos:
         description: 'Retos y voz, separados por comas: id:voz:velocidad (p. ej. silueta-1:em_alex:1.0,duelo-1:em_alex:1.12)'
-        required: true
+        required: false
+        default: ''
       confirmar:
         description: 'Escribe RENDER para confirmar'
         required: true
@@ -18,7 +22,7 @@ permissions:
 
 jobs:
   preparar:
-    if: ${{ !github.event.repository.private && github.ref == 'refs/heads/main' && inputs.confirmar == 'RENDER' }}
+    if: ${{ !github.event.repository.private && ((github.event_name == 'push' && github.ref == 'refs/heads/retos-diciembre') || (github.ref == 'refs/heads/main' && inputs.confirmar == 'RENDER')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
@@ -31,6 +35,7 @@ jobs:
         env:
           RETOS: ${{ inputs.retos }}
         run: |
+          [ -n "$RETOS" ] || export RETOS=$(tr -d ' \n' < render3d/simula/retos/pedido.txt)
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, re
           inc = []
