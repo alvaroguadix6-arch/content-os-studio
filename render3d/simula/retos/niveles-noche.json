@@ -1,0 +1,67 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Cuántos niveles eres capaz de superar sin fallar?",
+ "sub": "5 niveles · del fácil al extremo",
+ "voz_gancho": "¿Cuántos niveles eres capaz de superar sin fallar?",
+ "cierre": "Comenta hasta qué nivel has llegado",
+ "cierre_sub": "y desde qué provincia juegas",
+ "voz_cierre": "Comenta hasta qué nivel has llegado y desde qué provincia juegas.",
+ "descripcion": "¿Cuántos niveles eres capaz de superar sin fallar? 🇪🇸\n\n5 niveles de geografía española, del fácil al extremo. El último no lo acierta cualquiera.\n\nComenta hasta qué nivel has llegado y desde qué provincia juegas 👇",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  "Basílica de la Sagrada Familia (Barcelona)",
+  "IGN: límites provinciales y superficies (Badajoz, 21.766 km², la mayor provincia)",
+  "IGN: Mulhacén, 3.479 m, techo de la España peninsular (Sierra Nevada, Granada)"
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿En qué provincia está la Sagrada Familia?",
+   "provincia": "Barcelona",
+   "mostrar": false,
+   "respuesta": "Barcelona",
+   "tiempo": 3,
+   "voz_q": "Nivel uno, fácil. ¿En qué provincia está la Sagrada Familia?",
+   "voz_a": "¡Barcelona!"
+  },
+  {
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Asturias",
+   "respuesta": "Asturias",
+   "tiempo": 3,
+   "voz_q": "Nivel dos. ¿Qué provincia está iluminada?",
+   "voz_a": "¡Asturias!"
+  },
+  {
+   "pregunta": "¿Cuál es la provincia más grande de España?",
+   "provincia": "Badajoz",
+   "mostrar": false,
+   "respuesta": "Badajoz",
+   "tiempo": 4,
+   "voz_q": "Nivel tres, difícil. ¿Cuál es la provincia más grande de España?",
+   "voz_a": "¡Badajoz! Más de veintiún mil kilómetros cuadrados."
+  },
+  {
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Palencia",
+   "respuesta": "Palencia",
+   "tiempo": 4,
+   "voz_q": "Nivel cuatro, experto. ¿Y esta?",
+   "voz_a": "¡Palencia!"
+  },
+  {
+   "pregunta": "¿En qué provincia está el pico más alto de la península?",
+   "provincia": "Granada",
+   "mostrar": false,
+   "respuesta": "Granada · Mulhacén",
+   "tiempo": 4,
+   "voz_q": "Nivel extremo. ¿En qué provincia está el pico más alto de la península?",
+   "voz_a": "¡Granada! El Mulhacén, tres mil cuatrocientos setenta y nueve metros."
+  }
+ ]
+}

@@ -94,6 +94,14 @@ jobs:
           python montaje.py retos --narracion "$RUNNER_TEMP/voz" --frames "$RUNNER_TEMP/frames" --out "$OUT/$ID.mp4"
           rm -rf "$RUNNER_TEMP/frames"
           python zona_segura.py "$OUT/$ID.mp4" "$OUT/$ID-zona-segura.jpg" || true
+      - name: Portada, descripción y hashtags
+        working-directory: render3d/simula
+        run: |
+          OUT="$RUNNER_TEMP/out/$ID"
+          SOLO=1.2 python retos.py frames "$RUNNER_TEMP/voz" "$RUNNER_TEMP/portada"
+          cp "$RUNNER_TEMP/portada/t001.2.jpg" "$OUT/$ID-portada.jpg"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); open(sys.argv[2],"w").write(r.get("descripcion","")+"\n\n"+" ".join(r.get("hashtags",[]))+"\n")' "$RETO" "$OUT/descripcion.txt"
+          cat "$OUT/descripcion.txt" >> "$GITHUB_STEP_SUMMARY"
       - name: Control de calidad
         run: python3 tools/qc_video.py "$RUNNER_TEMP/out/$ID/$ID.mp4" --hoja "$RUNNER_TEMP/out/$ID/$ID-hoja.jpg" --resumen "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

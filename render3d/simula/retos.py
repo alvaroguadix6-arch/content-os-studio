@@ -244,6 +244,7 @@ class Video:
         self.scenes = [(0.0, "gancho")] + [(self.L[f"q{i}"]["start"] - 0.1, f"q{i}") for i in range(1, len(self.Q) + 1)] + [(self.L["outro"]["start"] - 0.1, "outro")]
         self._cache = {}
         self.full_pr = fit(PEN, (115, 500, 965, 1140))
+        self.big_pr = fit(PEN, (60, 560, 1020, 1250))   # ~20 % más grande (el mapa puede rozar los bordes; los textos no)
 
     # tiempos de cada pregunta: aparece con su línea q, cuenta atrás tras la voz, revela con la línea a
     def tramos(self, i):
@@ -276,7 +277,8 @@ class Video:
                 if ar - k <= 2.2:
                     ev.append((k, "beep", 0.12))
                 k += 1.0
-            ev += [(ar - 0.08, "shimmer", 0.45), (ar, "pop", 0.55)]
+            ev += [(ar - 0.08, "shimmer", 0.45), (ar, "pop", 0.6), (ar + 0.02, "boom", 0.25 if i < len(self.Q) else 0.5)]
+            ev.append((qs - 0.05, "riser", 0.18))
         ev.append((self.L["outro"]["start"] - 0.1, "riser", 0.3))
         return ev
 
@@ -287,13 +289,13 @@ class Video:
         d.text((540, 272), "N I V E L   O C U L T O", font=font("Bold", 26), fill=(200, 205, 255), anchor="mm")
         i = self.actual(t)
         if i == 0:  # gancho (0-2 s): titular grande + adelanto de la primera pregunta
-            yb = titular(im, self.R["gancho"], 0.0, t, y=345, sz=68)
-            chip(im, 540, yb + 25, self.R["sub"], bg=(40, 38, 104), fg=WHITE, sz=32, a=min(1, max(0, (t - 0.35) / 0.3)))
             self.preview(im, t)
+            yb = titular(im, self.R["gancho"], 0.0, t, y=345, sz=68)
+            chip(im, 540, yb + 25, self.R["sub"], bg=YEL, fg=INK, sz=32, a=min(1, max(0, (t - 0.35) / 0.3)))
         elif t < self.L["outro"]["start"] - 0.1:
             getattr(self, "f_" + self.tipo)(im, i, t)
             qs, qe, ar, ae = self.tramos(i)
-            marcador(im, i - 1, len(self.Q), 1365, ar, t)
+            marcador(im, i - 1, len(self.Q), 1408, ar, t)
         else:
             self.outro(im, t)
         return self.camara(im, t).convert("RGB")
@@ -322,6 +324,8 @@ class Video:
         if self.tipo == "silueta":
             pr = fit([self.Q[0]["provincia"]], (240, 640, 840, 1240))
             im.alpha_composite(self.cached(("sil", self.Q[0]["provincia"]), lambda: capa_mapa([self.Q[0]["provincia"]], pr, sil=True, sombra=False)), (0, int((1 - u) * 60)))
+        elif self.tipo == "niveles":
+            im.alpha_composite(self.cached(("big",), lambda: capa_mapa(PEN, self.big_pr)), (0, int((1 - u) * 40)))
         else:
             im.alpha_composite(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)), (0, 90 + int((1 - u) * 60)))
 
@@ -399,28 +403,64 @@ class Video:
                 chip(im, 540, 700, ("GANA " + (A if win == "a" else B)["nombre"]).upper(), sz=40, sc=back((t - ar - 0.6) / 0.4))
 
     # ── formato 3: preguntas por niveles ──
+    def zoom_pr(self, n, z):
+        """Proyección del mapa ampliada z veces hacia la provincia n (centro de la zona segura del mapa)."""
+        ox, oy, k = self.big_pr
+        x0, y0, x1, y1 = bbox([n])
+        cx, cy = ox + (x0 + x1) / 2 * k, oy + (y0 + y1) / 2 * k
+        tx, ty = 540 + (cx - 540) * 0.35, 900 + (cy - 900) * 0.35   # la provincia se acerca al centro sin salirse
+        return (tx - (cx - ox) * z, ty - (cy - oy) * z, k * z)
+
     def f_niveles(self, im, i, t):
         q = self.Q[i - 1]
         qs, qe, ar, ae = self.tramos(i)
-        niv = [("FÁCIL", GREEN), ("NORMAL", (130, 215, 120)), ("DIFÍCIL", YEL), ("EXPERTO", (255, 140, 60)), ("IMPOSIBLE", RED)][i - 1]
-        chip(im, 540, 340, f"NIVEL {i} · {niv[0]}", bg=niv[1], sz=44, sc=back((t - qs) / 0.4))
-        titular(im, q["pregunta"], qs + 0.15, t, y=430, sz=40)
+        niv = [("FÁCIL", GREEN), ("NORMAL", (130, 215, 120)), ("DIFÍCIL", YEL), ("EXPERTO", (255, 140, 60)), ("EXTREMO", RED)][i - 1]
         rev = t >= ar
-        hl_a = 0.55 + 0.45 * math.sin((t - qs) * 4) ** 2 if not rev else 1.0
-        im.alpha_composite(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)))
-        if q.get("provincia"):
-            col = niv[1] if not rev else YEL
-            im.alpha_composite(capa_mapa([q["provincia"]], self.full_pr, hl=[q["provincia"]], hl_col=col, hl_a=hl_a, sombra=False, fill=col, borde=col))
-        if not rev:
-            temporizador(im, 540, 1255, qe, ar - qe, t)
+        n = q.get("provincia")
+        # cámara: entra ampliando hacia la zona de la pregunta; en el revelado empuja un poco más
+        z = 1.0 + 0.22 * ease((t - qs) / 1.2) + (0.08 * ease((t - ar) / 0.5) if rev else 0)
+        mostrar = q.get("mostrar", True)
+        # si la provincia es la respuesta (no se muestra), la cámara no se acerca a ella hasta el revelado
+        if n and (mostrar or rev):
+            pr = self.zoom_pr(n, z if mostrar else 1.0 + 0.3 * ease((t - ar) / 0.6))
         else:
-            chip(im, 540, 1250, q["respuesta"].upper(), sz=56, sc=back((t - ar) / 0.4))
+            ox, oy, k = self.big_pr
+            zz = 1.0 + 0.06 * ease((t - qs) / 3)
+            pr = (540 - (540 - ox) * zz, 890 - (890 - oy) * zz, k * zz)
+        im.alpha_composite(capa_mapa(PEN, pr))
+        if n and (mostrar or rev):
+            col = YEL if rev else niv[1]
+            hl_a = 1.0 if rev else 0.55 + 0.45 * math.sin((t - qs) * 4) ** 2
+            im.alpha_composite(capa_mapa([n], pr, hl=[n], hl_col=col, hl_a=hl_a, sombra=False, fill=col, borde=col))
+        if rev:
+            destello(im, t - ar)
+        chip(im, 540, 340, f"NIVEL {i} · {niv[0]}", bg=niv[1], sz=46, sc=back((t - qs) / 0.35))
+        titular(im, q["pregunta"], qs + 0.1, t, y=440, sz=44)
+        if not rev:
+            temporizador(im, 540, 1300, qe, ar - qe, t)
+        else:
+            chip(im, 540, 1300, q["respuesta"].upper(), sz=62, sc=back((t - ar) / 0.35))
 
     def outro(self, im, t):
         o = self.L["outro"]["start"] - 0.1
-        im.alpha_composite(_fade(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)), 0.3), (0, 220))
+        if self.tipo == "niveles":   # bucle: el final se parece al primer fotograma
+            im.alpha_composite(self.cached(("big",), lambda: capa_mapa(PEN, self.big_pr)))
+        else:
+            im.alpha_composite(_fade(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)), 0.3), (0, 220))
         yb = titular(im, self.R["cierre"], o, t, y=470, sz=66)
         chip(im, 540, yb + 40, self.R["cierre_sub"], bg=YEL, fg=INK, sz=36, a=min(1, max(0, (t - o - 0.4) / 0.3)))
+
+
+def destello(im, dt):
+    """Revelado con impacto: destello blanco breve y un anillo de luz que se expande."""
+    if dt < 0.35:
+        a = int(120 * (1 - dt / 0.35))
+        im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
+    if dt < 0.7:
+        r = 80 + 900 * ease(dt / 0.7)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).ellipse([540 - r, 880 - r, 540 + r, 880 + r], outline=YEL + (int(200 * (1 - dt / 0.7)),), width=14)
+        im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(4)))
 
 
 def _fade(lay, a):
@@ -434,11 +474,11 @@ VIDEO = Video
 
 def guion(reto):
     """Guion para la voz: gancho corto, pregunta, pausa = tiempo para responder (mín. 5 s), respuesta y cierre."""
-    g, p = [["gancho", reto["voz_gancho"]]], {"gancho": 0.25}
+    g, p = [["gancho", reto["voz_gancho"]]], {"gancho": 0.1}
     for i, q in enumerate(reto["preguntas"], 1):
         g += [[f"q{i}", q["voz_q"]], [f"a{i}", q["voz_a"]]]
-        p[f"q{i}"] = max(5.0, float(q["tiempo"]))
-        p[f"a{i}"] = 1.1
+        p[f"q{i}"] = max(3.0, float(q["tiempo"]))
+        p[f"a{i}"] = 0.55
     g.append(["outro", reto["voz_cierre"]])
     p["outro"] = 0.0
     return {"guion": g, "pausas": p}
