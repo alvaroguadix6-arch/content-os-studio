@@ -128,7 +128,7 @@ def glow_text(im, xy, txt, f, col=WHITE, glow=YEL, r=14, a=1.0):
 
 
 def chip(im, cx, cy, txt, bg=YEL, fg=INK, sz=40, a=1.0, sc=1.0):
-    if a <= 0:
+    if a <= 0 or sc <= 0.05:
         return
     f = font("Black", sz * sc)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -179,7 +179,7 @@ def temporizador(im, cx, cy, t0, dur, t):
     d = ImageDraw.Draw(lay)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(18, 16, 56, 235), outline=(70, 70, 140, 255), width=9)
     d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + 360 * frac, fill=(RED if urg else YEL) + (255,), width=12)
-    d.text((cx, cy + 2), str(max(n, 0)), font=font("Black", 78 * pulse), fill=WHITE, anchor="mm")
+    d.text((cx, cy + 2), str(max(n, 0)), font=font("Black", max(8, 78 * pulse)), fill=WHITE, anchor="mm")
     im.alpha_composite(lay)
 
 
@@ -365,7 +365,7 @@ class Video:
             im.alpha_composite(lay, (dx, 0))
             chip(im, x, 1110, C["nombre"].upper(), bg=(70, 70, 110) if dim else col, fg=WHITE, sz=36, a=min(1, max(0, u)))
         if not rev:
-            glow_text(im, (540, 800), "VS", font("Black", 120 * max(0.2, min(1.2, u))), col=YEL, glow=(255, 80, 140), r=20)
+            glow_text(im, (540, 800), "VS", font("Black", max(8, 120 * max(0.2, min(1.2, u)))), col=YEL, glow=(255, 80, 140), r=20)
             temporizador(im, 540, 1330, qe, ar - qe, t)
         else:  # barras con los datos verificados
             g = ease((t - ar) / 0.8)
