@@ -296,7 +296,26 @@ class Video:
             marcador(im, i - 1, len(self.Q), 1560, ar, t)
         else:
             self.outro(im, t)
-        return im.convert("RGB")
+        return self.camara(im, t).convert("RGB")
+
+    def camara(self, im, t):
+        """Movimiento continuo (evita planos congelados en la cuenta atrás): zoom lento que avanza durante cada pregunta
+        y vuelve en el revelado, más un leve balanceo. Todo dentro de la zona segura (como mucho un 4 %)."""
+        i = self.actual(t)
+        if i == 0 or t >= self.L["outro"]["start"] - 0.1:
+            z, dy = 1.0 + 0.02 * min(1.0, t / 2.0), 0.0
+        else:
+            qs, qe, ar, ae = self.tramos(i)
+            if t < ar:
+                z = 1.0 + 0.04 * ease((t - qs) / max(0.5, ar - qs))
+            else:
+                z = 1.04 - 0.04 * ease((t - ar) / 0.6)
+            dy = 6 * math.sin(t * 1.1)
+        if z <= 1.0005 and abs(dy) < 0.5:
+            return im
+        w, h = W / z, H / z
+        x0, y0 = (W - w) / 2, (H - h) / 2 + dy
+        return im.transform((W, H), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.BICUBIC)
 
     def preview(self, im, t):
         u = ease((t - 0.2) / 0.6)
