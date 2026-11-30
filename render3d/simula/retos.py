@@ -243,7 +243,7 @@ class Video:
         self.duration = self.L["outro"]["end"] + 1.3
         self.scenes = [(0.0, "gancho")] + [(self.L[f"q{i}"]["start"] - 0.1, f"q{i}") for i in range(1, len(self.Q) + 1)] + [(self.L["outro"]["start"] - 0.1, "outro")]
         self._cache = {}
-        self.full_pr = fit(PEN, (70, 520, 1010, 1300))
+        self.full_pr = fit(PEN, (115, 500, 965, 1140))
 
     # tiempos de cada pregunta: aparece con su línea q, cuenta atrás tras la voz, revela con la línea a
     def tramos(self, i):
@@ -284,16 +284,16 @@ class Video:
     def frame(self, t):
         im = fondo(t)
         d = ImageDraw.Draw(im)
-        d.text((540, 150), "N I V E L   O C U L T O", font=font("Bold", 26), fill=(200, 205, 255), anchor="mm")
+        d.text((540, 272), "N I V E L   O C U L T O", font=font("Bold", 26), fill=(200, 205, 255), anchor="mm")
         i = self.actual(t)
         if i == 0:  # gancho (0-2 s): titular grande + adelanto de la primera pregunta
-            yb = titular(im, self.R["gancho"], 0.0, t, y=300, sz=72)
+            yb = titular(im, self.R["gancho"], 0.0, t, y=345, sz=68)
             chip(im, 540, yb + 25, self.R["sub"], bg=(40, 38, 104), fg=WHITE, sz=32, a=min(1, max(0, (t - 0.35) / 0.3)))
             self.preview(im, t)
         elif t < self.L["outro"]["start"] - 0.1:
             getattr(self, "f_" + self.tipo)(im, i, t)
             qs, qe, ar, ae = self.tramos(i)
-            marcador(im, i - 1, len(self.Q), 1560, ar, t)
+            marcador(im, i - 1, len(self.Q), 1365, ar, t)
         else:
             self.outro(im, t)
         return self.camara(im, t).convert("RGB")
@@ -323,7 +323,7 @@ class Video:
             pr = fit([self.Q[0]["provincia"]], (240, 640, 840, 1240))
             im.alpha_composite(self.cached(("sil", self.Q[0]["provincia"]), lambda: capa_mapa([self.Q[0]["provincia"]], pr, sil=True, sombra=False)), (0, int((1 - u) * 60)))
         else:
-            im.alpha_composite(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)), (0, int((1 - u) * 60)))
+            im.alpha_composite(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)), (0, 90 + int((1 - u) * 60)))
 
     def cached(self, k, fn):
         if k not in self._cache:
@@ -335,8 +335,8 @@ class Video:
         q = self.Q[i - 1]
         qs, qe, ar, ae = self.tramos(i)
         n = q["provincia"]
-        titular(im, f"NIVEL {i} · ¿QUÉ PROVINCIA ES?", qs, t, y=260, sz=58)
-        p_sil = fit([n], (200, 560, 880, 1240))
+        titular(im, f"NIVEL {i} · ¿QUÉ PROVINCIA ES?", qs, t, y=335, sz=54)
+        p_sil = fit([n], (220, 500, 860, 1080))
         p_map = self.full_pr
         if t < ar:
             u = back((t - qs) / 0.5)
@@ -350,31 +350,31 @@ class Video:
             else:
                 im.alpha_composite(lay)
             if q.get("pista") and t >= qe + (q["tiempo"] * 0.5):
-                chip(im, 540, 1300, "PISTA: " + q["pista"].upper(), bg=(40, 38, 104), fg=WHITE, sz=30,
+                chip(im, 540, 1135, "PISTA: " + q["pista"].upper(), bg=(40, 38, 104), fg=WHITE, sz=30,
                      a=min(1, (t - qe - q["tiempo"] * 0.5) / 0.3))
-            temporizador(im, 540, 1420, qe, ar - qe, t)
+            temporizador(im, 540, 1255, qe, ar - qe, t)
         else:  # revelado: el mapa aparece y la silueta vuela a su sitio, en amarillo
             u = ease((t - ar) / 0.9)
             im.alpha_composite(self.cached(("full_dim",), lambda: capa_mapa(PEN, p_map, alpha=1.0)).copy() if u >= 1 else
                                _fade(self.cached(("full_dim",), lambda: capa_mapa(PEN, p_map)), u))
             pr = lerp_pr(p_sil, p_map, u)
             im.alpha_composite(capa_mapa([n], pr, hl=[n], fill=YEL, borde=YEL, sombra=False))
-            chip(im, 540, 1380, q["respuesta"].upper(), sz=56, sc=back((t - ar - 0.25) / 0.4), a=min(1, max(0, (t - ar - 0.2) / 0.2)))
+            chip(im, 540, 1250, q["respuesta"].upper(), sz=56, sc=back((t - ar - 0.25) / 0.4), a=min(1, max(0, (t - ar - 0.2) / 0.2)))
 
     # ── formato 2: duelo de comunidades (misma escala para las dos) ──
     def f_duelo(self, im, i, t):
         q = self.Q[i - 1]
         qs, qe, ar, ae = self.tramos(i)
-        titular(im, q["pregunta"], qs, t, y=250, sz=54)
+        titular(im, q["pregunta"], qs, t, y=335, sz=52)
         A, B = q["a"], q["b"]
-        boxA, boxB = (40, 560, 520, 1060), (560, 560, 1040, 1060)
+        boxA, boxB = (115, 500, 520, 890), (560, 500, 965, 890)
         kA, kB = fit(A["provincias"], boxA)[2], fit(B["provincias"], boxB)[2]
         k = min(kA, kB)  # escala común: tamaños comparables de verdad
         prA, prB = fit(A["provincias"], boxA, k), fit(B["provincias"], boxB, k)
         u = back((t - qs) / 0.5)
         rev = t >= ar
         win = q["ganador"]
-        for side, (C, pr, col, x) in enumerate(((A, prA, BLUE, 280), (B, prB, RED, 800))):
+        for side, (C, pr, col, x) in enumerate(((A, prA, BLUE, 320), (B, prB, RED, 740))):
             dim = rev and ((win == "a") != (side == 0))
             key = ("duelo", i, side, dim)
             lay = self.cached(key, lambda C=C, pr=pr, col=col, dim=dim: capa_mapa(
@@ -382,29 +382,29 @@ class Video:
                 hl=None if dim or not rev else C["provincias"], hl_col=col))
             dx = int((1 - min(1, u)) * (-200 if side == 0 else 200))
             im.alpha_composite(lay, (dx, 0))
-            chip(im, x, 1110, C["nombre"].upper(), bg=(70, 70, 110) if dim else col, fg=WHITE, sz=36, a=min(1, max(0, u)))
+            chip(im, x, 435, C["nombre"].upper(), bg=(70, 70, 110) if dim else col, fg=WHITE, sz=28, a=min(1, max(0, u)))
         if not rev:
-            glow_text(im, (540, 800), "VS", font("Black", max(8, 120 * max(0.2, min(1.2, u)))), col=YEL, glow=(255, 80, 140), r=20)
-            temporizador(im, 540, 1330, qe, ar - qe, t)
+            glow_text(im, (540, 700), "VS", font("Black", max(8, 120 * max(0.2, min(1.2, u)))), col=YEL, glow=(255, 80, 140), r=20)
+            temporizador(im, 540, 1170, qe, ar - qe, t)
         else:  # barras con los datos verificados
             g = ease((t - ar) / 0.8)
             va, vb = q["a"]["valor"], q["b"]["valor"]
             m = max(va, vb)
-            for side, (v, col, x, txt) in enumerate(((va, BLUE, 280, q["a"]["texto"]), (vb, RED, 800, q["b"]["texto"]))):
+            for side, (v, col, x, txt) in enumerate(((va, BLUE, 320, q["a"]["texto"]), (vb, RED, 740, q["b"]["texto"]))):
                 dim = (win == "a") != (side == 0)
-                h = 200 * v / m * g
-                ImageDraw.Draw(im).rounded_rectangle([x - 90, 1480 - h, x + 90, 1480], 22, fill=(80, 80, 120) if dim else col)
-                glow_text(im, (x, 1480 - h - 40), txt, font("Black", 44), glow=(col if not dim else (80, 80, 120)), r=8, a=g)
+                h = 150 * v / m * g
+                ImageDraw.Draw(im).rounded_rectangle([x - 90, 1300 - h, x + 90, 1300], 22, fill=(80, 80, 120) if dim else col)
+                glow_text(im, (x, 1300 - h - 34), txt, font("Black", 36), glow=(col if not dim else (80, 80, 120)), r=8, a=g)
             if t >= ar + 0.6:
-                chip(im, 540, 820, ("GANA " + (A if win == "a" else B)["nombre"]).upper(), sz=40, sc=back((t - ar - 0.6) / 0.4))
+                chip(im, 540, 700, ("GANA " + (A if win == "a" else B)["nombre"]).upper(), sz=40, sc=back((t - ar - 0.6) / 0.4))
 
     # ── formato 3: preguntas por niveles ──
     def f_niveles(self, im, i, t):
         q = self.Q[i - 1]
         qs, qe, ar, ae = self.tramos(i)
         niv = [("FÁCIL", GREEN), ("NORMAL", (130, 215, 120)), ("DIFÍCIL", YEL), ("EXPERTO", (255, 140, 60)), ("IMPOSIBLE", RED)][i - 1]
-        chip(im, 540, 250, f"NIVEL {i} · {niv[0]}", bg=niv[1], sz=50, sc=back((t - qs) / 0.4))
-        titular(im, q["pregunta"], qs + 0.15, t, y=360, sz=46)
+        chip(im, 540, 340, f"NIVEL {i} · {niv[0]}", bg=niv[1], sz=44, sc=back((t - qs) / 0.4))
+        titular(im, q["pregunta"], qs + 0.15, t, y=430, sz=40)
         rev = t >= ar
         hl_a = 0.55 + 0.45 * math.sin((t - qs) * 4) ** 2 if not rev else 1.0
         im.alpha_composite(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)))
@@ -412,14 +412,14 @@ class Video:
             col = niv[1] if not rev else YEL
             im.alpha_composite(capa_mapa([q["provincia"]], self.full_pr, hl=[q["provincia"]], hl_col=col, hl_a=hl_a, sombra=False, fill=col, borde=col))
         if not rev:
-            temporizador(im, 540, 1420, qe, ar - qe, t)
+            temporizador(im, 540, 1255, qe, ar - qe, t)
         else:
-            chip(im, 540, 1400, q["respuesta"].upper(), sz=56, sc=back((t - ar) / 0.4))
+            chip(im, 540, 1250, q["respuesta"].upper(), sz=56, sc=back((t - ar) / 0.4))
 
     def outro(self, im, t):
         o = self.L["outro"]["start"] - 0.1
         im.alpha_composite(_fade(self.cached(("full",), lambda: capa_mapa(PEN, self.full_pr)), 0.3), (0, 220))
-        yb = titular(im, self.R["cierre"], o, t, y=420, sz=70)
+        yb = titular(im, self.R["cierre"], o, t, y=470, sz=66)
         chip(im, 540, yb + 40, self.R["cierre_sub"], bg=YEL, fg=INK, sz=36, a=min(1, max(0, (t - o - 0.4) / 0.3)))
 
 
