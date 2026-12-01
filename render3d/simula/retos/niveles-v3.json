@@ -4,30 +4,135 @@
  "titulo_portada": "¿Hasta qué nivel llegas?",
  "sub": "5 niveles · el último casi nadie lo acierta",
  "voz_gancho": "¿Hasta qué nivel llegas?",
- "cierre": "¿Hasta qué nivel has llegado?",
- "cierre_sub": "Coméntalo con tu provincia",
- "voz_cierre": "Comenta hasta qué nivel has llegado.",
- "descripcion": "¿Hasta qué nivel llegas? 🎮🇪🇸\n\n5 niveles de geografía española: mapa, silueta, región, pregunta y un nivel extremo que casi nadie acierta.\n\nComenta hasta qué nivel has llegado y desde qué provincia juegas 👇",
- "hashtags": ["#quiz", "#españa", "#geografia", "#retos", "#provincias"],
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "¿Hasta qué nivel llegas? 🎮🇪🇸\n\n5 niveles de geografía española: mapa, silueta, región, pregunta y un nivel extremo que casi nadie acierta.\n\nComenta tu puntuación (de 0/5 a 5/5) y desde qué provincia juegas 👇",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
  "fuentes": [
-  "IGN: mapa provincial (Valencia, Navarra, Zamora)",
-  "Navarra limita con Francia (Pirineo navarro)",
-  "Lago de Sanabria (Zamora): el mayor lago de origen glaciar de España (Parque Natural del Lago de Sanabria)",
-  "Ávila, capital de provincia más alta de España: ~1.131 m (IGN)",
-  "INE: superficie Cáceres 19.868 km², Ciudad Real 19.813 km²"
+  {
+   "dato": "Valencia es una de las 50 provincias (mapa provincial)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-01"
+  },
+  {
+   "dato": "Navarra hace frontera con Francia (Pirineo, de Endarlaza a la Mesa de los Tres Reyes)",
+   "fuente": "IGN, «Fronteras: los Pirineos»",
+   "url": "https://www.ign.es/resources/acercaDe/libDigPub/FronterasPirineosbaja.pdf",
+   "consultado": "2026-12-01"
+  },
+  {
+   "dato": "El lago de Sanabria (Zamora) es el mayor lago natural de origen glaciar de España",
+   "fuente": "MITECO, Catálogo Nacional de Reservas Hidrológicas: Lago de Sanabria",
+   "url": "https://www.miteco.gob.es/es/agua/temas/delimitacion-y-restauracion-del-dominio-publico-hidraulico/catalogo-nacional-de-reservas-hidrologicas/informacion/duero/lago-sanabria.html",
+   "consultado": "2026-12-01"
+  },
+  {
+   "dato": "Ávila, a unos 1.131 m, es la capital de provincia más alta de España (las fuentes dan 1.131-1.132 m)",
+   "fuente": "Wikipedia: Ávila (altitud y capital de provincia más alta)",
+   "url": "https://en.wikipedia.org/wiki/%C3%81vila",
+   "consultado": "2026-12-01"
+  },
+  {
+   "dato": "Cáceres 19.865 km² (19.868 en ediciones anteriores) frente a Ciudad Real 19.813 km²: unos 50 km² de diferencia",
+   "fuente": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf",
+   "consultado": "2026-12-01"
+  }
  ],
  "preguntas": [
-  {"vista": "mapa", "pregunta": "¿Qué provincia está iluminada?", "provincia": "València/Valencia", "respuesta": "Valencia",
-   "tiempo": 3, "voz_q": "Nivel uno. ¿Qué provincia es?", "voz_a": "¡Valencia!"},
-  {"vista": "silueta", "pregunta": "¿De qué provincia es esta silueta?", "provincia": "Navarra", "respuesta": "Navarra",
-   "dato": "Navarra hace frontera con Francia", "tiempo": 3, "voz_q": "Nivel dos. ¿De quién es esta silueta?", "voz_a": "¡Navarra!"},
-  {"vista": "region", "pregunta": "¿Qué provincia está iluminada?", "provincia": "Zamora", "respuesta": "Zamora",
-   "dato": "Aquí está el lago de Sanabria, el mayor lago glaciar de España", "tiempo": 3.5,
-   "voz_q": "Nivel tres. Sin el mapa completo.", "voz_a": "¡Zamora! Tierra del lago de Sanabria.", "pausa_a": 1.0},
-  {"vista": "pregunta", "pregunta": "¿Cuál es la capital de provincia más alta de España?", "provincia": "Ávila", "respuesta": "Ávila · 1.131 m",
-   "tiempo": 4, "voz_q": "Nivel cuatro. ¿La capital de provincia más alta?", "voz_a": "¡Ávila! A más de mil cien metros."},
-  {"vista": "comparar", "pregunta": "¿Cuál es más grande?", "opciones": ["Cáceres", "Ciudad Real"], "provincia": "Cáceres",
-   "respuesta": "Cáceres", "dato": "Solo 55 km² más que Ciudad Real", "tiempo": 4,
-   "voz_q": "Nivel extremo. ¿Cuál es más grande?", "voz_a": "¡Cáceres! Por solo cincuenta y cinco kilómetros cuadrados.", "pausa_a": 0.9}
- ]
+  {
+   "vista": "mapa",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "València/Valencia",
+   "respuesta": "Valencia",
+   "tiempo": 3,
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Valencia!",
+   "dificultad": 1,
+   "motivo": "provincia grande y conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Navarra",
+   "respuesta": "Navarra",
+   "dato": "Navarra hace frontera con Francia",
+   "tiempo": 3,
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Navarra!",
+   "dificultad": 2,
+   "motivo": "silueta sola, sin vecinas, pero con forma muy reconocible",
+   "fuente": {
+    "texto": "IGN, «Fronteras: los Pirineos»",
+    "url": "https://www.ign.es/resources/acercaDe/libDigPub/FronterasPirineosbaja.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Zamora",
+   "respuesta": "Zamora",
+   "dato": "Aquí está el lago de Sanabria, el mayor lago glaciar de España",
+   "tiempo": 3.5,
+   "voz_q": "Nivel tres. Sin el mapa completo.",
+   "voz_a": "¡Zamora! Tierra del lago de Sanabria.",
+   "pausa_a": 1.0,
+   "dificultad": 3,
+   "motivo": "solo la región, sin la costa ni el contorno de España para orientarse",
+   "fuente": {
+    "texto": "MITECO, Catálogo Nacional de Reservas Hidrológicas: Lago de Sanabria",
+    "url": "https://www.miteco.gob.es/es/agua/temas/delimitacion-y-restauracion-del-dominio-publico-hidraulico/catalogo-nacional-de-reservas-hidrologicas/informacion/duero/lago-sanabria.html"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "pregunta": "¿Cuál es la capital de provincia más alta de España?",
+   "provincia": "Ávila",
+   "respuesta": "Ávila · 1.131 m",
+   "tiempo": 4,
+   "voz_q": "Nivel cuatro. ¿La capital de provincia más alta?",
+   "voz_a": "¡Ávila! A más de mil cien metros.",
+   "dificultad": 4,
+   "motivo": "pregunta de conocimiento, sin pista visual; muchos dirán Soria o Teruel",
+   "fuente": {
+    "texto": "Wikipedia: Ávila (altitud y capital de provincia más alta)",
+    "url": "https://en.wikipedia.org/wiki/%C3%81vila"
+   }
+  },
+  {
+   "vista": "comparar",
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Cáceres",
+    "Ciudad Real"
+   ],
+   "provincia": "Cáceres",
+   "respuesta": "Cáceres",
+   "dato": "Solo unos 50 km² más que Ciudad Real",
+   "tiempo": 4,
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Cáceres! Por solo unos cincuenta kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "dificultad": 5,
+   "motivo": "dos provincias casi iguales: unos 50 km² de diferencia (0,3 %)",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 2,
+ "tema": "oceano"
 }

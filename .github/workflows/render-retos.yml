@@ -102,6 +102,15 @@ jobs:
           python3 -c 'import sys as s; from PIL import Image; w,h=Image.open(s.argv[1]).size; assert (w,h)==(1080,1920), (w,h)' "$OUT/$ID-portada.jpg"
           python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); open(sys.argv[2],"w").write(r.get("descripcion","")+"\n\n"+" ".join(r.get("hashtags",[]))+"\n")' "$RETO" "$OUT/descripcion.txt"
           cat "$OUT/descripcion.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Revisión del reto (zona segura en todos los fotogramas, datos con fuente, gancho, dificultad, variedad, llamada a comentar y voz transcrita)
+        working-directory: render3d/simula
+        run: |
+          OUT="$RUNNER_TEMP/out/$ID"
+          python -m pip install -q faster-whisper==1.1.1 || echo "::warning::sin transcripción de voz"
+          cp "$RUNNER_TEMP/voz/narracion.json" "$OUT/"
+          python revisar_reto.py "$RETO" "$RUNNER_TEMP/voz" --asr --informe "$OUT/revision.md"; rc=$?
+          cat "$OUT/revision.md" >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
       - name: Control de calidad
         run: python3 tools/qc_video.py "$RUNNER_TEMP/out/$ID/$ID.mp4" --hoja "$RUNNER_TEMP/out/$ID/$ID-hoja.jpg" --resumen "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

@@ -19,6 +19,8 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from zona_segura import exento
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
 MOOD, BPM = "epico", 96
@@ -85,14 +87,34 @@ def pts(r, pr, s=1):
 
 # ───── fondo de plató (fijo, se calcula una vez) ─────
 def _fondo():
+    with exento():
+        return _fondo_()
+
+
+# Temas de color (variedad entre vídeos de la misma serie; cada reto elige uno con "tema")
+TEMAS = {
+    "noche": dict(top=(14, 12, 46), bot=(44, 20, 88), luz=(150, 170, 255), mapa=(46, 58, 150), borde=(120, 225, 255)),
+    "oceano": dict(top=(4, 22, 44), bot=(8, 64, 86), luz=(120, 220, 255), mapa=(26, 84, 128), borde=(140, 240, 230)),
+    "volcan": dict(top=(26, 8, 18), bot=(84, 22, 30), luz=(255, 150, 110), mapa=(104, 40, 64), borde=(255, 190, 120)),
+    "bosque": dict(top=(6, 26, 20), bot=(18, 66, 48), luz=(150, 255, 190), mapa=(30, 92, 74), borde=(170, 255, 200)),
+}
+TEMA = TEMAS["noche"]
+
+
+def usar_tema(nombre):
+    global TEMA, FONDO
+    TEMA, FONDO = TEMAS.get(nombre or "noche", TEMAS["noche"]), None
+
+
+def _fondo_():
     y = np.linspace(0, 1, H)[:, None, None]
-    top, bot = np.array([14, 12, 46]), np.array([44, 20, 88])
+    top, bot = np.array(TEMA["top"]), np.array(TEMA["bot"])
     img = (top + (bot - top) * y) * np.ones((1, W, 1))
     im = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
     luz = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(luz)
     for x in (170, 910):
-        d.polygon([(x - 40, -40), (x + 40, -40), (540 + (x - 540) * 0.25 + 280, 1550), (540 + (x - 540) * 0.25 - 280, 1550)], fill=(150, 170, 255, 46))
+        d.polygon([(x - 40, -40), (x + 40, -40), (540 + (x - 540) * 0.25 + 280, 1550), (540 + (x - 540) * 0.25 - 280, 1550)], fill=TEMA["luz"] + (46,))
     im.alpha_composite(luz.filter(ImageFilter.GaussianBlur(70)))
     v = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(v).ellipse([-400, 1250, 1480, 2500], fill=(0, 0, 0, 130))
@@ -157,9 +179,9 @@ def titular(im, txt, t0, t, y=250, sz=64):
     u = back((t - t0) / 0.45)
     d = ImageDraw.Draw(im)
     if u <= 0:
-        return y + len(wrap(d, txt.upper(), font("Black", sz), 960)) * (sz + 10)
+        return y + len(wrap(d, txt.upper(), font("Black", sz), 820)) * (sz + 10)
     f = font("Black", sz)
-    lines = wrap(d, txt.upper(), f, 960)
+    lines = wrap(d, txt.upper(), f, 820)
     for i, ln in enumerate(lines):
         glow_text(im, (540, y + i * (sz + 10) - (1 - u) * 40), ln, f, a=min(1, u))
     return y + len(lines) * (sz + 10)
@@ -194,7 +216,8 @@ def marcador(im, i_act, n, y, t_reveal, t):
 
 
 # ───── capas de mapa ─────
-def capa_mapa(names, pr, fill=(46, 58, 150), borde=CYAN, hl=None, hl_col=YEL, hl_a=1.0, alpha=1.0, sombra=True, sil=False):
+def capa_mapa(names, pr, fill=None, borde=None, hl=None, hl_col=YEL, hl_a=1.0, alpha=1.0, sombra=True, sil=False):
+    fill, borde = fill or TEMA["mapa"], borde or TEMA["borde"]
     S = 2
     big = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
@@ -238,6 +261,7 @@ class Video:
         path = reto or os.environ["RETO"]
         self.R = json.load(open(path if os.path.isabs(path) else os.path.join(HERE, path), encoding="utf-8"))
         self.tipo = self.R["tipo"]
+        usar_tema(self.R.get("tema"))
         self.Q = self.R["preguntas"]
         self.L = {l["key"]: l for l in nar["lines"]}
         self.duration = self.L["outro"]["end"] + (0.7 if self.tipo == "niveles" else 1.3)   # cierre corto: bucle
@@ -292,33 +316,42 @@ class Video:
     def frame(self, t):
         im = fondo(t)
         d = ImageDraw.Draw(im)
-        d.text((540, 272), "N I V E L   O C U L T O", font=font("Bold", 26), fill=(200, 205, 255), anchor="mm")
+        d.text((540, 298), "N I V E L   O C U L T O", font=font("Bold", 26), fill=(200, 205, 255), anchor="mm")
         i = self.actual(t)
         if i == 0:  # gancho (0-2 s): titular grande + adelanto de la primera pregunta
             self.preview(im, t)
-            yb = titular(im, self.R["gancho"], 0.0, t, y=345, sz=68)
-            chip(im, 540, yb + 25, self.R["sub"], bg=YEL, fg=INK, sz=32, a=min(1, max(0, (t - 0.35) / 0.3)))
+            yb = titular(im, self.R["gancho"], -0.45, t, y=378, sz=68)
+            chip(im, 540, yb + 25, self.R["sub"], bg=YEL, fg=INK, sz=32, a=min(1, max(0, (t + 0.1) / 0.3)))
         elif t < self.L["outro"]["start"] - 0.1:
             getattr(self, "f_" + self.tipo)(im, i, t)
             qs, qe, ar, ae = self.tramos(i)
-            marcador(im, i - 1, len(self.Q), 1408, ar, t)
+            marcador(im, i - 1, len(self.Q), 1388, ar, t)
         else:
             self.outro(im, t)
         return self.camara(im, t).convert("RGB")
 
-    def camara(self, im, t):
-        """Movimiento continuo (evita planos congelados en la cuenta atrás): zoom lento que avanza durante cada pregunta
-        y vuelve en el revelado, más un leve balanceo. Todo dentro de la zona segura (como mucho un 4 %)."""
+    def camara_params(self, t):
+        """(zoom, desplazamiento vertical) de la cámara en t: zoom lento que avanza durante cada pregunta y vuelve en
+        el revelado, más un leve balanceo (como mucho un 4 %)."""
         i = self.actual(t)
         if i == 0 or t >= self.L["outro"]["start"] - 0.1:
-            z, dy = 1.0 + 0.02 * min(1.0, t / 2.0), 0.0
+            return 1.0 + 0.02 * min(1.0, max(0.0, t) / 2.0), 0.0
+        qs, qe, ar, ae = self.tramos(i)
+        if t < ar:
+            z = 1.0 + 0.04 * ease((t - qs) / max(0.5, ar - qs))
         else:
-            qs, qe, ar, ae = self.tramos(i)
-            if t < ar:
-                z = 1.0 + 0.04 * ease((t - qs) / max(0.5, ar - qs))
-            else:
-                z = 1.04 - 0.04 * ease((t - ar) / 0.6)
-            dy = 6 * math.sin(t * 1.1)
+            z = 1.04 - 0.04 * ease((t - ar) / 0.6)
+        return z, 6 * math.sin(t * 1.1)
+
+    def a_pantalla(self, box, t):
+        """Caja dibujada en el lienzo → caja que se ve en pantalla tras la cámara (para la zona segura)."""
+        z, dy = self.camara_params(t)
+        x0, y0 = (W - W / z) / 2, (H - H / z) / 2 + dy
+        return ((box[0] - x0) * z, (box[1] - y0) * z, (box[2] - x0) * z, (box[3] - y0) * z)
+
+    def camara(self, im, t):
+        """Movimiento continuo (evita planos congelados en la cuenta atrás)."""
+        z, dy = self.camara_params(t)
         if z <= 1.0005 and abs(dy) < 0.5:
             return im
         w, h = W / z, H / z
@@ -326,7 +359,7 @@ class Video:
         return im.transform((W, H), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.BICUBIC)
 
     def preview(self, im, t):
-        u = ease((t - 0.2) / 0.6)
+        u = ease((t + 0.3) / 0.6)
         if self.tipo == "silueta":
             pr = fit([self.Q[0]["provincia"]], (240, 640, 840, 1240))
             im.alpha_composite(self.cached(("sil", self.Q[0]["provincia"]), lambda: capa_mapa([self.Q[0]["provincia"]], pr, sil=True, sombra=False)), (0, int((1 - u) * 60)))
@@ -455,7 +488,7 @@ class Video:
             vec = self.vecinas(n)
             pr = fit(vec, box)
             u = ease((t - qs) / 0.6)
-            im.alpha_composite(_fade(self.cached(("reg", n), lambda: capa_mapa(vec, pr, fill=(40, 48, 120), borde=(110, 140, 220))), u))
+            im.alpha_composite(_fade(self.cached(("reg", n), lambda: capa_mapa(vec, pr)), u))
             hl_a = 1.0 if rev else 0.5 + 0.5 * math.sin((t - qs) * 4) ** 2
             c = YEL if rev else col
             im.alpha_composite(capa_mapa([n], pr, hl=[n], hl_col=c, hl_a=hl_a, sombra=False, fill=c, borde=c))
@@ -482,7 +515,7 @@ class Video:
             destello(im, t - ar)
             confeti(im, t - ar)
         # cabecera: nivel + panel con la pregunta (o el dato curioso tras el revelado)
-        chip(im, 540, 322, f"NIVEL {i} · {nombre}", bg=col, sz=44, sc=back((t - qs) / 0.35))
+        chip(im, 540, 352, f"NIVEL {i} · {nombre}", bg=col, sz=40, sc=back((t - qs) / 0.35))
         dato = q.get("dato")
         if rev and dato and t >= ar + 0.5:
             panel(im, "¿SABÍAS QUE…?", dato, YEL, a=ease((t - ar - 0.5) / 0.3), sz=48)
@@ -522,13 +555,13 @@ class Video:
         prA, prB = fit([A], boxA, k), fit([B], boxB, k)
         rev = t >= ar
         u = back((t - qs) / 0.5)
-        for side, (m, pr, x) in enumerate(((A, prA, 318), (B, prB, 762))):
+        for side, (m, pr, x) in enumerate(((A, prA, 330), (B, prB, 730))):
             win = m == q["provincia"]
             c = YEL if rev and win else ((70, 70, 110) if rev else (CYAN if side == 0 else (255, 150, 200)))
             lay = self.cached(("cmp", m, rev, win), lambda m=m, pr=pr, c=c: capa_mapa([m], pr, fill=tuple(int(v * 0.55) for v in c), borde=c,
                                                                                      hl=[m] if rev and win else None, hl_col=YEL))
             im.alpha_composite(lay, (int((1 - min(1, u)) * (-220 if side == 0 else 220)), 0))
-            chip(im, x, 1140, m.upper(), bg=c, fg=INK if c != (70, 70, 110) else WHITE, sz=30, a=min(1, max(0, u)))
+            chip(im, x, 1140, m.upper(), bg=c, fg=INK if c != (70, 70, 110) else WHITE, sz=27, a=min(1, max(0, u)))
         if not rev:
             glow_text(im, (540, 900), "VS", font("Black", max(8, int(110 * max(0.2, min(1.2, u))))), col=YEL, glow=(255, 80, 140), r=18)
 
@@ -548,17 +581,17 @@ def panel(im, titulo, txt, col, a=1.0, sz=60):
         return
     d = ImageDraw.Draw(im)
     f = font("Black", sz)
-    lines = wrap(d, txt.upper(), f, 880)
+    lines = wrap(d, txt.upper(), f, 740)
     while len(lines) > 3 and sz > 36:
         sz -= 4
         f = font("Black", sz)
-        lines = wrap(d, txt.upper(), f, 880)
+        lines = wrap(d, txt.upper(), f, 740)
     th = 40 if titulo else 0
     hgt = th + len(lines) * (sz + 8) + 40
-    y0 = 372
+    y0 = 402
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dl = ImageDraw.Draw(lay)
-    dl.rounded_rectangle([60, y0, 1020, y0 + hgt], 34, fill=(12, 10, 40, int(225 * a)), outline=col + (int(255 * a),), width=5)
+    dl.rounded_rectangle([135, y0, 945, y0 + hgt], 34, fill=(12, 10, 40, int(225 * a)), outline=col + (int(255 * a),), width=5)
     if titulo:
         dl.text((540, y0 + 34), titulo, font=font("Black", 30), fill=col + (int(255 * a),), anchor="mm")
     for k, ln in enumerate(lines):
@@ -573,6 +606,11 @@ _CA, _CV, _CC = _RNG.uniform(0, 2 * math.pi, 70), _RNG.uniform(500, 1400, 70), _
 
 
 def particulas(im, t, col):
+    with exento():
+        _particulas(im, t, col)
+
+
+def _particulas(im, t, col):
     """Motas de luz que suben despacio (sensación de videojuego, sin distraer)."""
     d = ImageDraw.Draw(im)
     for x, y, v, s in zip(_PX, _PY, _PV, _PS):
@@ -582,6 +620,11 @@ def particulas(im, t, col):
 
 
 def confeti(im, dt):
+    with exento():
+        _confeti(im, dt)
+
+
+def _confeti(im, dt):
     """Estallido al acertar: confeti que sale del centro y cae."""
     if dt > 1.2:
         return
@@ -602,8 +645,9 @@ def transicion(im, i, nombre, col, dt):
     x = -1400 + 3200 * ease(u)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    d.polygon([(x, 0), (x + 900, 0), (x + 500, H), (x - 400, H)], fill=col + (235,))
-    d.polygon([(x + 920, 0), (x + 980, 0), (x + 580, H), (x + 520, H)], fill=(255, 255, 255, 200))
+    with exento():
+        d.polygon([(x, 0), (x + 900, 0), (x + 500, H), (x - 400, H)], fill=col + (235,))
+        d.polygon([(x + 920, 0), (x + 980, 0), (x + 580, H), (x + 520, H)], fill=(255, 255, 255, 200))
     im.alpha_composite(lay)
     a = min(1, u * 5, (1 - u) * 4)
     glow_text(im, (540, 860), f"NIVEL {i}", font("Black", 150), col=WHITE, glow=col, r=24, a=a)
@@ -611,6 +655,11 @@ def transicion(im, i, nombre, col, dt):
 
 
 def destello(im, dt):
+    with exento():
+        _destello(im, dt)
+
+
+def _destello(im, dt):
     """Revelado con impacto: destello blanco breve y un anillo de luz que se expande."""
     if dt < 0.35:
         a = int(120 * (1 - dt / 0.35))
@@ -637,6 +686,7 @@ def portada(reto, out):
     """Portada reconocible por serie: banda con el nombre de la serie, titular enorme y el motivo de la serie."""
     tipo = reto["tipo"]
     serie, col = SERIES.get(tipo, ("NIVEL OCULTO", YEL))
+    usar_tema(reto.get("tema"))
     im = fondo(0.0)
     pr = fit(PEN, (60, 760, 1020, 1400))
     if tipo == "silueta":
