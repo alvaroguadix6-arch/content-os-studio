@@ -37,7 +37,27 @@ SIMBOLOS = re.compile(r"[0-9·²³%/&@#]|\bkm\b|\bm\b|\bkms?\b")
 CTA = re.compile(r"puntuaci|niveles? has|comenta", re.I)
 
 
+_U = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte".split()
+_D = {3: "treinta", 4: "cuarenta", 5: "cincuenta", 6: "sesenta", 7: "setenta", 8: "ochenta", 9: "noventa"}
+_C = {1: "ciento", 2: "doscientos", 3: "trescientos", 4: "cuatrocientos", 5: "quinientos", 6: "seiscientos", 7: "setecientos", 8: "ochocientos", 9: "novecientos"}
+
+
+def _num(n):
+    """Número → palabras (0-999.999), para comparar la transcripción (que escribe cifras) con el guion."""
+    if n <= 20:
+        return _U[n]
+    if n < 30:
+        return "veinti" + _U[n - 20]
+    if n < 100:
+        return _D[n // 10] + ("" if n % 10 == 0 else " y " + _U[n % 10])
+    if n < 1000:
+        return "cien" if n == 100 else _C[n // 100] + ("" if n % 100 == 0 else " " + _num(n % 100))
+    m, r = divmod(n, 1000)
+    return ("mil" if m == 1 else _num(m) + " mil") + ("" if r == 0 else " " + _num(r))
+
+
 def _norm(s):
+    s = re.sub(r"\d[\d.]*", lambda m: " " + _num(int(m.group().replace(".", ""))) + " ", s)
     s = unicodedata.normalize("NFD", s.lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-zñ ]+", " ", s).split()
@@ -174,12 +194,13 @@ def revisar_voz(R, voz, nar, err, av, ok):
         seg = x[int(max(0, l["start"] - 0.1) * 16000):int((l["end"] + 0.15) * 16000)]
         txt = " ".join(s.text for s in m.transcribe(seg, language="es", beam_size=5)[0]).strip()
         a, b = _norm(g[l["key"]]), _norm(txt)
-        sim = difflib.SequenceMatcher(None, a, b).ratio()
+        fon = lambda w: "".join(w).replace("v", "b").replace("z", "c")   # en castellano b = v; z ≈ c
+        sim = max(difflib.SequenceMatcher(None, a, b).ratio(), difflib.SequenceMatcher(None, fon(a), fon(b)).ratio())
         wps = len(a) / max(0.3, l["end"] - l["start"])
         filas.append((l["key"], g[l["key"]], txt, sim, wps))
         if sim < 0.85:
             av.append(f"voz {l['key']}: se entiende «{txt}» (guion «{g[l['key']]}», {sim:.0%}) → escuchar y corregir")
-        if not 2.2 <= wps <= 4.2:
+        if len(a) >= 4 and not 2.2 <= wps <= 4.2:   # las exclamaciones de una palabra van con pausa a propósito
             av.append(f"voz {l['key']}: ritmo {wps:.1f} palabras/s (objetivo 2,2-4,2)")
     media = sum(f[3] for f in filas) / len(filas)
     ok.append(f"voz transcrita: coincidencia media {media:.0%} con el guion")
