@@ -1,0 +1,189 @@
+{
+ "tipo": "duelo",
+ "gancho": "Duelo de comunidades",
+ "sub": "5 combates · elige antes de que acabe el tiempo",
+ "voz_gancho": "Duelo de comunidades. Cinco combates. ¿Cuántos aciertas?",
+ "cierre": "¿Ha ganado tu comunidad?",
+ "cierre_sub": "Mándaselo a alguien de la otra comunidad",
+ "voz_cierre": "¿Cuántos has acertado? Mándaselo a alguien de la otra comunidad y que lo intente.",
+ "fuentes": [
+  "INE, Estadística continua de población 2026 (provisional): Andalucía 8.778.051 (1-7-2026) y Cataluña ≈8,21 millones (1-4-2026)",
+  "INE: relación de municipios por comunidad (Castilla y León 2.248, Cataluña 947)",
+  "MAPA, Anuario de Estadística (superficies por comunidad, redondeadas a la centena)"
+ ],
+ "preguntas": [
+  {
+   "pregunta": "¿Cuál es más grande?",
+   "a": {
+    "nombre": "Castilla y León",
+    "provincias": [
+     "Ávila",
+     "Burgos",
+     "León",
+     "Palencia",
+     "Salamanca",
+     "Segovia",
+     "Soria",
+     "Valladolid",
+     "Zamora"
+    ],
+    "valor": 94200,
+    "texto": "≈94.200 km²"
+   },
+   "b": {
+    "nombre": "Castilla-La Mancha",
+    "provincias": [
+     "Albacete",
+     "Ciudad Real",
+     "Cuenca",
+     "Guadalajara",
+     "Toledo"
+    ],
+    "valor": 79400,
+    "texto": "≈79.400 km²"
+   },
+   "ganador": "a",
+   "tiempo": 5,
+   "voz_q": "Duelo uno. ¿Cuál es más grande: Castilla y León o Castilla-La Mancha?",
+   "voz_a": "¡Castilla y León!",
+   "respuesta": "Castilla y León"
+  },
+  {
+   "pregunta": "¿Cuál tiene más habitantes?",
+   "a": {
+    "nombre": "Andalucía",
+    "provincias": [
+     "Almería",
+     "Cádiz",
+     "Córdoba",
+     "Granada",
+     "Huelva",
+     "Jaén",
+     "Málaga",
+     "Sevilla"
+    ],
+    "valor": 8.8,
+    "texto": "8,8 M"
+   },
+   "b": {
+    "nombre": "Cataluña",
+    "provincias": [
+     "Barcelona",
+     "Girona",
+     "Lleida",
+     "Tarragona"
+    ],
+    "valor": 8.2,
+    "texto": "8,2 M"
+   },
+   "ganador": "a",
+   "tiempo": 6,
+   "voz_q": "Duelo dos. ¿Quién tiene más habitantes: Andalucía o Cataluña?",
+   "voz_a": "¡Andalucía, por poco!",
+   "respuesta": "Andalucía"
+  },
+  {
+   "pregunta": "¿Cuál es más grande?",
+   "a": {
+    "nombre": "Aragón",
+    "provincias": [
+     "Huesca",
+     "Teruel",
+     "Zaragoza"
+    ],
+    "valor": 47700,
+    "texto": "≈47.700 km²"
+   },
+   "b": {
+    "nombre": "Cataluña",
+    "provincias": [
+     "Barcelona",
+     "Girona",
+     "Lleida",
+     "Tarragona"
+    ],
+    "valor": 32100,
+    "texto": "≈32.100 km²"
+   },
+   "ganador": "a",
+   "tiempo": 6,
+   "voz_q": "Duelo tres. ¿Cuál es más grande: Aragón o Cataluña?",
+   "voz_a": "¡Aragón!",
+   "respuesta": "Aragón"
+  },
+  {
+   "pregunta": "¿Cuál tiene más provincias?",
+   "a": {
+    "nombre": "Castilla y León",
+    "provincias": [
+     "Ávila",
+     "Burgos",
+     "León",
+     "Palencia",
+     "Salamanca",
+     "Segovia",
+     "Soria",
+     "Valladolid",
+     "Zamora"
+    ],
+    "valor": 9,
+    "texto": "9"
+   },
+   "b": {
+    "nombre": "Andalucía",
+    "provincias": [
+     "Almería",
+     "Cádiz",
+     "Córdoba",
+     "Granada",
+     "Huelva",
+     "Jaén",
+     "Málaga",
+     "Sevilla"
+    ],
+    "valor": 8,
+    "texto": "8"
+   },
+   "ganador": "a",
+   "tiempo": 7,
+   "voz_q": "Duelo cuatro. ¿Quién tiene más provincias: Castilla y León o Andalucía?",
+   "voz_a": "¡Castilla y León, con nueve!",
+   "respuesta": "Castilla y León"
+  },
+  {
+   "pregunta": "¿Cuál tiene más municipios?",
+   "a": {
+    "nombre": "Castilla y León",
+    "provincias": [
+     "Ávila",
+     "Burgos",
+     "León",
+     "Palencia",
+     "Salamanca",
+     "Segovia",
+     "Soria",
+     "Valladolid",
+     "Zamora"
+    ],
+    "valor": 2248,
+    "texto": "2.248"
+   },
+   "b": {
+    "nombre": "Cataluña",
+    "provincias": [
+     "Barcelona",
+     "Girona",
+     "Lleida",
+     "Tarragona"
+    ],
+    "valor": 947,
+    "texto": "947"
+   },
+   "ganador": "a",
+   "tiempo": 8,
+   "voz_q": "Duelo final. ¿Quién tiene más municipios: Castilla y León o Cataluña?",
+   "voz_a": "¡Castilla y León, más del doble!",
+   "respuesta": "Castilla y León"
+  }
+ ]
+}
