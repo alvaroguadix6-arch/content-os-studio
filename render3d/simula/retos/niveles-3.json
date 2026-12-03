@@ -1,0 +1,124 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Cuántos niveles superas?",
+ "titulo_portada": "¿Cuántos niveles superas?",
+ "sub": "5 niveles · del fácil al imposible",
+ "voz_gancho": "¿Cuántos niveles superas?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "¿Cuántos niveles superas? 🎮🇪🇸\n\n5 niveles: silueta, mapa, región, una pregunta trampa y un duelo de tamaños que casi nadie acierta.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos para el siguiente reto: uno cada dos días.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Illes Balears, Toledo y Palencia son provincias del mapa provincial",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "El Ebro nace tradicionalmente en Fontibre (Cantabria)",
+   "fuente": "Confederación Hidrográfica del Ebro, ficha de la masa de agua de Fontibre (Cantabria)",
+   "url": "https://www.chebro.es/documents/20121/417147/ES091001_Fontibre_Ficha_General.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Zamora 10.561 km² frente a Lugo 9.858 km²",
+   "fuente": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "silueta",
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Illes Balears",
+   "respuesta": "Illes Balears",
+   "tiempo": 3,
+   "voz_q": "Nivel uno. ¿De quién es esta silueta?",
+   "voz_a": "¡Islas Baleares!",
+   "dificultad": 1,
+   "motivo": "las islas son inconfundibles aunque estén solas",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "mapa",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Toledo",
+   "respuesta": "Toledo",
+   "tiempo": 3,
+   "voz_q": "Nivel dos. ¿Qué provincia es?",
+   "voz_a": "¡Toledo!",
+   "dificultad": 2,
+   "motivo": "provincia del centro, iluminada en el mapa completo pero rodeada de vecinas",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Palencia",
+   "respuesta": "Palencia",
+   "tiempo": 3.5,
+   "voz_q": "Nivel tres. Sin el mapa completo.",
+   "voz_a": "¡Palencia!",
+   "dificultad": 3,
+   "motivo": "solo la región; provincia estrecha y alargada que se confunde con Burgos",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "pregunta": "¿En qué comunidad nace el río Ebro?",
+   "provincia": "Cantabria",
+   "respuesta": "Cantabria · Fontibre",
+   "dato": "Nace en Fontibre, cerca de Reinosa",
+   "tiempo": 4,
+   "voz_q": "Nivel cuatro. ¿En qué comunidad nace el Ebro?",
+   "voz_a": "¡Cantabria! En Fontibre.",
+   "dificultad": 4,
+   "motivo": "pregunta trampa: el Ebro se asocia a Aragón y La Rioja",
+   "fuente": {
+    "texto": "Confederación Hidrográfica del Ebro, ficha de la masa de agua de Fontibre (Cantabria)",
+    "url": "https://www.chebro.es/documents/20121/417147/ES091001_Fontibre_Ficha_General.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Lugo",
+    "Zamora"
+   ],
+   "provincia": "Zamora",
+   "respuesta": "Zamora",
+   "dato": "Unos 700 km² más que Lugo",
+   "tiempo": 4,
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Zamora! Por unos setecientos kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "dificultad": 5,
+   "motivo": "Lugo parece enorme en el mapa, pero Zamora es más grande",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 4,
+ "tema": "bosque"
+}

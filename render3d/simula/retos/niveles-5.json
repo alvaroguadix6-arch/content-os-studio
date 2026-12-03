@@ -1,0 +1,123 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Te sabes el mapa de verdad?",
+ "titulo_portada": "¿Te sabes el mapa de verdad?",
+ "sub": "5 niveles · dos preguntas trampa",
+ "voz_gancho": "¿Te sabes el mapa de verdad?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "¿Te sabes el mapa de verdad? 🎮🇪🇸\n\n5 niveles: mapa, una pregunta trampa, silueta, región y un duelo de tamaños que engaña a casi todos.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos para el siguiente reto: uno cada dos días.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Barcelona, La Rioja y Albacete son provincias del mapa provincial",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Badajoz es la provincia más extensa: 21.766 km²",
+   "fuente": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN): Badajoz 21.766 km², la provincia más extensa",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Cuenca 17.139 km² frente a Huesca 15.627 km²",
+   "fuente": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Barcelona",
+   "respuesta": "Barcelona",
+   "tiempo": 3,
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Barcelona!",
+   "dificultad": 1,
+   "motivo": "provincia muy conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "pregunta": "¿Cuál es la provincia más grande de España?",
+   "provincia": "Badajoz",
+   "respuesta": "Badajoz · 21.766 km²",
+   "tiempo": 3,
+   "voz_q": "Nivel dos. ¿Cuál es la provincia más grande de España?",
+   "voz_a": "¡Badajoz!",
+   "dificultad": 2,
+   "motivo": "pregunta trampa: muchos dicen Cáceres o Madrid",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN): Badajoz 21.766 km², la provincia más extensa",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "La Rioja",
+   "respuesta": "La Rioja",
+   "tiempo": 3.5,
+   "voz_q": "Nivel tres. ¿De quién es esta silueta?",
+   "voz_a": "¡La Rioja!",
+   "dificultad": 3,
+   "motivo": "silueta sola de una provincia pequeña y de forma irregular",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Albacete",
+   "respuesta": "Albacete",
+   "tiempo": 4,
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Albacete!",
+   "dificultad": 4,
+   "motivo": "solo la región; provincia de interior que se confunde con Cuenca o Ciudad Real",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Huesca",
+    "Cuenca"
+   ],
+   "provincia": "Cuenca",
+   "respuesta": "Cuenca",
+   "dato": "Unos 1.500 km² más que Huesca",
+   "tiempo": 4,
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Cuenca! Por unos mil quinientos kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "dificultad": 5,
+   "motivo": "trampa visual: Huesca parece enorme con el Pirineo, pero Cuenca es más extensa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 6,
+ "tema": "oceano"
+}

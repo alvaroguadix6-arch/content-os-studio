@@ -1,0 +1,123 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Llegas al nivel cinco?",
+ "titulo_portada": "¿Llegas al nivel cinco?",
+ "sub": "5 niveles · el último es una trampa",
+ "voz_gancho": "¿Llegas al nivel cinco?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "¿Llegas al nivel cinco? 🎮🇪🇸\n\n5 niveles de geografía española, cada uno más difícil. El nivel extremo engaña a casi todo el mundo.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos para el siguiente reto: uno cada dos días.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Sevilla, Murcia y Ourense son provincias del mapa provincial",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "La Punta de Tarifa (Cádiz) es el punto más meridional de la Europa continental",
+   "fuente": "Wikipedia: Punta de Tarifa (punto más meridional de la Europa continental)",
+   "url": "https://en.wikipedia.org/wiki/Punta_de_Tarifa",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Huesca 15.627 km² frente a Teruel 14.797 km²",
+   "fuente": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Sevilla",
+   "respuesta": "Sevilla",
+   "tiempo": 3,
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Sevilla!",
+   "dificultad": 1,
+   "motivo": "provincia muy conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Murcia",
+   "respuesta": "Murcia",
+   "tiempo": 3,
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Murcia!",
+   "dificultad": 2,
+   "motivo": "silueta sola, sin vecinas, con la costa como pista",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "pregunta": "¿En qué provincia está el punto más al sur de la Europa continental?",
+   "provincia": "Cádiz",
+   "respuesta": "Cádiz · Punta de Tarifa",
+   "tiempo": 3.5,
+   "voz_q": "Nivel tres. ¿En qué provincia está el punto más al sur de la Europa continental?",
+   "voz_a": "¡Cádiz! En la punta de Tarifa.",
+   "dificultad": 3,
+   "motivo": "pregunta sin pista visual; muchos dirán Málaga o Almería",
+   "fuente": {
+    "texto": "Wikipedia: Punta de Tarifa (punto más meridional de la Europa continental)",
+    "url": "https://en.wikipedia.org/wiki/Punta_de_Tarifa"
+   }
+  },
+  {
+   "vista": "region",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Ourense",
+   "respuesta": "Ourense",
+   "tiempo": 4,
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Ourense!",
+   "dificultad": 4,
+   "motivo": "solo la región, sin costa; provincia de interior poco reconocible",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Huesca",
+    "Teruel"
+   ],
+   "provincia": "Huesca",
+   "respuesta": "Huesca",
+   "dato": "Unos 830 km² más que Teruel",
+   "tiempo": 4,
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Huesca! Por unos ochocientos kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "dificultad": 5,
+   "motivo": "dos provincias vecinas de tamaño parecido; Teruel parece más grande en el mapa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 3,
+ "tema": "volcan"
+}

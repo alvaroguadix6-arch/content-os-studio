@@ -84,11 +84,12 @@ def cargar_quiz(tema):
 
 def guion_quiz(q):
     sabias = q.get("modo") == "sabias"
-    g, p = [["intro", q["intro"]]], {"intro": 0.45}
+    g, p = [["intro", q["intro"]]], {"intro": 0.25}
+    cuenta = [3.5, 3.5, 4.0, 4.0, 4.5]   # dic-2026: quiz de 40-45 s con cuenta atrás que crece con la dificultad
     for i, x in enumerate(q["preguntas"], 1):
         g += [[f"q{i}", x.get("voz_q", x["q"])], [f"a{i}", x.get("voz_a", x["respuesta"])]]
-        p[f"q{i}"] = 1.4 if sabias else 5.0  # 5 s de cuenta atrás
-        p[f"a{i}"] = 0.9
+        p[f"q{i}"] = 1.4 if sabias else float(x.get("tiempo", cuenta[min(i, 5) - 1]))
+        p[f"a{i}"] = 0.6
     g.append(["outro", q["outro"]])
     p["outro"] = 0.0
     return {"guion": g, "pausas": p}
@@ -117,7 +118,7 @@ def texto_quiz(q):
     else:
         cab = f"¿Cuántas aciertas de 5? Quiz de {tema.lower()} de {pais}."
         cuerpo = q["intro"]
-        pide = "Mándaselo a alguien de tu provincia y comparad resultados."
+        pide = "Comenta tu nota (de 0 a 5) y mándaselo a alguien de tu provincia para comparar. Cada día, un quiz nuevo: síguenos para no perderte el siguiente."
     tags = q.get("hashtags") or ["#quiz", f"#{_tag(pais)}", "#geografia", "#curiosidades"]
     return f"{cab}\n\n{cuerpo}\n\n{pide}", tags[:5]
 
