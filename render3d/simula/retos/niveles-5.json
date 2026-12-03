@@ -1,13 +1,13 @@
 {
  "tipo": "niveles",
- "gancho": "¿Te sabes el mapa de verdad?",
- "titulo_portada": "¿Te sabes el mapa de verdad?",
+ "gancho": "¿Te sabes el mapa?",
+ "titulo_portada": "¿Te sabes el mapa?",
  "sub": "5 niveles · dos preguntas trampa",
- "voz_gancho": "¿Te sabes el mapa de verdad?",
+ "voz_gancho": "¿Te sabes el mapa?",
  "cierre": "¿Cuál es tu puntuación?",
  "cierre_sub": "Coméntala: de 0/5 a 5/5",
  "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
- "descripcion": "¿Te sabes el mapa de verdad? 🎮🇪🇸\n\n5 niveles: mapa, una pregunta trampa, silueta, región y un duelo de tamaños que engaña a casi todos.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos para el siguiente reto: uno cada dos días.",
+ "descripcion": "¿Te sabes el mapa? 🎮🇪🇸\n\n5 niveles: mapa, una pregunta trampa, silueta, región y un duelo de tamaños que engaña a casi todos.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos para el siguiente reto: uno cada dos días.",
  "hashtags": [
   "#quiz",
   "#españa",
@@ -55,7 +55,7 @@
    "vista": "pregunta",
    "pregunta": "¿Cuál es la provincia más grande de España?",
    "provincia": "Badajoz",
-   "respuesta": "Badajoz · 21.766 km²",
+   "respuesta": "Badajoz",
    "tiempo": 3,
    "voz_q": "Nivel dos. ¿Cuál es la provincia más grande de España?",
    "voz_a": "¡Badajoz!",
@@ -64,7 +64,8 @@
    "fuente": {
     "texto": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN): Badajoz 21.766 km², la provincia más extensa",
     "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf"
-   }
+   },
+   "dato": "21.766 km²: la mayor de España"
   },
   {
    "vista": "silueta",
