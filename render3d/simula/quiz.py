@@ -321,7 +321,7 @@ class Video:
         if self.Q.get("modo") == "sabias":
             self.card(img, d, t0, t, "¿CUÁL NO SABÍAS?", "Dímelo en los comentarios", 62)
             return
-        self.card(img, d, t0, t, "¿CUÁNTAS HAS ACERTADO?", "Dímelo en los comentarios", 62)
+        self.card(img, d, t0, t, "¿CUÁNTAS HAS ACERTADO?", "Coméntalo y reta a alguien", 62)
         self.progreso(d, 5, True)
         a = back((t - t0 - 0.3) / 0.5)
         y = CD_Y

@@ -118,7 +118,7 @@ def texto_quiz(q):
     else:
         cab = f"¿Cuántas aciertas de 5? Quiz de {tema.lower()} de {pais}."
         cuerpo = q["intro"]
-        pide = "Mándaselo a alguien de tu provincia y comparad resultados."
+        pide = "Comenta tu nota (de 0 a 5) y mándaselo a alguien de tu provincia para comparar. Cada día, un quiz nuevo: síguenos para no perderte el siguiente."
     tags = q.get("hashtags") or ["#quiz", f"#{_tag(pais)}", "#geografia", "#curiosidades"]
     return f"{cab}\n\n{cuerpo}\n\n{pide}", tags[:5]
 

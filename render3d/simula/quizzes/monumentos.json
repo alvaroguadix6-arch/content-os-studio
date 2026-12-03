@@ -1,6 +1,6 @@
 {
  "tema": "MONUMENTOS",
- "intro": "¿Sabes en qué provincia está cada monumento? Cinco preguntas. ¿Cuántas aciertas?",
+ "intro": "¿En qué provincia está cada monumento?",
  "preguntas": [
   {
    "q": "¿En qué provincia está la Alhambra?",
@@ -63,5 +63,5 @@
    "voz_a": "¡Badajoz!"
   }
  ],
- "outro": "¿Cuántas has acertado? Dímelo en los comentarios."
+ "outro": "Comenta cuántas aciertas y reta a alguien."
 }
