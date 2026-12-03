@@ -378,7 +378,7 @@ class Video:
         q = self.Q[i - 1]
         qs, qe, ar, ae = self.tramos(i)
         n = q["provincia"]
-        titular(im, f"NIVEL {i} · ¿QUÉ PROVINCIA ES?", qs, t, y=335, sz=54)
+        titular(im, f"NIVEL {i} · ¿QUÉ PROVINCIA ES?", qs, t, y=405, sz=54)   # bajo la marca (y=298)
         p_sil = fit([n], (220, 500, 860, 1080))
         p_map = self.full_pr
         if t < ar:
@@ -408,7 +408,7 @@ class Video:
     def f_duelo(self, im, i, t):
         q = self.Q[i - 1]
         qs, qe, ar, ae = self.tramos(i)
-        titular(im, q["pregunta"], qs, t, y=335, sz=52)
+        titular(im, q["pregunta"], qs, t, y=405, sz=52)
         A, B = q["a"], q["b"]
         boxA, boxB = (115, 500, 520, 890), (560, 500, 965, 890)
         kA, kB = fit(A["provincias"], boxA)[2], fit(B["provincias"], boxB)[2]

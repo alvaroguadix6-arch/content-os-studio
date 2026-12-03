@@ -1,0 +1,108 @@
+{
+ "tipo": "silueta",
+ "gancho": "Solo la silueta: ¿cuántas aciertas?",
+ "titulo_portada": "Solo la silueta: ¿cuántas aciertas?",
+ "sub": "Del nivel 1 al 5 · cada vez más difícil",
+ "voz_gancho": "Solo la silueta. ¿Cuántas?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala de 0/5 a 5/5 y reta a alguien de tu provincia",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco, y reta a alguien que diga que se sabe el mapa.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos"
+ ],
+ "descripcion": "Solo la silueta: ¿cuántas aciertas? 🧩🇪🇸\n\nCinco siluetas de provincias, de la más fácil a la más difícil. La última casi nadie la saca.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos: un reto nuevo cada noche de prueba.",
+ "fuentes": [
+  {
+   "dato": "Aquí nace el Ebro",
+   "fuente": "Confederación Hidrográfica del Ebro, ficha de la masa de agua de Fontibre (Cantabria)",
+   "url": "https://www.chebro.es/documents/20121/417147/ES091001_Fontibre_Ficha_General.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Provincias del mapa provincial",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Aquí está el lago de Sanabria",
+   "fuente": "MITECO, Catálogo Nacional de Reservas Hidrológicas: Lago de Sanabria",
+   "url": "https://www.miteco.gob.es/es/agua/temas/delimitacion-y-restauracion-del-dominio-publico-hidraulico/catalogo-nacional-de-reservas-hidrologicas/informacion/duero/lago-sanabria.html",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "La provincia con más municipios",
+   "fuente": "INE, número de municipios por provincia (1-1-2025)",
+   "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm",
+   "consultado": "2026-12-03"
+  }
+ ],
+ "preguntas": [
+  {
+   "provincia": "Cantabria",
+   "respuesta": "Cantabria",
+   "tiempo": 3,
+   "pista": "Aquí nace el Ebro",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Cantabria!",
+   "fuente": {
+    "texto": "Confederación Hidrográfica del Ebro, ficha de la masa de agua de Fontibre (Cantabria)",
+    "url": "https://www.chebro.es/documents/20121/417147/ES091001_Fontibre_Ficha_General.pdf"
+   }
+  },
+  {
+   "provincia": "Zaragoza",
+   "respuesta": "Zaragoza",
+   "tiempo": 3.5,
+   "pista": null,
+   "voz_q": "Nivel dos. ¿Qué provincia es?",
+   "voz_a": "¡Zaragoza!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "provincia": "Zamora",
+   "respuesta": "Zamora",
+   "tiempo": 4,
+   "pista": "Aquí está el lago de Sanabria",
+   "voz_q": "Nivel tres. ¿Qué provincia es?",
+   "voz_a": "¡Zamora!",
+   "fuente": {
+    "texto": "MITECO, Catálogo Nacional de Reservas Hidrológicas: Lago de Sanabria",
+    "url": "https://www.miteco.gob.es/es/agua/temas/delimitacion-y-restauracion-del-dominio-publico-hidraulico/catalogo-nacional-de-reservas-hidrologicas/informacion/duero/lago-sanabria.html"
+   }
+  },
+  {
+   "provincia": "Burgos",
+   "respuesta": "Burgos",
+   "tiempo": 4,
+   "pista": "La provincia con más municipios",
+   "voz_q": "Nivel cuatro. ¿Qué provincia es?",
+   "voz_a": "¡Burgos!",
+   "fuente": {
+    "texto": "INE, número de municipios por provincia (1-1-2025)",
+    "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  },
+  {
+   "provincia": "Lleida",
+   "respuesta": "Lleida",
+   "tiempo": 4.5,
+   "pista": null,
+   "voz_q": "Nivel cinco. ¿Qué provincia es?",
+   "voz_a": "¡Lleida!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 2,
+ "tema": "bosque"
+}

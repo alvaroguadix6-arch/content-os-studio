@@ -1,56 +1,102 @@
 {
  "tipo": "silueta",
  "gancho": "¿Reconoces estas 5 provincias solo por su silueta?",
+ "titulo_portada": "¿Reconoces estas 5 provincias solo por su silueta?",
  "sub": "Del nivel 1 al 5 · cada vez más difícil",
- "voz_gancho": "Cinco provincias. Solo su silueta. ¿Llegas al nivel cinco?",
- "cierre": "¿Cuántas has acertado?",
- "cierre_sub": "Comenta tu nota y reta a alguien de tu provincia",
- "voz_cierre": "¿Cuántas has acertado? Escríbelo en los comentarios y reta a alguien que diga que se sabe el mapa.",
+ "voz_gancho": "¿Reconoces estas siluetas?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala de 0/5 a 5/5 y reta a alguien de tu provincia",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco, y reta a alguien que diga que se sabe el mapa.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos"
+ ],
+ "descripcion": "¿Reconoces estas 5 provincias solo por su silueta? 🧩🇪🇸\n\nSolo la silueta, sin mapa ni vecinas. Las dos últimas traen pista… y aun así cuestan.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos: un reto nuevo cada noche de prueba.",
  "fuentes": [
-  "Instituto Geográfico Nacional: límites provinciales",
-  "Confederación Hidrográfica del Duero (nacimiento en Picos de Urbión, Soria)",
-  "Ayuntamientos de Teruel y Ávila"
+  {
+   "dato": "Provincias del mapa provincial",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Aquí nace el Duero",
+   "fuente": "Turismo de Castilla y León, Ruta del Duero: Duruelo de la Sierra (nacimiento del Duero en los Picos de Urbión, Soria)",
+   "url": "https://www.turismocastillayleon.com/en/heritage-culture/duero-route/duruelo-de-la-sierra",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Murallas Patrimonio de la Humanidad",
+   "fuente": "UNESCO, Ciudad vieja de Ávila con sus iglesias extramuros (Patrimonio Mundial, 1985)",
+   "url": "https://whc.unesco.org/es/list/348",
+   "consultado": "2026-12-03"
+  }
  ],
  "preguntas": [
   {
    "provincia": "Asturias",
    "respuesta": "Asturias",
-   "tiempo": 5,
+   "tiempo": 3,
    "pista": null,
    "voz_q": "Nivel uno. ¿Qué provincia es?",
-   "voz_a": "¡Asturias!"
+   "voz_a": "¡Asturias!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
   },
   {
    "provincia": "Madrid",
    "respuesta": "Madrid",
-   "tiempo": 6,
+   "tiempo": 3.5,
    "pista": null,
    "voz_q": "Nivel dos. ¿Qué provincia es?",
-   "voz_a": "¡Madrid!"
+   "voz_a": "¡Madrid!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
   },
   {
    "provincia": "Soria",
    "respuesta": "Soria",
-   "tiempo": 7,
+   "tiempo": 4,
    "pista": "Aquí nace el Duero",
    "voz_q": "Nivel tres. ¿Qué provincia es?",
-   "voz_a": "¡Soria!"
+   "voz_a": "¡Soria!",
+   "fuente": {
+    "texto": "Turismo de Castilla y León, Ruta del Duero: Duruelo de la Sierra (nacimiento del Duero en los Picos de Urbión, Soria)",
+    "url": "https://www.turismocastillayleon.com/en/heritage-culture/duero-route/duruelo-de-la-sierra"
+   }
   },
   {
    "provincia": "Teruel",
    "respuesta": "Teruel",
-   "tiempo": 8,
-   "pista": "La ciudad de los Amantes",
+   "tiempo": 4,
+   "pista": null,
    "voz_q": "Nivel cuatro. ¿Qué provincia es?",
-   "voz_a": "¡Teruel!"
+   "voz_a": "¡Teruel!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
   },
   {
    "provincia": "Ávila",
    "respuesta": "Ávila",
-   "tiempo": 9,
-   "pista": "Murallas medievales casi intactas",
+   "tiempo": 4.5,
+   "pista": "Murallas Patrimonio de la Humanidad",
    "voz_q": "Nivel cinco. ¿Qué provincia es?",
-   "voz_a": "¡Ávila!"
+   "voz_a": "¡Ávila!",
+   "fuente": {
+    "texto": "UNESCO, Ciudad vieja de Ávila con sus iglesias extramuros (Patrimonio Mundial, 1985)",
+    "url": "https://whc.unesco.org/es/list/348"
+   }
   }
- ]
+ ],
+ "serie_n": 1,
+ "tema": "noche"
 }

@@ -1,0 +1,123 @@
+{
+ "tipo": "niveles",
+ "gancho": "Nivel cinco: casi nadie lo acierta",
+ "titulo_portada": "Nivel cinco: casi nadie lo acierta",
+ "sub": "5 niveles · la última es de récord",
+ "voz_gancho": "Nivel cinco: casi nadie lo acierta",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "Nivel cinco: casi nadie lo acierta 🎮🇪🇸\n\n5 niveles de geografía española. El último va de récords: ¿qué provincia tiene más pueblos?\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos para el siguiente reto: uno cada dos días.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "A Coruña, Málaga y Segovia son provincias del mapa provincial",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Teruel 14.797 km² frente a Guadalajara 12.168 km²",
+   "fuente": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf",
+   "consultado": "2026-12-03"
+  },
+  {
+   "dato": "Burgos es la provincia con más municipios: 371",
+   "fuente": "INE, número de municipios por provincia (1-1-2025)",
+   "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm",
+   "consultado": "2026-12-03"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "A Coruña",
+   "respuesta": "A Coruña",
+   "tiempo": 3,
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡A Coruña!",
+   "dificultad": 1,
+   "motivo": "provincia costera muy conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Málaga",
+   "respuesta": "Málaga",
+   "tiempo": 3,
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Málaga!",
+   "dificultad": 2,
+   "motivo": "silueta sola, con la costa como única pista",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Guadalajara",
+    "Teruel"
+   ],
+   "provincia": "Teruel",
+   "respuesta": "Teruel",
+   "dato": "Unos 2.600 km² más que Guadalajara",
+   "tiempo": 3.5,
+   "voz_q": "Nivel tres. ¿Cuál es más grande?",
+   "voz_a": "¡Teruel! Unos dos mil seiscientos kilómetros cuadrados más.",
+   "dificultad": 3,
+   "motivo": "comparación con diferencia clara, pero obliga a pensar en tamaños",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2024 y 2025, tabla 1.1 (datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2024/FORMATO%20PDF/AE24-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Segovia",
+   "respuesta": "Segovia",
+   "tiempo": 4,
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Segovia!",
+   "dificultad": 4,
+   "motivo": "solo la región; provincia pequeña de interior entre Madrid y Valladolid",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "pregunta": "¿Qué provincia tiene más municipios?",
+   "provincia": "Burgos",
+   "respuesta": "Burgos · 371 municipios",
+   "tiempo": 4,
+   "voz_q": "Nivel extremo. ¿Qué provincia tiene más municipios?",
+   "voz_a": "¡Burgos! Trescientos setenta y un municipios.",
+   "pausa_a": 0.9,
+   "dificultad": 5,
+   "motivo": "pregunta de récord sin pista; casi todos dicen Madrid, Barcelona o Salamanca",
+   "fuente": {
+    "texto": "INE, número de municipios por provincia (1-1-2025)",
+    "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  }
+ ],
+ "serie_n": 5,
+ "tema": "noche"
+}
