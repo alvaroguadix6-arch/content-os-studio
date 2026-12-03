@@ -70,7 +70,7 @@
    "vista": "pregunta",
    "pregunta": "¿En qué provincia está el punto más al sur de la Europa continental?",
    "provincia": "Cádiz",
-   "respuesta": "Cádiz · Punta de Tarifa",
+   "respuesta": "Cádiz",
    "tiempo": 3.5,
    "voz_q": "Nivel tres. ¿En qué provincia está el punto más al sur de la Europa continental?",
    "voz_a": "¡Cádiz! En la punta de Tarifa.",
@@ -79,7 +79,8 @@
    "fuente": {
     "texto": "Wikipedia: Punta de Tarifa (punto más meridional de la Europa continental)",
     "url": "https://en.wikipedia.org/wiki/Punta_de_Tarifa"
-   }
+   },
+   "dato": "En la Punta de Tarifa"
   },
   {
    "vista": "region",

@@ -105,7 +105,7 @@
    "vista": "pregunta",
    "pregunta": "¿Qué provincia tiene más municipios?",
    "provincia": "Burgos",
-   "respuesta": "Burgos · 371 municipios",
+   "respuesta": "Burgos",
    "tiempo": 4,
    "voz_q": "Nivel extremo. ¿Qué provincia tiene más municipios?",
    "voz_a": "¡Burgos! Trescientos setenta y un municipios.",
@@ -115,7 +115,8 @@
    "fuente": {
     "texto": "INE, número de municipios por provincia (1-1-2025)",
     "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
-   }
+   },
+   "dato": "371 municipios: récord de España"
   }
  ],
  "serie_n": 5,

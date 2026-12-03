@@ -5,7 +5,7 @@
  "sub": "Del nivel 1 al 5 · cada vez más difícil",
  "voz_gancho": "¿Reconoces estas siluetas?",
  "cierre": "¿Cuál es tu puntuación?",
- "cierre_sub": "Coméntala de 0/5 a 5/5 y reta a alguien de tu provincia",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
  "voz_cierre": "Comenta tu puntuación, de cero a cinco, y reta a alguien que diga que se sabe el mapa.",
  "hashtags": [
   "#quiz",
@@ -29,7 +29,7 @@
    "consultado": "2026-12-03"
   },
   {
-   "dato": "Murallas Patrimonio de la Humanidad",
+   "dato": "Murallas UNESCO",
    "fuente": "UNESCO, Ciudad vieja de Ávila con sus iglesias extramuros (Patrimonio Mundial, 1985)",
    "url": "https://whc.unesco.org/es/list/348",
    "consultado": "2026-12-03"
@@ -88,7 +88,7 @@
    "provincia": "Ávila",
    "respuesta": "Ávila",
    "tiempo": 4.5,
-   "pista": "Murallas Patrimonio de la Humanidad",
+   "pista": "Murallas UNESCO",
    "voz_q": "Nivel cinco. ¿Qué provincia es?",
    "voz_a": "¡Ávila!",
    "fuente": {
