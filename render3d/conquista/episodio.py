@@ -268,7 +268,71 @@ def guion(st):
              f"Defiende tu pueblo en los comentarios. Nos vemos en el episodio {letras(sig)}.")
     L.append(("cta", (premio + " " if premio else "") + pide,
               ["Comenta", "votos", "conquistará"] + (["Novedad", "vídeo", "dedicado", "propio"] if premio else [])))
-    return L
+    return arranque(L, st)
+
+
+# Dic-2026 (aprobado): la gente ve ~8 s de cada episodio, sea cual sea su duración, y los de ~26 s retienen 9-10 puntos
+# más que los de 33-38 s. El episodio empieza con lo más sorprendente del día (el número va en pantalla, no en la voz)
+# y dura 24-27 s. Solo cambia el guion: votos, reglas y territorios son los mismos.
+SEG_CARACTER, PAUSA_INTRO, PAUSA, COLA = 0.0515, 0.45, 0.3, 1.6   # medido en los episodios 8-10
+DURACION_OBJETIVO = (24.0, 27.0)
+
+
+def duracion_estimada(L):
+    return sum(len(t) * SEG_CARACTER + (PAUSA_INTRO if k == "intro" else PAUSA) for k, t, _ in L) + COLA
+
+
+def _sin_y(txt):
+    for pre in ("Y arriba, ", "Y ojo: ", "Y "):
+        if txt.startswith(pre):
+            txt = txt[len(pre)].upper() + txt[len(pre) + 1:]
+    return txt
+
+
+def arranque(L, st):
+    """Primera frase = el titular del día; después se recorta lo secundario hasta 24-27 s."""
+    d = {k: (t, kw) for k, t, kw in L}
+    orden = [k for k, _, _ in L]
+    ep, nuevos = st["episodio"], st["votos_nuevos"]
+    sig = ep + 1
+    if st.get("votos_pendientes"):
+        d["intro"] = ("Los votos de ayer se suman en el próximo episodio. Así está hoy el mapa.", ["votos", "mapa"])
+    elif nuevos == 0:
+        d["intro"] = ("¡Hoy el mapa no se ha movido! Tu voto puede cambiarlo todo.", ["mapa", "voto"])
+    else:
+        stats = d["intro"]
+        lid = st["pueblos"][0]
+        cambio_lider = not lid["nuevo"] and lid["puesto_antes"] != 1
+        titular = ("lider" if cambio_lider else
+                   next((k for k in ("invasion", "salto", "rivalidad") if k in d), "lider"))
+        quien = {"lider": [lid["idx"]], "invasion": list(st.get("_inv", ())), "salto": [st.get("_salto")],
+                 "rivalidad": list(st.get("_riv", ()))}[titular]
+        if all(w is not None for w in quien) and quien:
+            st["_titular"] = (titular, quien)
+        if titular == "lider":
+            d["intro"] = d["lider"]
+            pueblos = len(st["pueblos"])
+            vn = f"{letras_m(nuevos)} voto{'s' if nuevos != 1 else ''} nuevo{'s' if nuevos != 1 else ''}"
+            d["lider"] = (V(ep, f"Hoy llegan {vn} y ya hay {letras_m(pueblos)} pueblos en guerra.",
+                            f"{vn.capitalize()} hoy: {letras_m(pueblos)} pueblos luchan por España."), ["votos", "guerra", "luchan"])
+        else:
+            t, kw = d.pop(titular)
+            d["intro"] = (_sin_y(t), kw + stats[1])
+            orden.remove(titular)
+    # recorte: primero lo secundario; el líder, el top 5 y el «comenta» siempre se quedan
+    corto = {"top": V(ep, "Así queda el top cinco. ¿Está tu pueblo?", "Top cinco del día. ¿Ves el tuyo?"),
+             "cta": V(ep, f"Comenta tu pueblo y tu provincia. Mañana, en el episodio {letras(sig)}, lo verás en el mapa.",
+                      f"Cada comentario es un voto. Comenta tu pueblo y nos vemos en el episodio {letras(sig)}.")}
+    lista = lambda: [(k, *d[k]) for k in orden if k in d]
+    for k in ("provincias", "rivalidad", "salto", "invasion"):
+        if duracion_estimada(lista()) <= DURACION_OBJETIVO[1] - 0.5:
+            break
+        if k in d:
+            d.pop(k)
+    for k in ("top", "cta"):
+        if duracion_estimada(lista()) > DURACION_OBJETIVO[1] - 0.5 and k in d:
+            d[k] = (corto[k], d[k][1])
+    return lista()
 
 
 def premio_voz(st):
@@ -368,8 +432,13 @@ class Video:
             return [(0.0, fx, fy, fz * 1.25), (self.duration, *full)]
         st = self.st
         lid = st["pueblos"][0]["idx"]
-        keys.append((0.0, *full))
-        keys.append((L["intro"]["end"], *full))
+        if st.get("_titular"):   # el primer fotograma ya enseña lo que cuenta la primera frase
+            tv = self.territory_view(st["_titular"][1])
+            keys.append((0.0, tv[0], tv[1], tv[2] * 0.92))
+            keys.append((L["intro"]["end"], *tv))
+        else:
+            keys.append((0.0, *full))
+            keys.append((L["intro"]["end"], *full))
         lv = self.territory_view([lid])
         keys.append((L["lider"]["start"] + 0.7, *lv))
         keys.append((L["lider"]["end"] + 0.2, lv[0], lv[1], lv[2] * 1.08))
@@ -721,12 +790,31 @@ class Video:
             self.episode_overlay(img, d, t, cam)
         self.header(img, d, t)
         self.caption(img, d, t)
-        self.text(d, (540, BRAND_Y), "N I V E L   O C U L T O", 24, (190, 170, 240), "ExtraBold")
+        if not self.launch and 2.0 <= t < self.L["cta"]["start"]:
+            self.comenta(d, t)
+        else:
+            self.text(d, (540, BRAND_Y), "N I V E L   O C U L T O", 24, (190, 170, 240), "ExtraBold")
         return img.convert("RGB")
+
+    def comenta(self, d, t):
+        """Dic-2026: «Comenta tu pueblo» visible desde el segundo 2 (la mayoría se va hacia el segundo 8)."""
+        a = back((t - 2.0) / 0.35)
+        txt = "COMENTA TU PUEBLO Y PROVINCIA"
+        f = font("Black", 28)
+        w = d.textlength(txt, font=f) * a
+        pul = 1 + 0.03 * math.sin(t * 5)
+        d.rounded_rectangle([540 - w / 2 - 24 * pul, BRAND_Y - 24, 540 + w / 2 + 24 * pul, BRAND_Y + 24], 24, fill=PINK, outline=WHITE, width=3)
+        if a > 0.6:
+            self.text(d, (540, BRAND_Y + 1), txt, 28, WHITE, "Black")
 
     def episode_overlay(self, img, d, t, cam):
         L, st = self.L, self.st
-        if t < L["intro"]["end"] + 0.3:
+        tit = (st.get("_titular") or ("",))[0]
+        if tit in ("invasion", "rivalidad") and t < L["intro"]["end"] + 0.3:
+            a = back((t - 0.05) / 0.4)
+            self.text(d, (540, 520), "VS" if tit == "rivalidad" else "¡INVASIÓN!", int(110 * a) + 1,
+                      YEL if tit == "rivalidad" else (255, 80, 80), "Black", "mm", 8, INK)
+        elif t < L["intro"]["end"] + 0.3:
             self.chips(img, d, t, [(f"+{miles(st['votos_nuevos'])}", "VOTOS NUEVOS", YEL), (miles(len(st["pueblos"])), "PUEBLOS", (120, 220, 255)),
                                    (f"{st['conquistado']:.1f}%".replace(".", ","), "CONQUISTADO", PINK)], 0.4)
         if "provincias" in L and L["provincias"]["start"] - 0.1 <= t <= L["provincias"]["end"] + 0.3:
