@@ -123,6 +123,8 @@ def test_conquista_arranca_con_titular_y_dura_24_27():
         assert not g[0][1].startswith("Episodio"), (ep, g[0])
         assert episodio.duracion_estimada(g) <= episodio.DURACION_OBJETIVO[1], (ep, episodio.duracion_estimada(g))
         assert {"intro", "lider", "cta"} <= {k for k, _, _ in g}, ep
+    st = conquista.estado(os.path.join(CONQ, "temporada1"), 11)   # un empate de pueblos de 1 voto no es titular
+    assert episodio.guion(st)[0][1].startswith("Abanto"), episodio.guion(st)[0]
 
 
 def test_contar_votos_reconoce_y_no_duplica():
