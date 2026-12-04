@@ -289,6 +289,18 @@ def _sin_y(txt):
     return txt
 
 
+def _es_titular(k, st):
+    """Solo abre el episodio lo que de verdad sorprende: una invasión, un salto de 3 votos o más, o el duelo por el
+    liderato. Un empate entre pueblos de 1 voto no es titular (04-12: el ep. 11 abría con Aljaraque-Gibraleón)."""
+    P = {p["idx"]: p for p in st["pueblos"]}
+    if k == "salto":
+        s = P.get(st.get("_salto"))
+        return bool(s) and s["votos"] - s["votos_antes"] >= 3
+    if k == "rivalidad":
+        return st["pueblos"][0]["idx"] in st.get("_riv", ())
+    return True
+
+
 def arranque(L, st):
     """Primera frase = el titular del día; después se recorta lo secundario hasta 24-27 s."""
     d = {k: (t, kw) for k, t, kw in L}
@@ -304,7 +316,7 @@ def arranque(L, st):
         lid = st["pueblos"][0]
         cambio_lider = not lid["nuevo"] and lid["puesto_antes"] != 1
         titular = ("lider" if cambio_lider else
-                   next((k for k in ("invasion", "salto", "rivalidad") if k in d), "lider"))
+                   next((k for k in ("invasion", "salto", "rivalidad") if k in d and _es_titular(k, st)), "lider"))
         quien = {"lider": [lid["idx"]], "invasion": list(st.get("_inv", ())), "salto": [st.get("_salto")],
                  "rivalidad": list(st.get("_riv", ()))}[titular]
         if all(w is not None for w in quien) and quien:
