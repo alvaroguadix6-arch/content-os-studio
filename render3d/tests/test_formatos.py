@@ -112,6 +112,19 @@ def test_zonas_seguras_conquista():
         assert not malos, (ep, malos)
 
 
+def test_conquista_arranca_con_titular_y_dura_24_27():
+    """Dic-2026: la primera frase es el resultado del día (sin «Episodio N…») y el guion cabe en ≤ 27 s."""
+    sys.path.insert(0, CONQ)
+    import conquista
+    import episodio
+    for ep in range(3, 11):
+        st = conquista.estado(os.path.join(CONQ, "temporada1"), ep)
+        g = episodio.guion(st)
+        assert not g[0][1].startswith("Episodio"), (ep, g[0])
+        assert episodio.duracion_estimada(g) <= episodio.DURACION_OBJETIVO[1], (ep, episodio.duracion_estimada(g))
+        assert {"intro", "lider", "cta"} <= {k for k, _, _ in g}, ep
+
+
 def test_contar_votos_reconoce_y_no_duplica():
     sys.path.insert(0, CONQ)
     import contar
