@@ -410,7 +410,7 @@ class Video:
         qs, qe, ar, ae = self.tramos(i)
         titular(im, q["pregunta"], qs, t, y=405, sz=52)
         A, B = q["a"], q["b"]
-        boxA, boxB = (115, 500, 520, 890), (560, 500, 965, 890)
+        boxA, boxB = (115, 590, 520, 970), (560, 590, 965, 970)   # bajo el título (que va bajo la marca)
         kA, kB = fit(A["provincias"], boxA)[2], fit(B["provincias"], boxB)[2]
         k = min(kA, kB)  # escala común: tamaños comparables de verdad
         prA, prB = fit(A["provincias"], boxA, k), fit(B["provincias"], boxB, k)
@@ -425,9 +425,9 @@ class Video:
                 hl=None if dim or not rev else C["provincias"], hl_col=col))
             dx = int((1 - min(1, u)) * (-200 if side == 0 else 200))
             im.alpha_composite(lay, (dx, 0))
-            chip(im, x, 435, C["nombre"].upper(), bg=(70, 70, 110) if dim else col, fg=WHITE, sz=28, a=min(1, max(0, u)))
+            chip(im, x, 545, C["nombre"].upper(), bg=(70, 70, 110) if dim else col, fg=WHITE, sz=28, a=min(1, max(0, u)))
         if not rev:
-            glow_text(im, (540, 700), "VS", font("Black", max(8, 120 * max(0.2, min(1.2, u)))), col=YEL, glow=(255, 80, 140), r=20)
+            glow_text(im, (540, 780), "VS", font("Black", max(8, 120 * max(0.2, min(1.2, u)))), col=YEL, glow=(255, 80, 140), r=20)
             temporizador(im, 540, 1170, qe, ar - qe, t)
         else:  # barras con los datos verificados
             g = ease((t - ar) / 0.8)
@@ -439,7 +439,7 @@ class Video:
                 ImageDraw.Draw(im).rounded_rectangle([x - 90, 1300 - h, x + 90, 1300], 22, fill=(80, 80, 120) if dim else col)
                 glow_text(im, (x, 1300 - h - 34), txt, font("Black", 36), glow=(col if not dim else (80, 80, 120)), r=8, a=g)
             if t >= ar + 0.6:
-                chip(im, 540, 700, ("GANA " + (A if win == "a" else B)["nombre"]).upper(), sz=40, sc=back((t - ar - 0.6) / 0.4))
+                chip(im, 540, 780, ("GANA " + (A if win == "a" else B)["nombre"]).upper(), sz=40, sc=back((t - ar - 0.6) / 0.4))
 
     # ── formato 3: preguntas por niveles ──
     def zoom_pr(self, n, z):
