@@ -1,0 +1,13 @@
+{
+ "guion": [
+  ["gancho", "¿Y si Santiago Abascal fuera investido presidente del Gobierno? Esto es lo que tendría que pasar. Ojo: es una hipótesis."],
+  ["realidad", "Hoy, la realidad es otra: el PP ganó el veintinueve de noviembre con ciento treinta y dos escaños, y negocia con Vox la investidura de Feijóo."],
+  ["rey", "Primero, el Rey consulta a los partidos y propone un candidato. Ese candidato defiende su programa en el Congreso."],
+  ["votos", "Para ganar a la primera, necesita ciento setenta y seis votos. Vox tiene cincuenta y dos. Solo llegaría si, por ejemplo, el PP votara a favor: ciento ochenta y cuatro."],
+  ["segunda", "Si no los consigue, dos días después basta con más síes que noes."],
+  ["programa", "¿Qué llevaría a ese debate? Su programa propone derogar la Ley de Vivienda, bajar impuestos, y prohibir las regularizaciones masivas de inmigrantes."],
+  ["moncloa", "Después, el Rey lo nombra, promete el cargo en la Zarzuela, y entra en La Moncloa."],
+  ["cta", "Y tú, ¿qué crees que cambiaría en España con Abascal como presidente? Te leo en los comentarios."]
+ ],
+ "pausas": {"gancho": 0.35, "realidad": 0.3, "rey": 0.25, "votos": 0.3, "segunda": 0.3, "programa": 0.3, "moncloa": 0.35}
+}
