@@ -741,6 +741,9 @@ def _render(args):
     return k
 
 
+import retos_nuevos  # noqa: E402  formatos en prueba (14-12): solo añaden f_falta y f_ordenar
+retos_nuevos.instalar(sys.modules[__name__])
+
 if __name__ == "__main__":
     if sys.argv[1] == "portada":
         portada(json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3])
