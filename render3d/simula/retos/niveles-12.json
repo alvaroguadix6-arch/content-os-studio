@@ -1,0 +1,118 @@
+{
+ "tipo": "niveles",
+ "gancho": "Aquí se nota quién sabe geografía",
+ "titulo_portada": "Aquí se nota quién sabe geografía",
+ "sub": "5 niveles · la provincia de los 362 municipios",
+ "voz_gancho": "¿Sabes geografía?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "Aquí se nota quién sabe geografía 🎮🇪🇸\n\nUna provincia de Castilla y León tiene 362 municipios, solo superada por Burgos. ¿La adivinas? Y en el nivel extremo, Zaragoza contra Cuenca.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nCada día a las 14:30, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Salamanca 362 municipios, Burgos 371",
+   "fuente": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+   "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Zaragoza 17.275 km² frente a Cuenca 17.139 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Córdoba",
+   "respuesta": "Córdoba",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Córdoba!",
+   "motivo": "provincia conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Valladolid",
+   "respuesta": "Valladolid",
+   "voz_q": "Nivel dos. Sin el mapa completo.",
+   "voz_a": "¡Valladolid!",
+   "motivo": "solo la región; se confunde con Palencia o Zamora",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Huelva",
+   "respuesta": "Huelva",
+   "voz_q": "Nivel tres. ¿De quién es esta silueta?",
+   "voz_a": "¡Huelva, en Andalucía!",
+   "motivo": "silueta sola; se confunde con Sevilla",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia tiene más municipios después de Burgos?",
+   "provincia": "Salamanca",
+   "respuesta": "Salamanca",
+   "voz_q": "Nivel cuatro. ¿Qué provincia tiene más municipios después de Burgos?",
+   "voz_a": "¡Salamanca!",
+   "dato": "362 municipios: solo Burgos tiene más",
+   "motivo": "pregunta trampa: muchos dicen Madrid o Barcelona",
+   "fuente": {
+    "texto": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+    "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Cuenca",
+    "Zaragoza"
+   ],
+   "provincia": "Zaragoza",
+   "respuesta": "Zaragoza",
+   "dato": "136 km² más que Cuenca",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Zaragoza! Por ciento treinta y seis kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 17.275 frente a 17.139 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 12,
+ "tema": "bosque"
+}

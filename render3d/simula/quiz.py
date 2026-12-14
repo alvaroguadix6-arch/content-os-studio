@@ -1,4 +1,4 @@
-"""NIVEL OCULTO · Quiz del mapa de España: 5 preguntas, cuenta atrás de 5 s y la provincia se ilumina con la respuesta.
+"""NIVEL OCULTO · Quiz del mapa de España: 5 preguntas, cuenta atrás de 3,5-4,5 s (crece con la dificultad) y la provincia se ilumina con la respuesta.
 
     QUIZ=monumentos python quiz.py frames --narracion dir/      → fotogramas f%05d.jpg (30 fps)
     QUIZ=monumentos python montaje.py quiz --narracion dir/ --frames frames/ --out x.mp4   → MP4 con voz, música y efectos
@@ -169,7 +169,7 @@ class Video:
         self.Q = json.load(open(os.path.join(HERE, "quizzes", self.quiz + ".json"), encoding="utf-8"))
         L = {l["key"]: l for l in nar["lines"]}
         self.L = L
-        self.duration = L["outro"]["end"] + 1.4
+        self.duration = L["outro"]["end"] + 0.9
         self.scenes = [(0.0, "intro")] + [(L[f"q{i}"]["start"] - 0.15, f"q{i}") for i in range(1, 6)] + [(L["outro"]["start"] - 0.1, "outro")]
         self.base = None
 
@@ -187,10 +187,11 @@ class Video:
         sabias = self.Q.get("modo") == "sabias"
         for i in range(1, 6):
             t0, t1 = self.L[f"q{i}"]["end"], self.L[f"a{i}"]["start"]
-            for k in ([] if sabias else range(5)):
-                ts = t0 + k * (t1 - t0) / 5
+            n = 0 if sabias else math.ceil(t1 - t0 - 1e-6)
+            for k in range(n):   # un tic por segundo real; el último, más fuerte
+                ts = t0 + k
                 ev.append((ts, "tick", 0.9))
-                ev.append((ts, "beep", 0.12 if k < 4 else 0.22))
+                ev.append((ts, "beep", 0.12 if k < n - 1 else 0.22))
             ev.append((t1 - 0.05, "shimmer", 0.5))
             ev.append((t1, "pop", 0.6))
         return ev
@@ -320,7 +321,7 @@ class Video:
         if self.Q.get("modo") == "sabias":
             self.card(img, d, t0, t, "¿CUÁL NO SABÍAS?", "Dímelo en los comentarios", 62)
             return
-        self.card(img, d, t0, t, "¿CUÁNTAS HAS ACERTADO?", "Dímelo en los comentarios", 62)
+        self.card(img, d, t0, t, "¿CUÁNTAS HAS ACERTADO?", "Coméntalo y reta a alguien", 62)
         self.progreso(d, 5, True)
         a = back((t - t0 - 0.3) / 0.5)
         y = CD_Y
@@ -331,6 +332,13 @@ class Video:
                 d.ellipse([x - r, y - r, x + r, y + r], fill=(46, 52, 128), outline=YEL, width=5)
                 d.text((x, y), n, font=font("Black", max(1, int(60 * a))), fill=(255, 255, 255), anchor="mm")
         d.text((540, CD_Y + 90), "/ 5", font=font("ExtraBold", 40), fill=(220, 210, 255), anchor="mm", stroke_width=4, stroke_fill=(30, 16, 70))
+        u = back((t - t0 - 1.2) / 0.45)   # llamada a seguir: discreta y al final, cuando ya se ha visto todo
+        if u > 0.02:
+            f = font("ExtraBold", max(1, int(34 * min(1.0, u))))
+            txt = "SÍGUENOS · UN QUIZ NUEVO CADA DÍA"
+            w = d.textlength(txt, font=f) + 56
+            d.rounded_rectangle([540 - w / 2, CD_Y + 150, 540 + w / 2, CD_Y + 206], 28, fill=PINK)
+            d.text((540, CD_Y + 178), txt, font=f, fill=(255, 255, 255), anchor="mm")
 
     def progreso(self, d, i, resuelta):
         """Barra de progreso de 5 tramos (fase 2, retención): se ve cuánto falta. Abajo en el centro, fuera del
@@ -393,10 +401,11 @@ class Video:
                 d.ellipse([540 - r - 8, cy - r - 8, 540 + r + 8, cy + r + 8], fill=(20, 12, 50))
                 d.ellipse([540 - r, cy - r, 540 + r, cy + r], outline=(70, 62, 140), width=12)
                 frac = 0.0 if t < qe else min(1.0, (t - qe) / max(0.1, ans - qe))
-                n = 5 if t < qe else max(1, 5 - int(frac * 5))
+                dur = max(0.1, ans - qe)   # segundos reales (la cuenta atrás ya no es siempre de 5)
+                n = math.ceil(dur) if t < qe else max(1, math.ceil(dur - (t - qe) - 1e-6))
                 col = (90, 230, 120) if n >= 4 else YEL if n >= 2 else (255, 80, 80)
                 d.arc([540 - r, cy - r, 540 + r, cy + r], -90, -90 + 360 * (1 - frac), fill=col, width=12)
-                ph = ((t - qe) * 5 / max(0.1, ans - qe)) % 1 if t >= qe else 0.5
+                ph = (dur - (t - qe)) % 1 if t >= qe else 0.5
                 sc = 1 + 0.25 * max(0, 1 - ph * 4)
                 d.text((540, cy + 2), str(n), font=font("Black", int(66 * sc * a) + 1), fill=(255, 255, 255), anchor="mm")
         # respuesta

@@ -213,7 +213,8 @@ def guion(st):
                     f"Nuevo en el mapa: {s['nombre']} aparece con {letras(g)} votos.",
                     f"Atención a {s['nombre']}: debuta con {letras(g)} votos.")
         elif s["puesto_antes"] and s["puesto_antes"] > s["puesto"]:
-            txt = f"{s['nombre']} sube {letras(s['puesto_antes'] - s['puesto'])} puestos con {letras(g)} votos nuevos."
+            sube = s['puesto_antes'] - s['puesto']
+            txt = f"{s['nombre']} sube {'un puesto' if sube == 1 else letras(sube) + ' puestos'} con {letras(g)} votos nuevos."
         else:
             txt = V(ep, f"{s['nombre']} suma {letras(g)} votos más.", f"{s['nombre']} no se rinde: {letras(g)} votos nuevos.",
                     f"Empujón de {s['nombre']}: {letras(g)} votos más.", f"{s['nombre']} aprieta con {letras(g)} votos.")
@@ -268,7 +269,160 @@ def guion(st):
              f"Defiende tu pueblo en los comentarios. Nos vemos en el episodio {letras(sig)}.")
     L.append(("cta", (premio + " " if premio else "") + pide,
               ["Comenta", "votos", "conquistará"] + (["Novedad", "vídeo", "dedicado", "propio"] if premio else [])))
-    return L
+    return arranque(L, st)
+
+
+# Dic-2026 (aprobado): la gente ve ~8 s de cada episodio, sea cual sea su duración, y los de ~26 s retienen 9-10 puntos
+# más que los de 33-38 s. El episodio empieza con lo más sorprendente del día (el número va en pantalla, no en la voz)
+# y dura 24-27 s. Solo cambia el guion: votos, reglas y territorios son los mismos.
+SEG_CARACTER, PAUSA_INTRO, PAUSA, COLA = 0.0515, 0.45, 0.3, 1.6   # medido en los episodios 8-10
+DURACION_OBJETIVO = (24.0, 27.0)
+
+
+def duracion_estimada(L):
+    return sum(len(t) * SEG_CARACTER + (PAUSA_INTRO if k == "intro" else PAUSA) for k, t, _ in L) + COLA
+
+
+def _sin_y(txt):
+    for pre in ("Y arriba, ", "Y ojo: ", "Y "):
+        if txt.startswith(pre):
+            txt = txt[len(pre)].upper() + txt[len(pre) + 1:]
+    return txt
+
+
+def _es_titular(k, st):
+    """Solo abre el episodio lo que de verdad sorprende: una invasión, un salto de 3 votos o más, o el duelo por el
+    liderato. Un empate entre pueblos de 1 voto no es titular (04-12: el ep. 11 abría con Aljaraque-Gibraleón)."""
+    P = {p["idx"]: p for p in st["pueblos"]}
+    if k == "salto":
+        s = P.get(st.get("_salto"))
+        return bool(s) and s["votos"] - s["votos_antes"] >= 3
+    if k == "rivalidad":
+        return st["pueblos"][0]["idx"] in st.get("_riv", ())
+    return True
+
+
+ORDINAL = {1: "primero", 2: "segundo", 3: "tercero", 4: "cuarto", 5: "quinto"}
+
+
+def _puntos(st, d):
+    """14-12 (aprobado): la noticia más importante del día abre el episodio. Cada candidata puntúa por lo que de
+    verdad ha pasado: un cambio de líder lo gana todo; un salto vale 3 puntos por voto (+ los puestos que sube y si
+    entra en el podio); una invasión, 8 + 2 por municipio. Así, 39 votos de golpe (Monegrillo, ep. 20) ganan a la
+    invasión diaria del líder, que abría los episodios 12-20."""
+    P = {p["idx"]: p for p in st["pueblos"]}
+    lid = st["pueblos"][0]
+    c = {}
+    if not lid["nuevo"] and lid["puesto_antes"] != 1:
+        c["lider"] = 1000
+    s = P.get(st.get("_salto"))
+    if "salto" in d and s and _es_titular("salto", st):
+        sube = 0 if s["nuevo"] else max(0, (s["puesto_antes"] or 99) - s["puesto"])
+        c["salto"] = 3 * (s["votos"] - s["votos_antes"]) + 6 * min(sube, 5) + (10 if s["puesto"] <= 3 else 0)
+    if "invasion" in d and st["invasiones"]:
+        c["invasion"] = 8 + 2 * min(st["invasiones"][0]["municipios"], 10)
+    if "rivalidad" in d and _es_titular("rivalidad", st):
+        c["rivalidad"] = 40
+    return c
+
+
+def _titular_previo(st):
+    """El titular con el que abrió el episodio anterior (se recalcula igual, sin mirar más atrás)."""
+    if st.get("_sin_previo") or st["episodio"] <= 1 or not st.get("_ruta"):
+        return None
+    try:
+        prev = conquista.estado(st["_ruta"], st["episodio"] - 1)
+    except Exception:  # sin votos del anterior en disco: no hay nada que evitar
+        return None
+    prev["_sin_previo"] = True
+    guion(prev)
+    return prev.get("_titular")
+
+
+def _quien(k, st):
+    return {"lider": [st["pueblos"][0]["idx"]], "invasion": list(st.get("_inv", ())), "salto": [st.get("_salto")],
+            "rivalidad": list(st.get("_riv", ()))}[k]
+
+
+def elegir_titular(st, d):
+    """La candidata con más puntos; si repite el titular de ayer (mismo tipo y mismos pueblos) vale un tercio, y si
+    solo repite el tipo, un 70 %: cada día abre con algo distinto salvo que de verdad sea lo más importante."""
+    c = _puntos(st, d)
+    prev = _titular_previo(st)
+    if prev:
+        for k in list(c):
+            if k == prev[0]:
+                c[k] *= 0.35 if set(_quien(k, st)) & set(prev[1]) else 0.7
+    return max(c, key=c.get) if c else "lider"
+
+
+def _texto_salto(st, ep):
+    s = next(p for p in st["pueblos"] if p["idx"] == st["_salto"])
+    g, n = s["votos"] - s["votos_antes"], s["nombre"]
+    if g < 10:
+        return None
+    txt = V(ep, f"¡{n} se dispara: {letras(g)} votos en un solo día!", f"¡Bombazo en {n}: {letras(g)} votos de golpe!",
+            f"¡{n} arrasa: {letras(g)} votos nuevos de golpe!")
+    if not s["nuevo"] and s["puesto"] <= 3 and (s["puesto_antes"] or 99) > s["puesto"]:
+        txt += f" Y ya es {ORDINAL[s['puesto']]}."
+    return txt, [n.split()[0], "dispara", "Bombazo", "arrasa", "votos"]
+
+
+def arranque(L, st):
+    """Primera frase = la noticia más importante del día (sin repetir la de ayer); después se ajusta a 24-27 s."""
+    d = {k: (t, kw) for k, t, kw in L}
+    orden = [k for k, _, _ in L]
+    ep, nuevos = st["episodio"], st["votos_nuevos"]
+    sig = ep + 1
+    if st.get("votos_pendientes"):
+        d["intro"] = ("Los votos de ayer se suman en el próximo episodio. Así está hoy el mapa.", ["votos", "mapa"])
+    elif nuevos == 0:
+        d["intro"] = ("¡Hoy el mapa no se ha movido! Tu voto puede cambiarlo todo.", ["mapa", "voto"])
+    else:
+        stats = d["intro"]
+        titular = elegir_titular(st, d)
+        quien = _quien(titular, st)
+        if all(w is not None for w in quien) and quien:
+            st["_titular"] = (titular, quien)
+        if titular == "lider":
+            d["intro"] = d["lider"]
+            pueblos = len(st["pueblos"])
+            vn = f"{letras_m(nuevos)} voto{'s' if nuevos != 1 else ''} nuevo{'s' if nuevos != 1 else ''}"
+            d["lider"] = (V(ep, f"Hoy llegan {vn} y ya hay {letras_m(pueblos)} pueblos en guerra.",
+                            f"{vn.capitalize()} hoy: {letras_m(pueblos)} pueblos luchan por España."), ["votos", "guerra", "luchan"])
+        else:
+            t, kw = d.pop(titular)
+            if titular == "salto" and _texto_salto(st, ep):
+                t, kw = _texto_salto(st, ep)
+            d["intro"] = (_sin_y(t), kw + stats[1])
+            orden.remove(titular)
+    # recorte: primero lo secundario; el líder, el top 5 y el «comenta» siempre se quedan
+    corto = {"top": V(ep, "Así queda el top cinco. ¿Está tu pueblo?", "Top cinco del día. ¿Ves el tuyo?"),
+             "cta": V(ep, f"Comenta tu pueblo y tu provincia. Mañana, en el episodio {letras(sig)}, lo verás en el mapa.",
+                      f"Cada comentario es un voto. Comenta tu pueblo y nos vemos en el episodio {letras(sig)}.")}
+    lista = lambda: [(k, *d[k]) for k in orden if k in d]
+    quitados = {}
+    for k in ("provincias", "rivalidad", "salto", "invasion"):
+        if duracion_estimada(lista()) <= DURACION_OBJETIVO[1] - 0.5:
+            break
+        if k in d:
+            quitados[k] = d.pop(k)
+    for k in ("top", "cta"):
+        if duracion_estimada(lista()) > DURACION_OBJETIVO[1] - 0.5 and k in d:
+            d[k] = (corto[k], d[k][1])
+    # y al revés: si se queda corto (< 24 s), vuelve lo que se quitó y cabe, empezando por lo más importante
+    for k in ("invasion", "salto", "rivalidad", "provincias"):
+        if duracion_estimada(lista()) >= DURACION_OBJETIVO[0] + 0.3:
+            break
+        if k in quitados:
+            d[k] = quitados.pop(k)
+            if duracion_estimada(lista()) > DURACION_OBJETIVO[1] - 0.5:
+                quitados[k] = d.pop(k)
+    if duracion_estimada(lista()) < DURACION_OBJETIVO[0] + 0.3 and nuevos and st.get("_titular", ("lider",))[0] != "lider":
+        vn = f"{letras_m(nuevos)} voto{'s' if nuevos != 1 else ''} nuevo{'s' if nuevos != 1 else ''}"
+        t, kw = d["lider"]
+        d["lider"] = (t + f" Hoy llegan {vn}.", kw)
+    return lista()
 
 
 def premio_voz(st):
@@ -368,8 +522,13 @@ class Video:
             return [(0.0, fx, fy, fz * 1.25), (self.duration, *full)]
         st = self.st
         lid = st["pueblos"][0]["idx"]
-        keys.append((0.0, *full))
-        keys.append((L["intro"]["end"], *full))
+        if st.get("_titular"):   # el primer fotograma ya enseña lo que cuenta la primera frase
+            tv = self.territory_view(st["_titular"][1])
+            keys.append((0.0, tv[0], tv[1], tv[2] * 0.92))
+            keys.append((L["intro"]["end"], *tv))
+        else:
+            keys.append((0.0, *full))
+            keys.append((L["intro"]["end"], *full))
         lv = self.territory_view([lid])
         keys.append((L["lider"]["start"] + 0.7, *lv))
         keys.append((L["lider"]["end"] + 0.2, lv[0], lv[1], lv[2] * 1.08))
@@ -552,11 +711,13 @@ class Video:
 
     # ── etiquetas de pueblos ──
     def labels(self, img, d, t, cam):
+        self._etiquetas = []   # cajas dibujadas en este fotograma (las pruebas comprueban que no pisan los rótulos)
         if self.launch or not self.st["pueblos"]:
             return
         if t >= self.L.get("top", self.L["cta"])["start"] + 0.2:
             return  # TOP 5 y llamada final: sin rótulos sobre el mapa
-        placed = []
+        placed = list(self.reservado(t))
+        nres = len(placed)
         # primero los pueblos de los que se está hablando en ese momento
         focus = [self.st["pueblos"][0]["idx"]]
         for key, who in (("rivalidad", self.st.get("_riv", ())), ("invasion", self.st.get("_inv", ())), ("salto", [self.st.get("_salto")]),
@@ -566,7 +727,7 @@ class Video:
         byidx = {p["idx"]: p for p in self.st["pueblos"]}
         cand = [byidx[i] for i in dict.fromkeys(focus) if i in byidx] + [p for p in self.st["pueblos"] if p["idx"] not in focus]
         for p in cand:
-            if len(placed) >= 12:
+            if len(placed) - nres >= 12:
                 break
             k = self.order.index(p["idx"])
             appear = self.tc[self.own_cur == k]
@@ -593,7 +754,8 @@ class Video:
                 d1 = 1.7 * size + 100
                 offs += [(0, d1), (0, -d1), (-(fw / 2 + 60), 0), (fw / 2 + 60, 0), (-(fw / 2 + 60), d1), (-(fw / 2 + 60), -d1)]
             for dx, dy in offs:
-                bx = (sx + dx - fw / 2 - 14, sy + dy - size - 34, sx + dx + fw / 2 + 14, sy + dy + 30 + size * 0.5)
+                corona = (0.35 * size + 20) if p["domina"] else 0   # la corona va encima del nombre
+                bx = (sx + dx - fw / 2 - 14, sy + dy - size - 34 - corona, sx + dx + fw / 2 + 14, sy + dy + 30 + size * 0.5)
                 if ZS.inseguro(bx) or bx[3] > SUB_BOTTOM - 130:  # dentro de la zona segura y sin tapar subtítulos
                     continue
                 if any(not (bx[2] < q[0] or bx[0] > q[2] or bx[3] < q[1] or bx[1] > q[3]) for q in placed):
@@ -603,6 +765,7 @@ class Video:
             if box is None:
                 continue
             placed.append(box)
+            self._etiquetas.append(box)
             col = tuple(conquista.PALETA[k % len(conquista.PALETA)])
             if (lx, ly) != (sx, sy):
                 d.line([(sx, sy), (lx, ly)], fill=WHITE, width=3)
@@ -642,7 +805,7 @@ class Video:
     def top5(self, img, d, t, t0):
         P = self.st["pueblos"][:5]
         a = out3((t - t0) / 0.5)
-        x0 = 118 - (1 - a) * 1100
+        x0 = 118 - (1 - a) * 40   # entra con un deslizamiento corto: nunca asoma fuera de la zona segura
         y0 = 785  # panel 744×560 entre x=118 y x=862 (iconos a la derecha) e y=695-1255, sin tocar subtítulos
         PW = 744
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -721,12 +884,31 @@ class Video:
             self.episode_overlay(img, d, t, cam)
         self.header(img, d, t)
         self.caption(img, d, t)
-        self.text(d, (540, BRAND_Y), "N I V E L   O C U L T O", 24, (190, 170, 240), "ExtraBold")
+        if not self.launch and 2.0 <= t < self.L["cta"]["start"]:
+            self.comenta(d, t)
+        else:
+            self.text(d, (540, BRAND_Y), "N I V E L   O C U L T O", 24, (190, 170, 240), "ExtraBold")
         return img.convert("RGB")
+
+    def comenta(self, d, t):
+        """Dic-2026: «Comenta tu pueblo» visible desde el segundo 2 (la mayoría se va hacia el segundo 8)."""
+        a = back((t - 2.0) / 0.35)
+        txt = "COMENTA TU PUEBLO Y PROVINCIA"
+        f = font("Black", 28)
+        w = d.textlength(txt, font=f) * a
+        pul = 1 + 0.03 * math.sin(t * 5)
+        d.rounded_rectangle([540 - w / 2 - 24 * pul, BRAND_Y - 24, 540 + w / 2 + 24 * pul, BRAND_Y + 24], 24, fill=PINK, outline=WHITE, width=3)
+        if a > 0.6:
+            self.text(d, (540, BRAND_Y + 1), txt, 28, WHITE, "Black")
 
     def episode_overlay(self, img, d, t, cam):
         L, st = self.L, self.st
-        if t < L["intro"]["end"] + 0.3:
+        tit = (st.get("_titular") or ("",))[0]
+        if self.rotulo(tit) and t < L["intro"]["end"] + 0.3:
+            a = back((t - 0.05) / 0.4)
+            txt, col = self.rotulo(tit)
+            self.text(d, (540, 520), txt, fit_size(d, txt, int(110 * a) + 1, 700), col, "Black", "mm", 8, INK)
+        elif t < L["intro"]["end"] + 0.3:
             self.chips(img, d, t, [(f"+{miles(st['votos_nuevos'])}", "VOTOS NUEVOS", YEL), (miles(len(st["pueblos"])), "PUEBLOS", (120, 220, 255)),
                                    (f"{st['conquistado']:.1f}%".replace(".", ","), "CONQUISTADO", PINK)], 0.4)
         if "provincias" in L and L["provincias"]["start"] - 0.1 <= t <= L["provincias"]["end"] + 0.3:
@@ -738,12 +920,43 @@ class Video:
         for key in ("rivalidad", "invasion"):
             if key in L and L[key]["start"] - 0.1 <= t <= L[key]["end"] + 0.3:
                 a = back((t - L[key]["start"]) / 0.4)
-                txt = "VS" if key == "rivalidad" else "¡INVASIÓN!"
-                self.text(d, (540, 520), txt, int(110 * a) + 1, YEL if key == "rivalidad" else (255, 80, 80), "Black", "mm", 8, INK)
+                txt, col = self.rotulo(key)
+                self.text(d, (540, 520), txt, fit_size(d, txt, int(110 * a) + 1, 700), col, "Black", "mm", 8, INK)
         if "top" in L and L["top"]["start"] <= t <= L["cta"]["start"] - 0.05:
             self.top5(img, d, t, L["top"]["start"])
         if t >= L["cta"]["start"]:
             self.cta(img, d, t, L["cta"]["start"])
+
+    def rotulo(self, key):
+        """Rótulo grande de la noticia: el mismo grito que dice la voz (no siempre «¡INVASIÓN!») o los votos del salto."""
+        st = self.st
+        if key == "rivalidad":
+            return "VS", YEL
+        if key == "invasion":
+            frase = next((t for k, t, _ in self.script if k in ("invasion", "intro") and t.startswith("¡")), "")
+            for grito in ("¡Frontera rota!", "¡Ataque!", "¡Invasión!"):
+                if frase.startswith(grito):
+                    return grito.upper(), (255, 80, 80)
+            return "¡INVASIÓN!", (255, 80, 80)
+        if key == "salto" and st.get("_salto") is not None:
+            s = self.P(st["_salto"])
+            return f"+{miles(s['votos'] - s['votos_antes'])} VOTOS", (90, 230, 120)
+        return None
+
+    def reservado(self, t):
+        """Zonas que ocupan en ese instante los rótulos grandes y los contadores: ahí no se ponen etiquetas de pueblos
+        (14-12: «ESTELLA-LIZARRA» y «HARO» quedaban debajo de «¡INVASIÓN!» en el primer segundo)."""
+        L, st = self.L, self.st
+        cajas = []
+        tit = (st.get("_titular") or ("",))[0]
+        if t < L["intro"]["end"] + 0.3:
+            cajas.append((60, 430, 1020, 610) if self.rotulo(tit) else (90, CHIPS_Y - 90, 990, CHIPS_Y + 90))
+        for key in ("rivalidad", "invasion"):
+            if key in L and L[key]["start"] - 0.1 <= t <= L[key]["end"] + 0.3:
+                cajas.append((60, 430, 1020, 610))
+        if "provincias" in L and L["provincias"]["start"] - 0.1 <= t <= L["provincias"]["end"] + 0.3:
+            cajas.append((90, CHIPS_Y - 90, 990, CHIPS_Y + 90))
+        return cajas
 
     def cta(self, img, d, t, t0):
         a = back((t - t0) / 0.45)

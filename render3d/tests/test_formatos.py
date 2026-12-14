@@ -112,6 +112,57 @@ def test_zonas_seguras_conquista():
         assert not malos, (ep, malos)
 
 
+def test_conquista_arranca_con_titular_y_dura_24_27():
+    """Dic-2026: la primera frase es el resultado del día (sin «Episodio N…») y el guion cabe en ≤ 27 s."""
+    sys.path.insert(0, CONQ)
+    import conquista
+    import episodio
+    for ep in range(3, 11):
+        st = conquista.estado(os.path.join(CONQ, "temporada1"), ep)
+        g = episodio.guion(st)
+        assert not g[0][1].startswith("Episodio"), (ep, g[0])
+        assert episodio.duracion_estimada(g) <= episodio.DURACION_OBJETIVO[1], (ep, episodio.duracion_estimada(g))
+        assert {"intro", "lider", "cta"} <= {k for k, _, _ in g}, ep
+    st = conquista.estado(os.path.join(CONQ, "temporada1"), 11)   # un empate de pueblos de 1 voto no es titular
+    assert episodio.guion(st)[0][1].startswith("Abanto"), episodio.guion(st)[0]
+
+
+def test_descripcion_conquista_abre_con_la_noticia():
+    """14-12 (aprobado): la descripción empieza con la misma noticia que el vídeo, con las cifras del recuento."""
+    t20, _ = formatos.texto_conquista(os.path.join(CONQ, "temporada1"), 20)
+    assert t20.startswith("Episodio 20 de Tu pueblo conquista España: Monegrillo suma 39 votos nuevos y pasa al tercer puesto."), t20
+    assert "Abanto sigue primero con 204 votos." in t20.split("\n")[0]
+    t12, _ = formatos.texto_conquista(os.path.join(CONQ, "temporada1"), 12)
+    assert "Abanto le quita 2 municipios a Moyuela y sigue primero con 149 votos." in t12, t12
+    for w in ("arrasa", "bombazo", "dispara"):   # sin exagerar
+        assert w not in (t20 + t12).lower()
+
+
+def test_conquista_noticia_del_dia_sin_repetir_ni_solapar():
+    """14-12: abre la noticia más importante (Monegrillo, +39 votos en el ep. 20, y no otra invasión del líder), el
+    titular no repite el de ayer si hay otra noticia, el guion dura 24-27 s y ninguna etiqueta pisa los rótulos."""
+    sys.path.insert(0, CONQ)
+    import conquista
+    import episodio
+    T = os.path.join(CONQ, "temporada1")
+    for ep in range(11, 21):
+        g = episodio.guion(conquista.estado(T, ep))
+        assert episodio.DURACION_OBJETIVO[0] <= episodio.duracion_estimada(g) <= episodio.DURACION_OBJETIVO[1], (ep, episodio.duracion_estimada(g))
+    st = conquista.estado(T, 20)
+    g = episodio.guion(st)
+    assert st["_titular"][0] == "salto" and g[0][1].startswith("¡Monegrillo") and "treinta y nueve" in g[0][1], g[0]
+    st13 = conquista.estado(T, 13)   # ep. 13: salto de Moyuela tras la invasión del 12
+    episodio.guion(st13)
+    assert st13["_titular"][0] != "invasion", st13["_titular"]
+    v = episodio.Video(formatos.narracion_sintetica({"guion": [[k, t] for k, t, _ in g], "pausas": {}}), T, 20)
+    for t in (0.2, 0.6, 1.0, 1.4, 2.0, 3.0):
+        v.frame(t)
+        for b in v._etiquetas:
+            for r in v.reservado(t):
+                assert b[2] < r[0] or b[0] > r[2] or b[3] < r[1] or b[1] > r[3], (t, b, r)
+    assert not ZS.fuera_de_zona(v, paso=1.0)
+
+
 def test_contar_votos_reconoce_y_no_duplica():
     sys.path.insert(0, CONQ)
     import contar

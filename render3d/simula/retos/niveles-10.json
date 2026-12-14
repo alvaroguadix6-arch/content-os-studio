@@ -1,0 +1,112 @@
+{
+ "tipo": "niveles",
+ "gancho": "Provincias que casi nadie sitúa",
+ "titulo_portada": "Provincias que casi nadie sitúa",
+ "sub": "5 niveles · la más grande de Cataluña",
+ "voz_gancho": "¿Las sabes situar?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "Provincias que casi nadie sitúa 🎮🇪🇸\n\nLa provincia más grande de Cataluña no es Barcelona. Y el nivel extremo enfrenta a dos vecinas casi iguales.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nCada día a las 14:30, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Lleida 12.163 km² frente a Barcelona 7.734 km²; Córdoba 13.772 km² frente a Jaén 13.486 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Pontevedra",
+   "respuesta": "Pontevedra",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Pontevedra!",
+   "motivo": "provincia de costa conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Tarragona",
+   "respuesta": "Tarragona",
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Tarragona!",
+   "motivo": "silueta sola de una provincia de costa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Guadalajara",
+   "respuesta": "Guadalajara",
+   "voz_q": "Nivel tres. Sin el mapa completo.",
+   "voz_a": "¡Guadalajara!",
+   "motivo": "solo la región; se confunde con Cuenca o Soria",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Cuál es la provincia más grande de Cataluña?",
+   "provincia": "Lleida",
+   "respuesta": "Lleida",
+   "voz_q": "Nivel cuatro. ¿Cuál es la provincia más grande de Cataluña?",
+   "voz_a": "¡Lleida!",
+   "dato": "12.163 km²: más que Barcelona",
+   "motivo": "pregunta trampa: muchos dicen Barcelona",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Jaén",
+    "Córdoba"
+   ],
+   "provincia": "Córdoba",
+   "respuesta": "Córdoba",
+   "dato": "286 km² más que Jaén",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Córdoba! Por menos de trescientos kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "vecinas casi iguales: 13.772 frente a 13.486 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 10,
+ "tema": "oceano"
+}

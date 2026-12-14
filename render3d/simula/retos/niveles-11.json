@@ -1,0 +1,112 @@
+{
+ "tipo": "niveles",
+ "gancho": "5 niveles. Cero pistas",
+ "titulo_portada": "5 niveles. Cero pistas",
+ "sub": "5 niveles · Andalucía con trampa",
+ "voz_gancho": "Cero pistas.",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "5 niveles. Cero pistas 🎮🇪🇸\n\n¿Cuál es la provincia más pequeña de Andalucía? Casi todo el mundo falla. Y el nivel extremo: Valencia contra Asturias.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nCada día a las 14:30, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Málaga 7.308 km² frente a Cádiz 7.440 km²; Valencia 10.813 km² frente a Asturias 10.606 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Alacant/Alicante",
+   "respuesta": "Alicante",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Alicante!",
+   "motivo": "provincia de costa conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Cuál es la provincia más pequeña de Andalucía?",
+   "provincia": "Málaga",
+   "respuesta": "Málaga",
+   "voz_q": "Nivel dos. ¿Cuál es la provincia más pequeña de Andalucía?",
+   "voz_a": "¡Málaga!",
+   "dato": "7.308 km²: un poco menos que Cádiz",
+   "motivo": "pregunta trampa: muchos dicen Cádiz",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Bizkaia/Vizcaya",
+   "respuesta": "Bizkaia",
+   "voz_q": "Nivel tres. ¿De quién es esta silueta?",
+   "voz_a": "¡Vizcaya!",
+   "motivo": "silueta sola de una provincia pequeña",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Jaén",
+   "respuesta": "Jaén",
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Jaén, en Andalucía!",
+   "motivo": "solo la región; se confunde con Córdoba o Granada",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "València/Valencia",
+    "Asturias"
+   ],
+   "provincia": "València/Valencia",
+   "respuesta": "Valencia",
+   "dato": "207 km² más que Asturias",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Valencia! Por unos doscientos kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "trampa visual: Asturias parece mayor con su costa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 11,
+ "tema": "volcan"
+}

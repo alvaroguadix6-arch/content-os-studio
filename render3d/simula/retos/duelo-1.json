@@ -2,14 +2,29 @@
  "tipo": "duelo",
  "gancho": "Duelo de comunidades",
  "sub": "5 combates · elige antes de que acabe el tiempo",
- "voz_gancho": "Duelo de comunidades. Cinco combates. ¿Cuántos aciertas?",
- "cierre": "¿Ha ganado tu comunidad?",
- "cierre_sub": "Mándaselo a alguien de la otra comunidad",
- "voz_cierre": "¿Cuántos has acertado? Mándaselo a alguien de la otra comunidad y que lo intente.",
+ "voz_gancho": "¡Duelo de comunidades!",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
  "fuentes": [
-  "INE, Estadística continua de población 2026 (provisional): Andalucía 8.778.051 (1-7-2026) y Cataluña ≈8,21 millones (1-4-2026)",
-  "INE: relación de municipios por comunidad (Castilla y León 2.248, Cataluña 947)",
-  "MAPA, Anuario de Estadística (superficies por comunidad, redondeadas a la centena)"
+  {
+   "dato": "Superficies por comunidad",
+   "fuente": "IGN, Atlas Nacional de España: superficie por comunidad autónoma (CyL 94.218,64 km²; CLM 79.447,25; Aragón 47.739,74; Cataluña 32.112,47). Coincide con el INE redondeado a la centena",
+   "url": "https://atlasnacional.ign.es/wane/Cartograf%C3%ADa_general_de_Espa%C3%B1a",
+   "consultado": "2026-12-04"
+  },
+  {
+   "dato": "Población de Andalucía y Cataluña",
+   "fuente": "INE: Estadística Continua de Población, 2.º trimestre de 2026 (Andalucía 8.778.051 a 1-7-2026) y Censo Anual de Población 2026 (Cataluña 8.206.276 a 1-1-2026)",
+   "url": "https://www.ine.es/dyngs/Prensa/Censo22026.pdf",
+   "consultado": "2026-12-04"
+  },
+  {
+   "dato": "Municipios y provincias por comunidad",
+   "fuente": "INE, relación de municipios por provincia y comunidad (1-1-2025); MAPA, Anuario 2025, tabla 5.5: Castilla y León 2.248 y Cataluña 947",
+   "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm",
+   "consultado": "2026-12-04"
+  }
  ],
  "preguntas": [
   {
@@ -43,14 +58,29 @@
     "texto": "≈79.400 km²"
    },
    "ganador": "a",
-   "tiempo": 5,
-   "voz_q": "Duelo uno. ¿Cuál es más grande: Castilla y León o Castilla-La Mancha?",
+   "tiempo": 3,
+   "voz_q": "Duelo uno. ¿Cuál es más grande?",
    "voz_a": "¡Castilla y León!",
-   "respuesta": "Castilla y León"
+   "respuesta": "Castilla y León",
+   "fuente": {
+    "texto": "IGN, Atlas Nacional de España: superficie por comunidad autónoma (CyL 94.218,64 km²; CLM 79.447,25; Aragón 47.739,74; Cataluña 32.112,47). Coincide con el INE redondeado a la centena",
+    "url": "https://atlasnacional.ign.es/wane/Cartograf%C3%ADa_general_de_Espa%C3%B1a"
+   }
   },
   {
    "pregunta": "¿Cuál tiene más habitantes?",
    "a": {
+    "nombre": "Cataluña",
+    "provincias": [
+     "Barcelona",
+     "Girona",
+     "Lleida",
+     "Tarragona"
+    ],
+    "valor": 8.2,
+    "texto": "8,2 M"
+   },
+   "b": {
     "nombre": "Andalucía",
     "provincias": [
      "Almería",
@@ -65,22 +95,15 @@
     "valor": 8.8,
     "texto": "8,8 M"
    },
-   "b": {
-    "nombre": "Cataluña",
-    "provincias": [
-     "Barcelona",
-     "Girona",
-     "Lleida",
-     "Tarragona"
-    ],
-    "valor": 8.2,
-    "texto": "8,2 M"
-   },
-   "ganador": "a",
-   "tiempo": 6,
-   "voz_q": "Duelo dos. ¿Quién tiene más habitantes: Andalucía o Cataluña?",
-   "voz_a": "¡Andalucía, por poco!",
-   "respuesta": "Andalucía"
+   "ganador": "b",
+   "tiempo": 3,
+   "voz_q": "Duelo dos. ¿Cuál tiene más habitantes?",
+   "voz_a": "¡Andalucía!",
+   "respuesta": "Andalucía",
+   "fuente": {
+    "texto": "INE: Estadística Continua de Población, 2.º trimestre de 2026 (Andalucía 8.778.051 a 1-7-2026) y Censo Anual de Población 2026 (Cataluña 8.206.276 a 1-1-2026)",
+    "url": "https://www.ine.es/dyngs/Prensa/Censo22026.pdf"
+   }
   },
   {
    "pregunta": "¿Cuál es más grande?",
@@ -106,14 +129,33 @@
     "texto": "≈32.100 km²"
    },
    "ganador": "a",
-   "tiempo": 6,
-   "voz_q": "Duelo tres. ¿Cuál es más grande: Aragón o Cataluña?",
+   "tiempo": 3.5,
+   "voz_q": "Duelo tres. ¿Cuál es más grande?",
    "voz_a": "¡Aragón!",
-   "respuesta": "Aragón"
+   "respuesta": "Aragón",
+   "fuente": {
+    "texto": "IGN, Atlas Nacional de España: superficie por comunidad autónoma (CyL 94.218,64 km²; CLM 79.447,25; Aragón 47.739,74; Cataluña 32.112,47). Coincide con el INE redondeado a la centena",
+    "url": "https://atlasnacional.ign.es/wane/Cartograf%C3%ADa_general_de_Espa%C3%B1a"
+   }
   },
   {
    "pregunta": "¿Cuál tiene más provincias?",
    "a": {
+    "nombre": "Andalucía",
+    "provincias": [
+     "Almería",
+     "Cádiz",
+     "Córdoba",
+     "Granada",
+     "Huelva",
+     "Jaén",
+     "Málaga",
+     "Sevilla"
+    ],
+    "valor": 8,
+    "texto": "8"
+   },
+   "b": {
     "nombre": "Castilla y León",
     "provincias": [
      "Ávila",
@@ -129,26 +171,15 @@
     "valor": 9,
     "texto": "9"
    },
-   "b": {
-    "nombre": "Andalucía",
-    "provincias": [
-     "Almería",
-     "Cádiz",
-     "Córdoba",
-     "Granada",
-     "Huelva",
-     "Jaén",
-     "Málaga",
-     "Sevilla"
-    ],
-    "valor": 8,
-    "texto": "8"
-   },
-   "ganador": "a",
-   "tiempo": 7,
-   "voz_q": "Duelo cuatro. ¿Quién tiene más provincias: Castilla y León o Andalucía?",
+   "ganador": "b",
+   "tiempo": 3.5,
+   "voz_q": "Duelo cuatro. ¿Cuál tiene más provincias?",
    "voz_a": "¡Castilla y León, con nueve!",
-   "respuesta": "Castilla y León"
+   "respuesta": "Castilla y León",
+   "fuente": {
+    "texto": "INE, relación de municipios por provincia y comunidad (1-1-2025); MAPA, Anuario 2025, tabla 5.5: Castilla y León 2.248 y Cataluña 947",
+    "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
   },
   {
    "pregunta": "¿Cuál tiene más municipios?",
@@ -180,10 +211,24 @@
     "texto": "947"
    },
    "ganador": "a",
-   "tiempo": 8,
-   "voz_q": "Duelo final. ¿Quién tiene más municipios: Castilla y León o Cataluña?",
+   "tiempo": 4,
+   "voz_q": "Duelo final. ¿Cuál tiene más municipios?",
    "voz_a": "¡Castilla y León, más del doble!",
-   "respuesta": "Castilla y León"
+   "respuesta": "Castilla y León",
+   "fuente": {
+    "texto": "INE, relación de municipios por provincia y comunidad (1-1-2025); MAPA, Anuario 2025, tabla 5.5: Castilla y León 2.248 y Cataluña 947",
+    "url": "https://ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
   }
+ ],
+ "serie_n": 1,
+ "tema": "noche",
+ "descripcion": "Duelo de comunidades ⚔️🇪🇸\n\n5 combates de datos: superficie, habitantes, provincias y municipios. ¿Cuántos aciertas?\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a alguien de la otra comunidad 👇\nSíguenos para el siguiente duelo.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#comunidades",
+  "#retos"
  ]
 }

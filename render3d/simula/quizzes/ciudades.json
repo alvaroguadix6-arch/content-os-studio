@@ -6,7 +6,7 @@
   "MÁS GRANDES",
   "QUE SU *CAPITAL*"
  ],
- "intro": "La capital no siempre es la ciudad más grande. ¿Sabes cuál es? Cinco preguntas.",
+ "intro": "La capital no siempre es la ciudad más grande. ¿Cuál es?",
  "hashtags": [
   "#quiz",
   "#españa",
@@ -23,7 +23,7 @@
    ],
    "respuesta": "Vigo",
    "detalle": "La más poblada de Galicia",
-   "voz_q": "¿Qué ciudad gallega tiene más habitantes que Santiago y A Coruña?",
+   "voz_q": "¿Qué ciudad gallega supera a Santiago y A Coruña?",
    "voz_a": "¡Vigo!"
   },
   {
@@ -47,7 +47,7 @@
    ],
    "respuesta": "Jerez de la Frontera",
    "detalle": "El doble de habitantes que Cádiz",
-   "voz_q": "En la provincia de Cádiz, ¿qué ciudad supera a la capital?",
+   "voz_q": "En Cádiz, ¿qué ciudad supera a la capital?",
    "voz_a": "¡Jerez de la Frontera!"
   },
   {
@@ -71,12 +71,12 @@
    ],
    "respuesta": "Badajoz",
    "detalle": "Más del doble que Mérida",
-   "voz_q": "¿Y la más poblada de Extremadura? No es Mérida.",
+   "voz_q": "¿Y en Extremadura? No es Mérida.",
    "voz_a": "¡Badajoz!"
   }
  ],
  "fuentes": [
   "INE: cifras oficiales de población de los municipios españoles a 1 de enero de 2025 (RD 1117/2025)"
  ],
- "outro": "¿Cuántas has acertado? Dímelo en los comentarios."
+ "outro": "Comenta cuántas aciertas y reta a alguien."
 }
