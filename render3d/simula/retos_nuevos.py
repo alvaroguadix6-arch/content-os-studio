@@ -65,7 +65,7 @@ def instalar(R):
         ops = q["opciones"]                      # orden en pantalla (izquierda → derecha)
         orden = q["orden"]                        # de mayor a menor (verificado con fuente)
         km = q["km2"]
-        xs = (230, 470, 710)
+        xs = (240, 500, 760)   # chips y cifras dentro de la zona segura (lateral 110, iconos x ≥ 870)
         boxes = [(x - 105, 660, x + 105, 900) for x in xs]
         k = min(R.fit([m], b)[2] for m, b in zip(ops, boxes))
         u = R.back((t - qs) / 0.5)
@@ -77,7 +77,7 @@ def instalar(R):
             lay = self.cached(("ord", m, rev, puesto == 1), lambda m=m, pr=pr, c=c: R.capa_mapa(
                 [m], pr, fill=tuple(int(v * 0.55) for v in c), borde=c, hl=[m] if rev and puesto == 1 else None, hl_col=R.YEL))
             im.alpha_composite(lay, (0, int((1 - min(1, u)) * 120)))
-            R.chip(im, x, 625, m.split("/")[-1].upper(), bg=c, fg=R.INK, sz=26, a=min(1, max(0, u)))
+            R.chip(im, x, 625, m.split("/")[-1].upper(), bg=c, fg=R.INK, sz=26 if len(m.split("/")[-1]) <= 8 else 22, a=min(1, max(0, u)))
             if rev:
                 g = R.back((t - ar - 0.15 * (puesto - 1)) / 0.35)
                 if g > 0.02:
