@@ -4,9 +4,9 @@
 name: Render retos
 
 on:
-  push:                     # pruebas desde la rama de revisión (sin fusionar): lo lanza render3d/simula/retos/pedido.txt
-    branches: [retos-diciembre]
-    paths: ['render3d/simula/retos/pedido.txt']
+  push:                     # rama de revisión (pedido.txt) o main con pedido-auto.txt (retos del Piloto automático)
+    branches: [retos-diciembre, main]
+    paths: ['render3d/simula/retos/pedido.txt', 'render3d/simula/retos/pedido-auto.txt']
   workflow_dispatch:
     inputs:
       retos:
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   preparar:
-    if: ${{ !github.event.repository.private && ((github.event_name == 'push' && github.ref == 'refs/heads/retos-diciembre') || (github.ref == 'refs/heads/main' && inputs.confirmar == 'RENDER')) }}
+    if: ${{ !github.event.repository.private && ((github.event_name == 'push' && (github.ref == 'refs/heads/retos-diciembre' || github.ref == 'refs/heads/main')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirmar == 'RENDER')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
@@ -35,7 +35,11 @@ jobs:
         env:
           RETOS: ${{ inputs.retos }}
         run: |
-          [ -n "$RETOS" ] || export RETOS=$(tr -d ' \n' < render3d/simula/retos/pedido.txt)
+          if [ -z "$RETOS" ]; then
+            P=render3d/simula/retos/pedido.txt
+            [ "$GITHUB_REF" = refs/heads/main ] && P=render3d/simula/retos/pedido-auto.txt   # en main solo el del piloto
+            export RETOS=$(tr -d ' \n' < "$P")
+          fi
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, re
           inc = []
