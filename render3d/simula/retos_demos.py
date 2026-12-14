@@ -169,10 +169,47 @@ def instalar(R):
 instalar(retos)
 
 
+def portada(reto, out):
+    """Portada propia de cada demo (la de `retos.py` dibuja la escalera de niveles, que aquí no corresponde)."""
+    R = retos
+    tipo = reto["tipo"]
+    if tipo not in TIPOS:
+        return R.portada(reto, out)
+    serie, col = R.SERIES[tipo]
+    R.usar_tema(reto.get("tema"))
+    im = R.fondo(0.0)
+    pr = R.fit(R.PEN, (60, 760, 1020, 1400))
+    if tipo == "vf":
+        provs = reto["preguntas"][-1].get("provincias") or []
+        im.alpha_composite(R.capa_mapa(R.PEN, pr, alpha=0.55))
+        if provs:
+            im.alpha_composite(R.capa_mapa(provs, pr, hl=provs, hl_col=R.YEL, fill=R.YEL, borde=R.YEL, sombra=False))
+        R.chip(im, 335, 1330, "VERDADERO", bg=R.GREEN, fg=R.WHITE, sz=50)
+        R.chip(im, 735, 1330, "FALSO", bg=R.RED, fg=R.WHITE, sz=50)
+        R.glow_text(im, (540, 1180), "?", R.font("Black", 150), glow=R.YEL, r=20)
+    elif tipo == "pistas":
+        im.alpha_composite(R.capa_mapa(R.PEN, pr, alpha=0.35))
+        for k in range(3):
+            y = 800 + k * 170
+            R.chip(im, 540, y, f"PISTA {k + 1} · {3 - k} PUNTO{'S' if k < 2 else ''}", bg=(40, 38, 104), fg=R.WHITE, sz=44)
+        R.glow_text(im, (540, 1340), "?", R.font("Black", 170), glow=R.CYAN, r=24)
+    else:   # datos3: la provincia grande y tres datos por descubrir
+        n = reto["provincia"]
+        im.alpha_composite(R.capa_mapa([n], R.fit([n], (240, 740, 840, 1240)), hl=[n], hl_col=col, fill=tuple(int(v * 0.6) for v in col), borde=col, sombra=False))
+        for k, x in enumerate((300, 540, 780)):
+            R.chip(im, x, 1340, f"DATO {k + 1}", bg=col, sz=40)
+    d = R.ImageDraw.Draw(im)
+    d.rectangle([0, 280, R.W, 372], fill=col)
+    d.text((540, 326), serie, font=R.font("Black", 50), fill=R.INK if col not in (R.RED, R.BLUE) else R.WHITE, anchor="mm")
+    R.titular(im, reto.get("titulo_portada", reto["gancho"]), -1, 0, y=470, sz=88)
+    d.text((540, 1500), "N I V E L   O C U L T O", font=R.font("Bold", 30), fill=(200, 205, 255), anchor="mm")
+    im.convert("RGB").save(out, quality=93)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "portada":
-        retos.portada(json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3])
+        portada(json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3])
     elif cmd == "guion":
         r = json.load(open(sys.argv[2], encoding="utf-8"))
         json.dump(retos.guion(r), open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
