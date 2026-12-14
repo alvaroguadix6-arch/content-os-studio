@@ -1,0 +1,83 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "GENTILICIOS",
+ "titulo": "Gentilicios trampa: ¿de dónde son?",
+ "gancho": [
+  "GENTILICIOS",
+  "*TRAMPA*"
+ ],
+ "intro": "Gentilicios trampa. ¿De dónde es cada uno?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#gentilicios",
+  "#curiosidades"
+ ],
+ "fuentes": [
+  "Wikipedia, ficha de cada municipio (gentilicio): https://es.wikipedia.org/wiki/Ávila, https://es.wikipedia.org/wiki/Elche, https://es.wikipedia.org/wiki/Calatayud, https://es.wikipedia.org/wiki/Guadix, https://es.wikipedia.org/wiki/Ciudad_Rodrigo",
+  "INE, Relación de municipios y sus códigos: Ávila 05019, Elche 03065, Calatayud 50067, Guadix 18089, Ciudad Rodrigo 37107"
+ ],
+ "outro": "¿Cuál te ha pillado? Comenta y síguenos.",
+ "preguntas": [
+  {
+   "q": "¿De dónde son los abulenses?",
+   "prov": "Ávila",
+   "punto": [
+    -4.7,
+    40.656
+   ],
+   "respuesta": "Ávila",
+   "detalle": "Abulenses",
+   "voz_q": "¿De dónde son los abulenses?",
+   "voz_a": "¡De Ávila!"
+  },
+  {
+   "q": "¿De dónde son los ilicitanos?",
+   "prov": "Alacant/Alicante",
+   "punto": [
+    -0.699,
+    38.267
+   ],
+   "respuesta": "Elche · Alicante",
+   "detalle": "Ilicitanos",
+   "voz_q": "¿De dónde son los ilicitanos?",
+   "voz_a": "¡De Elche, en Alicante!"
+  },
+  {
+   "q": "¿De dónde son los bilbilitanos?",
+   "prov": "Zaragoza",
+   "punto": [
+    -1.643,
+    41.353
+   ],
+   "respuesta": "Calatayud · Zaragoza",
+   "detalle": "No son de Bilbao",
+   "voz_q": "¿De dónde son los bilbilitanos?",
+   "voz_a": "¡De Calatayud, en Zaragoza!"
+  },
+  {
+   "q": "¿De dónde son los accitanos?",
+   "prov": "Granada",
+   "punto": [
+    -3.138,
+    37.3
+   ],
+   "respuesta": "Guadix · Granada",
+   "detalle": "Accitanos o guadijeños",
+   "voz_q": "¿De dónde son los accitanos?",
+   "voz_a": "¡De Guadix, en Granada!"
+  },
+  {
+   "q": "¿De dónde son los mirobrigenses?",
+   "prov": "Salamanca",
+   "punto": [
+    -6.533,
+    40.6
+   ],
+   "respuesta": "Ciudad Rodrigo · Salamanca",
+   "detalle": "Mirobrigenses",
+   "voz_q": "¿De dónde son los mirobrigenses?",
+   "voz_a": "¡De Ciudad Rodrigo, en Salamanca!"
+  }
+ ]
+}
