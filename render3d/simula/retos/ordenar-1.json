@@ -1,0 +1,190 @@
+{
+ "tipo": "ordenar",
+ "gancho": "Ordena de mayor a menor",
+ "titulo_portada": "Por solo 31 km²",
+ "sub": "3 provincias · 5 rondas",
+ "voz_gancho": "¿Cuál es mayor?",
+ "cierre": "¿Acertaste la última?",
+ "cierre_sub": "Si no, comenta tu orden y puntuación",
+ "voz_cierre": "Si fallaste la última, comenta qué orden dijiste y síguenos.",
+ "descripcion": "Ordena de mayor a menor 📏🇪🇸\n\nTres provincias a la misma escala. La última ronda se decide por 31 km².\n\nSi fallaste la última, ¿qué orden dijiste? Coméntalo 👇\nSíguenos para el próximo reto.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos"
+ ],
+ "fuentes": [
+  {
+   "dato": "Superficies de las 15 provincias (Cádiz, Badajoz, Sevilla, Barcelona, Zaragoza, Murcia, Asturias, León, Burgos, Toledo, Huesca, Cuenca, Madrid, Ávila, Palencia)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Cádiz",
+    "Badajoz",
+    "Sevilla"
+   ],
+   "orden": [
+    "Badajoz",
+    "Sevilla",
+    "Cádiz"
+   ],
+   "km2": {
+    "Cádiz": 7440,
+    "Badajoz": 21769,
+    "Sevilla": 14036
+   },
+   "provincia": "Badajoz",
+   "respuesta": "Badajoz > Sevilla > Cádiz",
+   "tiempo": 3.5,
+   "voz_q": "Ronda uno.",
+   "voz_a": "¡Badajoz, luego Sevilla y Cádiz!",
+   "dificultad": 1,
+   "motivo": "gigante, mediana y pequeña",
+   "dato": "Badajoz es la mayor de España",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "pausa_a": 0.8
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Barcelona",
+    "Zaragoza",
+    "Murcia"
+   ],
+   "orden": [
+    "Zaragoza",
+    "Murcia",
+    "Barcelona"
+   ],
+   "km2": {
+    "Barcelona": 7734,
+    "Zaragoza": 17275,
+    "Murcia": 11316
+   },
+   "provincia": "Zaragoza",
+   "respuesta": "Zaragoza > Murcia > Barcelona",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos.",
+   "voz_a": "¡Zaragoza, luego Murcia y Barcelona!",
+   "dificultad": 2,
+   "motivo": "trampa: Barcelona es más pequeña que Murcia",
+   "dato": "Murcia: 11.316 km²; Barcelona: 7.734 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "pausa_a": 0.8
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Asturias",
+    "León",
+    "Burgos"
+   ],
+   "orden": [
+    "León",
+    "Burgos",
+    "Asturias"
+   ],
+   "km2": {
+    "Asturias": 10606,
+    "León": 15568,
+    "Burgos": 14022
+   },
+   "provincia": "León",
+   "respuesta": "León > Burgos > Asturias",
+   "tiempo": 4,
+   "voz_q": "Ronda tres.",
+   "voz_a": "¡León, Burgos y Asturias!",
+   "dificultad": 3,
+   "motivo": "León supera a Burgos",
+   "dato": "León: 15.568 km²; Burgos: 14.022 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "pausa_a": 0.8
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Toledo",
+    "Huesca",
+    "Cuenca"
+   ],
+   "orden": [
+    "Cuenca",
+    "Huesca",
+    "Toledo"
+   ],
+   "km2": {
+    "Toledo": 15369,
+    "Huesca": 15627,
+    "Cuenca": 17139
+   },
+   "provincia": "Cuenca",
+   "respuesta": "Cuenca > Huesca > Toledo",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro.",
+   "voz_a": "¡Cuenca, Huesca y Toledo!",
+   "dificultad": 4,
+   "motivo": "tres casi iguales",
+   "dato": "Cuenca, Huesca y Toledo: 1.770 km² entre la primera y la última",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "pausa_a": 0.8
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Madrid",
+    "Ávila",
+    "Palencia"
+   ],
+   "orden": [
+    "Palencia",
+    "Ávila",
+    "Madrid"
+   ],
+   "km2": {
+    "Madrid": 8021,
+    "Ávila": 8049,
+    "Palencia": 8052
+   },
+   "provincia": "Palencia",
+   "respuesta": "Palencia > Ávila > Madrid",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema.",
+   "voz_a": "¡Palencia, Ávila y Madrid!",
+   "dificultad": 5,
+   "motivo": "separadas por solo 31 km²",
+   "dato": "Palencia 8.052 · Ávila 8.049 · Madrid 8.021 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "pausa_a": 0.8
+  }
+ ],
+ "serie_n": 1,
+ "tema": "volcan"
+}

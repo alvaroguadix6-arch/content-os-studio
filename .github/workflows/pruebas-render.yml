@@ -39,3 +39,4 @@ jobs:
         run: |
           python render3d/tests/test_formatos.py
           python render3d/tests/test_nivel_oculto.py
+          python render3d/tests/test_retos_extra.py

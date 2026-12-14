@@ -31,6 +31,7 @@ ese push lanza aquí `conquista-del-dia.yml` (mismo render y controles, con un r
 | `conquista/` | «Tu pueblo conquista España»: `contar.py` (votos), `conquista.py` (territorios), `episodio.py` (vídeo), `datos.py` (municipios INE/IGN). |
 | `simula/nivel_oculto.py` | Adaptador de paquetes (historias, ciencia, misterios, simulaciones); escenas por tipo y motivos de meteorito. |
 | `simula/escenas.py` | **Escenas con datos** (fase 2): mapa real de España, globo girado al lugar, contador, comparación, línea de tiempo, 100 personas, relojes, documento y figuras. Se activan con `visual_brief[].escena`; las producciones nuevas deben usarlas en cada frase. |
+| `simula/retos_extra.py` + `retos_nuevos.py` | Formatos de reto añadidos como módulos aparte («¿Qué provincia falta?», «Ordena de mayor a menor»): cargan `retos.py` sin tocarlo; «Render retos» los usa solo para esos tipos. |
 | `simula/motor.py` | Base de escenas, subtítulos palabra a palabra y marca. |
 | `simula/montaje.py` | Música, efectos y audio final (−14 LUFS dos pasadas, pico real ≤ −1 dBTP garantizado). |
 | `simula/zona_segura.py` | Zona segura común Reels/TikTok/Shorts y comprobador automático (`Registro`, `fuera_de_zona`). |
