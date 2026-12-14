@@ -1,0 +1,82 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "PUEBLOS",
+ "titulo": "Pueblos con nombres imposibles: ¿dónde están?",
+ "gancho": [
+  "PUEBLOS CON NOMBRES",
+  "*IMPOSIBLES*"
+ ],
+ "intro": "Pueblos con nombres imposibles. ¿Dónde están?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#pueblos",
+  "#geografia"
+ ],
+ "preguntas": [
+  {
+   "q": "¿En qué provincia está Guarromán?",
+   "prov": "Jaén",
+   "punto": [
+    -3.69,
+    38.18
+   ],
+   "respuesta": "Jaén",
+   "detalle": "Guarromán · Jaén",
+   "voz_q": "¿En qué provincia está Guarromán?",
+   "voz_a": "¡Jaén!"
+  },
+  {
+   "q": "¿En qué provincia está Malcocinado?",
+   "prov": "Badajoz",
+   "punto": [
+    -5.67,
+    38.11
+   ],
+   "respuesta": "Badajoz",
+   "detalle": "Malcocinado · Badajoz",
+   "voz_q": "¿En qué provincia está Malcocinado?",
+   "voz_a": "¡Badajoz!"
+  },
+  {
+   "q": "¿En qué provincia está Pancrudo?",
+   "prov": "Teruel",
+   "punto": [
+    -1.03,
+    40.76
+   ],
+   "respuesta": "Teruel",
+   "detalle": "Pancrudo · Teruel",
+   "voz_q": "¿En qué provincia está Pancrudo?",
+   "voz_a": "¡Teruel!"
+  },
+  {
+   "q": "¿En qué provincia está Bienservida?",
+   "prov": "Albacete",
+   "punto": [
+    -2.61,
+    38.55
+   ],
+   "respuesta": "Albacete",
+   "detalle": "Bienservida · Albacete",
+   "voz_q": "¿En qué provincia está Bienservida?",
+   "voz_a": "¡Albacete!"
+  },
+  {
+   "q": "¿En qué provincia está Matamala de Almazán?",
+   "prov": "Soria",
+   "punto": [
+    -2.64,
+    41.5
+   ],
+   "respuesta": "Soria",
+   "detalle": "Matamala de Almazán · Soria",
+   "voz_q": "¿Y Matamala de Almazán?",
+   "voz_a": "¡Soria!"
+  }
+ ],
+ "fuentes": [
+  "INE, Relación de municipios y códigos por provincias a 1 de enero de 2026 (Guarromán 23039, Malcocinado 06077, Pancrudo 44177, Bienservida 02016, Matamala de Almazán 42111): https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx"
+ ],
+ "outro": "¿Conocías alguno? Comenta el nombre más raro de tu provincia y síguenos."
+}

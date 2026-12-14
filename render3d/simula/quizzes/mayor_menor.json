@@ -1,0 +1,82 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "PROVINCIAS",
+ "titulo": "¿Mayor o menor? Provincias que engañan",
+ "gancho": [
+  "¿MAYOR",
+  "O *MENOR*?"
+ ],
+ "intro": "¿Mayor o menor? Solo dos opciones.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#provincias",
+  "#geografia"
+ ],
+ "preguntas": [
+  {
+   "q": "¿Albacete es mayor o menor que Toledo?",
+   "prov": "Albacete",
+   "punto": [
+    -1.856,
+    38.994
+   ],
+   "respuesta": "Menor",
+   "detalle": "14.923 km² frente a 15.369 km²",
+   "voz_q": "¿Albacete, mayor o menor que Toledo?",
+   "voz_a": "¡Menor!"
+  },
+  {
+   "q": "¿Pontevedra es mayor o menor que Las Palmas?",
+   "prov": "Pontevedra",
+   "punto": [
+    -8.645,
+    42.431
+   ],
+   "respuesta": "Mayor",
+   "detalle": "4.497 km² frente a 4.070 km²",
+   "voz_q": "¿Pontevedra, mayor o menor que Las Palmas?",
+   "voz_a": "¡Mayor!"
+  },
+  {
+   "q": "¿Navarra es mayor o menor que Lugo?",
+   "prov": "Navarra",
+   "punto": [
+    -1.645,
+    42.812
+   ],
+   "respuesta": "Menor",
+   "detalle": "9.802 km² frente a 9.858 km²",
+   "voz_q": "¿Navarra, mayor o menor que Lugo?",
+   "voz_a": "¡Menor!"
+  },
+  {
+   "q": "¿La Rioja es mayor o menor que Baleares?",
+   "prov": "La Rioja",
+   "punto": [
+    -2.445,
+    42.465
+   ],
+   "respuesta": "Mayor",
+   "detalle": "5.028 km² frente a 4.992 km²",
+   "voz_q": "¿La Rioja, mayor o menor que Baleares?",
+   "voz_a": "¡Mayor!"
+  },
+  {
+   "q": "¿Madrid es mayor o menor que Palencia?",
+   "prov": "Madrid",
+   "punto": [
+    -3.703,
+    40.417
+   ],
+   "respuesta": "Menor",
+   "detalle": "8.021 km² frente a 8.052 km²",
+   "voz_q": "Última: ¿Madrid, mayor o menor que Palencia?",
+   "voz_a": "¡Menor!"
+  }
+ ],
+ "fuentes": [
+  "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN): https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+ ],
+ "outro": "Comenta tu nota y síguenos."
+}

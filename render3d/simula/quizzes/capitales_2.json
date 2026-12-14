@@ -1,0 +1,85 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "CAPITALES",
+ "titulo": "Capitales trampa 2: sedes que casi nadie acierta",
+ "gancho": [
+  "CAPITALES",
+  "*TRAMPA* 2"
+ ],
+ "intro": "Capitales trampa. Segunda parte.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#comunidadesautonomas",
+  "#geografia"
+ ],
+ "preguntas": [
+  {
+   "q": "¿En qué ciudad está el Tribunal Superior de Justicia de Andalucía?",
+   "prov": "Granada",
+   "punto": [
+    -3.598,
+    37.177
+   ],
+   "respuesta": "Granada",
+   "detalle": "No es Sevilla",
+   "voz_q": "¿Dónde está el Tribunal Superior andaluz?",
+   "voz_a": "¡Granada!"
+  },
+  {
+   "q": "¿Dónde tiene su sede la Asamblea Regional de Murcia?",
+   "prov": "Murcia",
+   "punto": [
+    -0.986,
+    37.605
+   ],
+   "respuesta": "Cartagena",
+   "detalle": "No es Murcia",
+   "voz_q": "¿Y la Asamblea de Murcia?",
+   "voz_a": "¡Cartagena!"
+  },
+  {
+   "q": "¿Cuál es la capital de Canarias?",
+   "prov": "Las Palmas",
+   "punto": [
+    -15.415,
+    28.124
+   ],
+   "respuesta": "Las dos: Las Palmas y Santa Cruz",
+   "detalle": "Capitalidad compartida",
+   "voz_q": "¿Cuál es la capital de Canarias?",
+   "voz_a": "¡Las dos: Las Palmas y Santa Cruz!"
+  },
+  {
+   "q": "¿Dónde está el Tribunal Superior de Justicia de Extremadura?",
+   "prov": "Cáceres",
+   "punto": [
+    -6.372,
+    39.475
+   ],
+   "respuesta": "Cáceres",
+   "detalle": "No es Mérida",
+   "voz_q": "¿Y el Tribunal Superior extremeño?",
+   "voz_a": "¡Cáceres!"
+  },
+  {
+   "q": "¿Y en qué ciudad está el Parlamento de Canarias?",
+   "prov": "Santa Cruz De Tenerife",
+   "punto": [
+    -16.251,
+    28.468
+   ],
+   "respuesta": "Santa Cruz de Tenerife",
+   "detalle": "No es Las Palmas",
+   "voz_q": "¿Y el Parlamento canario?",
+   "voz_a": "¡Santa Cruz de Tenerife!"
+  }
+ ],
+ "fuentes": [
+  "Estatuto de Autonomía para Andalucía, art. 140 (sede del TSJ en Granada): https://www.boe.es/buscar/act.php?id=BOE-A-2007-5825",
+  "Estatuto de Autonomía para la Región de Murcia, art. 5 (Asamblea Regional en Cartagena): https://www.boe.es/buscar/act.php?id=BOE-A-1982-15031",
+  "Estatuto de Autonomía de Canarias, art. 5 (capitalidad compartida; Parlamento en Santa Cruz de Tenerife): https://www.boe.es/buscar/act.php?id=BOE-A-2018-15138",
+  "Estatuto de Autonomía de Extremadura, arts. 5 y 50 (capital Mérida; TSJ en Cáceres): https://www.boe.es/buscar/act.php?id=BOE-A-2011-1638"
+ ],
+ "outro": "¿Cuál te ha pillado? Comenta y síguenos."
+}
