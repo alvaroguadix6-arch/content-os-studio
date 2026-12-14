@@ -3,7 +3,7 @@
  "gancho": "¿Reconoces España solo por la silueta?",
  "titulo_portada": "¿Reconoces España solo por la silueta?",
  "sub": "Del nivel 1 al 5 · con pista",
- "voz_gancho": "¿Reconoces España solo por la silueta?",
+ "voz_gancho": "¿Solo por la silueta?",
  "cierre": "¿Cuál es tu puntuación?",
  "cierre_sub": "Coméntala: de 0/5 a 5/5",
  "voz_cierre": "Comenta tu puntuación, de cero a cinco, y síguenos para el próximo reto.",
@@ -34,9 +34,9 @@
    "provincia": "Badajoz",
    "respuesta": "Badajoz",
    "tiempo": 3,
-   "pista": "La más grande de España: 21.769 km²",
+   "pista": "La mayor de España",
    "voz_q": "Nivel uno. ¿Qué provincia es?",
-   "voz_a": "¡Badajoz!",
+   "voz_a": "¡Badajoz, la mayor de España!",
    "fuente": {
     "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
     "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
@@ -46,7 +46,7 @@
    "provincia": "Cádiz",
    "respuesta": "Cádiz",
    "tiempo": 3.5,
-   "pista": "Solo tiene 45 municipios",
+   "pista": "Solo 45 municipios",
    "voz_q": "Nivel dos. ¿Qué provincia es?",
    "voz_a": "¡Cádiz!",
    "fuente": {
@@ -58,7 +58,7 @@
    "provincia": "Toledo",
    "respuesta": "Toledo",
    "tiempo": 4,
-   "pista": "204 municipios en 15.369 km²",
+   "pista": "204 municipios",
    "voz_q": "Nivel tres. ¿Qué provincia es?",
    "voz_a": "¡Toledo!",
    "fuente": {
@@ -70,7 +70,7 @@
    "provincia": "Segovia",
    "respuesta": "Segovia",
    "tiempo": 4,
-   "pista": "Tiene 209 municipios",
+   "pista": "209 municipios",
    "voz_q": "Nivel cuatro. ¿Qué provincia es?",
    "voz_a": "¡Segovia!",
    "fuente": {
@@ -82,7 +82,7 @@
    "provincia": "Ourense",
    "respuesta": "Ourense",
    "tiempo": 4.5,
-   "pista": "Tiene 92 municipios",
+   "pista": "92 municipios",
    "voz_q": "Nivel cinco. ¿Qué provincia es?",
    "voz_a": "¡Ourense!",
    "fuente": {
