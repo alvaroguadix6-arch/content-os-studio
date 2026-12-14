@@ -1,0 +1,112 @@
+{
+ "tipo": "niveles",
+ "gancho": "Nivel 1, fácil. Nivel 5, casi imposible",
+ "titulo_portada": "Nivel 1, fácil. Nivel 5, casi imposible",
+ "sub": "5 niveles · la más pequeña de España",
+ "voz_gancho": "Nivel uno, fácil. Nivel cinco, casi imposible.",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "Nivel 1, fácil. Nivel 5, casi imposible 🎮🇪🇸\n\nMapa, silueta, la provincia más pequeña de España, una región sin mapa completo y un duelo de tamaños que se decide por 14 km².\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nCada día a las 14:30, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Gipuzkoa 1.909 km², la provincia más pequeña; Sevilla 14.036 km² frente a Burgos 14.022 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Zaragoza",
+   "respuesta": "Zaragoza",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Zaragoza!",
+   "motivo": "provincia grande y conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Girona",
+   "respuesta": "Girona",
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Girona!",
+   "motivo": "silueta sola de una provincia de costa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la provincia más pequeña de España?",
+   "provincia": "Gipuzkoa/Guipúzcoa",
+   "respuesta": "Gipuzkoa",
+   "voz_q": "Nivel tres. ¿Cuál es la provincia más pequeña de España?",
+   "voz_a": "¡Gipuzkoa!",
+   "dato": "1.909 km²: la más pequeña de España",
+   "motivo": "pregunta trampa: muchos dicen Bizkaia, La Rioja o Madrid",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Huelva",
+   "respuesta": "Huelva",
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Huelva!",
+   "motivo": "solo la región; se confunde con Sevilla o Cádiz",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Burgos",
+    "Sevilla"
+   ],
+   "provincia": "Sevilla",
+   "respuesta": "Sevilla",
+   "dato": "Solo 14 km² más que Burgos",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Sevilla! Por solo catorce kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 14.036 frente a 14.022 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 7,
+ "tema": "volcan"
+}

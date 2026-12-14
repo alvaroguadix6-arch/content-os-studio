@@ -1,0 +1,112 @@
+{
+ "tipo": "niveles",
+ "gancho": "Si fallas el nivel 2, no sigas",
+ "titulo_portada": "Si fallas el nivel 2, no sigas",
+ "sub": "5 niveles · una trampa en el nivel 2",
+ "voz_gancho": "Si fallas el nivel dos, no sigas.",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "Si fallas el nivel 2, no sigas 🎮🇪🇸\n\nLa provincia más grande de Castilla-La Mancha no es la que piensa casi todo el mundo. Y el nivel extremo se decide por 59 km².\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nCada día a las 14:30, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Ciudad Real 19.813 km², Cuenca 17.139 km², Toledo 15.369 km²; Huesca 15.627 km² frente a León 15.568 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Valladolid",
+   "respuesta": "Valladolid",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Valladolid!",
+   "motivo": "provincia conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Cuál es la provincia más grande de Castilla-La Mancha?",
+   "provincia": "Ciudad Real",
+   "respuesta": "Ciudad Real",
+   "voz_q": "Nivel dos. ¿Cuál es la provincia más grande de Castilla-La Mancha?",
+   "voz_a": "¡Ciudad Real!",
+   "dato": "19.813 km²: más que Cuenca y que Toledo",
+   "motivo": "pregunta trampa: muchos dicen Cuenca o Toledo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Soria",
+   "respuesta": "Soria",
+   "voz_q": "Nivel tres. Sin el mapa completo.",
+   "voz_a": "¡Soria!",
+   "motivo": "solo la región; provincia de interior poco situada",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Almería",
+   "respuesta": "Almería",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Almería!",
+   "motivo": "silueta sola; se confunde con Granada o Murcia",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "León",
+    "Huesca"
+   ],
+   "provincia": "Huesca",
+   "respuesta": "Huesca",
+   "dato": "Solo 59 km² más que León",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Huesca! Por cincuenta y nueve kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 15.627 frente a 15.568 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 8,
+ "tema": "bosque"
+}
