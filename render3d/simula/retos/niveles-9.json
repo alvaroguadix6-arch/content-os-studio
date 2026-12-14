@@ -1,0 +1,112 @@
+{
+ "tipo": "niveles",
+ "gancho": "El nivel 5 tiene trampa",
+ "titulo_portada": "El nivel 5 tiene trampa",
+ "sub": "5 niveles · Castilla y León a prueba",
+ "voz_gancho": "Ojo: el nivel cinco tiene trampa.",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
+ "descripcion": "El nivel 5 tiene trampa 🎮🇪🇸\n\n¿Sabes cuál es la provincia más grande de Castilla y León? Y en el nivel extremo, dos gigantes separados por solo 52 km².\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nCada día a las 14:30, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "León 15.568 km² frente a Burgos 14.022 km²; Cáceres 19.865 km² frente a Ciudad Real 19.813 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Salamanca",
+   "respuesta": "Salamanca",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Salamanca!",
+   "motivo": "provincia conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Araba/Álava",
+   "respuesta": "Álava",
+   "voz_q": "Nivel dos. Sin el mapa completo.",
+   "voz_a": "¡Álava!",
+   "motivo": "solo la región; se confunde con Bizkaia o Burgos",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la provincia más grande de Castilla y León?",
+   "provincia": "León",
+   "respuesta": "León",
+   "voz_q": "Nivel tres. ¿Cuál es la provincia más grande de Castilla y León?",
+   "voz_a": "¡León!",
+   "dato": "15.568 km²: más que Burgos",
+   "motivo": "pregunta trampa: muchos dicen Burgos",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Castelló/Castellón",
+   "respuesta": "Castellón",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Castellón!",
+   "motivo": "silueta sola de una provincia alargada de costa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Ciudad Real",
+    "Cáceres"
+   ],
+   "provincia": "Cáceres",
+   "respuesta": "Cáceres",
+   "dato": "Solo 52 km² más que Ciudad Real",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Cáceres! Por cincuenta y dos kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 19.865 frente a 19.813 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 9,
+ "tema": "noche"
+}
