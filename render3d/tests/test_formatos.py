@@ -127,6 +127,17 @@ def test_conquista_arranca_con_titular_y_dura_24_27():
     assert episodio.guion(st)[0][1].startswith("Abanto"), episodio.guion(st)[0]
 
 
+def test_descripcion_conquista_abre_con_la_noticia():
+    """14-12 (aprobado): la descripción empieza con la misma noticia que el vídeo, con las cifras del recuento."""
+    t20, _ = formatos.texto_conquista(os.path.join(CONQ, "temporada1"), 20)
+    assert t20.startswith("Episodio 20 de Tu pueblo conquista España: Monegrillo suma 39 votos nuevos y pasa al tercer puesto."), t20
+    assert "Abanto sigue primero con 204 votos." in t20.split("\n")[0]
+    t12, _ = formatos.texto_conquista(os.path.join(CONQ, "temporada1"), 12)
+    assert "Abanto le quita 2 municipios a Moyuela y sigue primero con 149 votos." in t12, t12
+    for w in ("arrasa", "bombazo", "dispara"):   # sin exagerar
+        assert w not in (t20 + t12).lower()
+
+
 def test_conquista_noticia_del_dia_sin_repetir_ni_solapar():
     """14-12: abre la noticia más importante (Monegrillo, +39 votos en el ep. 20, y no otra invasión del líder), el
     titular no repite el de ayer si hay otra noticia, el guion dura 24-27 s y ninguna etiqueta pisa los rótulos."""
