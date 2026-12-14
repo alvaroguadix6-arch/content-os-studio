@@ -3,7 +3,7 @@
  "gancho": "El reto más difícil de la semana",
  "titulo_portada": "El reto más difícil de la semana",
  "sub": "5 niveles · el extremo se decide por 3 km²",
- "voz_gancho": "El reto más difícil de la semana. ¿Llegas al final?",
+ "voz_gancho": "El más difícil.",
  "cierre": "¿Cuál es tu puntuación?",
  "cierre_sub": "Coméntala: de 0/5 a 5/5",
  "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
@@ -63,7 +63,7 @@
    "provincia": "Bizkaia/Vizcaya",
    "respuesta": "Bizkaia",
    "voz_q": "Nivel tres. Sin el mapa completo.",
-   "voz_a": "¡Bizkaia!",
+   "voz_a": "¡Vizcaya!",
    "motivo": "solo la región; se confunde con Gipuzkoa o Álava",
    "fuente": {
     "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
@@ -78,7 +78,7 @@
    "provincia": "Jaén",
    "respuesta": "Jaén",
    "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
-   "voz_a": "¡Jaén!",
+   "voz_a": "¡Jaén, en Andalucía!",
    "motivo": "silueta sola de una provincia de interior",
    "fuente": {
     "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",

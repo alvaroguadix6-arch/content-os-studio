@@ -3,7 +3,7 @@
  "gancho": "Aquí se nota quién sabe geografía",
  "titulo_portada": "Aquí se nota quién sabe geografía",
  "sub": "5 niveles · la provincia de los 362 municipios",
- "voz_gancho": "Aquí se nota quién sabe geografía.",
+ "voz_gancho": "¿Sabes geografía?",
  "cierre": "¿Cuál es tu puntuación?",
  "cierre_sub": "Coméntala: de 0/5 a 5/5",
  "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
@@ -68,7 +68,7 @@
    "provincia": "Huelva",
    "respuesta": "Huelva",
    "voz_q": "Nivel tres. ¿De quién es esta silueta?",
-   "voz_a": "¡Huelva!",
+   "voz_a": "¡Huelva, en Andalucía!",
    "motivo": "silueta sola; se confunde con Sevilla",
    "fuente": {
     "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",

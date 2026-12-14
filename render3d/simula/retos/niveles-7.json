@@ -3,7 +3,7 @@
  "gancho": "Nivel 1, fácil. Nivel 5, casi imposible",
  "titulo_portada": "Nivel 1, fácil. Nivel 5, casi imposible",
  "sub": "5 niveles · la más pequeña de España",
- "voz_gancho": "Nivel uno, fácil. Nivel cinco, casi imposible.",
+ "voz_gancho": "Del fácil al imposible.",
  "cierre": "¿Cuál es tu puntuación?",
  "cierre_sub": "Coméntala: de 0/5 a 5/5",
  "voz_cierre": "Comenta tu puntuación, de cero a cinco.",
@@ -62,7 +62,7 @@
    "provincia": "Gipuzkoa/Guipúzcoa",
    "respuesta": "Gipuzkoa",
    "voz_q": "Nivel tres. ¿Cuál es la provincia más pequeña de España?",
-   "voz_a": "¡Gipuzkoa!",
+   "voz_a": "¡Guipúzcoa, la más pequeña!",
    "dato": "1.909 km²: la más pequeña de España",
    "motivo": "pregunta trampa: muchos dicen Bizkaia, La Rioja o Madrid",
    "fuente": {
@@ -78,7 +78,7 @@
    "provincia": "Huelva",
    "respuesta": "Huelva",
    "voz_q": "Nivel cuatro. Sin el mapa completo.",
-   "voz_a": "¡Huelva!",
+   "voz_a": "¡Huelva, en Andalucía!",
    "motivo": "solo la región; se confunde con Sevilla o Cádiz",
    "fuente": {
     "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
