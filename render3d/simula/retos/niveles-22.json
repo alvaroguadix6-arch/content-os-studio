@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "León o Toledo: ¿cuál es más grande?",
+ "titulo_portada": "León o Toledo: ¿cuál es más grande?",
+ "sub": "5 niveles · el extremo se decide por 199 km²",
+ "voz_gancho": "Ojo al nivel cinco.",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "León o Toledo: ¿cuál es más grande? 🎮🇪🇸\n\nMapa, silueta, la provincia más grande de la Comunidad Valenciana y un duelo de tamaños que se decide por 199 km².\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-15"
+  }
+ ],
+ "serie_n": 22,
+ "tema": "bosque",
+ "generado": "automático 2026-12-15 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Barcelona",
+   "respuesta": "Barcelona",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Barcelona!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "provincia conocida, iluminada en el mapa completo"
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Castelló/Castellón",
+   "respuesta": "Castellón",
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Castellón!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "silueta de una provincia menos conocida"
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la provincia más grande de la Comunidad Valenciana?",
+   "provincia": "València/Valencia",
+   "respuesta": "Valencia",
+   "voz_q": "Nivel tres. ¿Cuál es la provincia más grande de la Comunidad Valenciana?",
+   "voz_a": "¡Valencia!",
+   "dato": "10.813 km²: más que Castellón y que Alicante",
+   "motivo": "pregunta trampa: muchos dicen Castellón",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Bizkaia/Vizcaya",
+   "respuesta": "Vizcaya",
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Vizcaya, en el País Vasco!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "region: provincia difícil de situar"
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Toledo",
+    "León"
+   ],
+   "provincia": "León",
+   "respuesta": "León",
+   "dato": "Solo 199 km² más que Toledo",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡León! Por solo ciento noventa y nueve kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 15.568 frente a 15.369 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

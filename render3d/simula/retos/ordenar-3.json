@@ -1,0 +1,191 @@
+{
+ "tipo": "ordenar",
+ "gancho": "Tres provincias, 184 km² de diferencia",
+ "titulo_portada": "Por solo 184 km²",
+ "sub": "3 provincias · 5 rondas",
+ "voz_gancho": "¿Cuál es mayor?",
+ "cierre": "¿Acertaste la última?",
+ "cierre_sub": "Si no, comenta tu orden y puntuación",
+ "voz_cierre": "Si fallaste la última, comenta qué orden dijiste y síguenos.",
+ "descripcion": "Tres provincias, 184 km² de diferencia 📏🇪🇸\n\nTres provincias a la misma escala. La última ronda se decide por 184 km².\n\nSi fallaste la última, ¿qué orden dijiste? Coméntalo 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-15"
+  }
+ ],
+ "serie_n": 3,
+ "tema": "volcan",
+ "generado": "automático 2026-12-15 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Córdoba",
+    "Girona",
+    "Soria"
+   ],
+   "orden": [
+    "Córdoba",
+    "Soria",
+    "Girona"
+   ],
+   "km2": {
+    "Córdoba": 13772,
+    "Girona": 5908,
+    "Soria": 10303
+   },
+   "provincia": "Córdoba",
+   "respuesta": "Córdoba > Soria > Girona",
+   "tiempo": 3.5,
+   "voz_q": "Ronda uno.",
+   "voz_a": "¡Córdoba, Soria y Girona!",
+   "dificultad": 1,
+   "pausa_a": 0.8,
+   "motivo": "7.864 km² entre la primera y la última",
+   "dato": "Córdoba 13.772 · Soria 10.303 · Girona 5.908 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Granada",
+    "Barcelona",
+    "Segovia"
+   ],
+   "orden": [
+    "Granada",
+    "Barcelona",
+    "Segovia"
+   ],
+   "km2": {
+    "Granada": 12645,
+    "Barcelona": 7734,
+    "Segovia": 6852
+   },
+   "provincia": "Granada",
+   "respuesta": "Granada > Barcelona > Segovia",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos.",
+   "voz_a": "¡Granada, Barcelona y Segovia!",
+   "dificultad": 2,
+   "pausa_a": 0.8,
+   "motivo": "5.793 km² entre la primera y la última",
+   "dato": "Granada 12.645 · Barcelona 7.734 · Segovia 6.852 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Toledo",
+    "Teruel",
+    "Burgos"
+   ],
+   "orden": [
+    "Toledo",
+    "Teruel",
+    "Burgos"
+   ],
+   "km2": {
+    "Toledo": 15369,
+    "Teruel": 14797,
+    "Burgos": 14022
+   },
+   "provincia": "Toledo",
+   "respuesta": "Toledo > Teruel > Burgos",
+   "tiempo": 4,
+   "voz_q": "Ronda tres.",
+   "voz_a": "¡Toledo, Teruel y Burgos!",
+   "dificultad": 3,
+   "pausa_a": 0.8,
+   "motivo": "1.347 km² entre la primera y la última",
+   "dato": "Toledo 15.369 · Teruel 14.797 · Burgos 14.022 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Ourense",
+    "Madrid",
+    "Valladolid"
+   ],
+   "orden": [
+    "Valladolid",
+    "Madrid",
+    "Ourense"
+   ],
+   "km2": {
+    "Ourense": 7275,
+    "Madrid": 8021,
+    "Valladolid": 8111
+   },
+   "provincia": "Valladolid",
+   "respuesta": "Valladolid > Madrid > Ourense",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro.",
+   "voz_a": "¡Valladolid, Madrid y Ourense!",
+   "dificultad": 4,
+   "pausa_a": 0.8,
+   "motivo": "836 km² entre la primera y la última",
+   "dato": "Valladolid 8.111 · Madrid 8.021 · Ourense 7.275 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Lleida",
+    "Salamanca",
+    "Guadalajara"
+   ],
+   "orden": [
+    "Salamanca",
+    "Guadalajara",
+    "Lleida"
+   ],
+   "km2": {
+    "Lleida": 12163,
+    "Salamanca": 12347,
+    "Guadalajara": 12168
+   },
+   "provincia": "Salamanca",
+   "respuesta": "Salamanca > Guadalajara > Lleida",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema.",
+   "voz_a": "¡Salamanca, Guadalajara y Lleida!",
+   "dificultad": 5,
+   "pausa_a": 0.8,
+   "motivo": "184 km² entre la primera y la última",
+   "dato": "Salamanca 12.347 · Guadalajara 12.168 · Lleida 12.163 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}
