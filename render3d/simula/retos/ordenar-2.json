@@ -1,0 +1,191 @@
+{
+ "tipo": "ordenar",
+ "gancho": "Ordena estas provincias: la última por 157 km²",
+ "titulo_portada": "Por solo 157 km²",
+ "sub": "3 provincias · 5 rondas",
+ "voz_gancho": "¿Cuál es mayor?",
+ "cierre": "¿Acertaste la última?",
+ "cierre_sub": "Si no, comenta tu orden y puntuación",
+ "voz_cierre": "Si fallaste la última, comenta qué orden dijiste y síguenos.",
+ "descripcion": "Ordena estas provincias: la última por 157 km² 📏🇪🇸\n\nTres provincias a la misma escala. La última ronda se decide por 157 km².\n\nSi fallaste la última, ¿qué orden dijiste? Coméntalo 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-15"
+  }
+ ],
+ "serie_n": 2,
+ "tema": "oceano",
+ "generado": "automático 2026-12-15 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "La Rioja",
+    "Teruel",
+    "Zaragoza"
+   ],
+   "orden": [
+    "Zaragoza",
+    "Teruel",
+    "La Rioja"
+   ],
+   "km2": {
+    "La Rioja": 5028,
+    "Teruel": 14797,
+    "Zaragoza": 17275
+   },
+   "provincia": "Zaragoza",
+   "respuesta": "Zaragoza > Teruel > La Rioja",
+   "tiempo": 3.5,
+   "voz_q": "Ronda uno.",
+   "voz_a": "¡Zaragoza, Teruel y La Rioja!",
+   "dificultad": 1,
+   "pausa_a": 0.8,
+   "motivo": "12.247 km² entre la primera y la última",
+   "dato": "Zaragoza 17.275 · Teruel 14.797 · La Rioja 5.028 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Madrid",
+    "Lugo",
+    "Jaén"
+   ],
+   "orden": [
+    "Jaén",
+    "Lugo",
+    "Madrid"
+   ],
+   "km2": {
+    "Madrid": 8021,
+    "Lugo": 9858,
+    "Jaén": 13486
+   },
+   "provincia": "Jaén",
+   "respuesta": "Jaén > Lugo > Madrid",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos.",
+   "voz_a": "¡Jaén, Lugo y Madrid!",
+   "dificultad": 2,
+   "pausa_a": 0.8,
+   "motivo": "5.465 km² entre la primera y la última",
+   "dato": "Jaén 13.486 · Lugo 9.858 · Madrid 8.021 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Málaga",
+    "Ávila",
+    "Navarra"
+   ],
+   "orden": [
+    "Navarra",
+    "Ávila",
+    "Málaga"
+   ],
+   "km2": {
+    "Málaga": 7308,
+    "Ávila": 8049,
+    "Navarra": 9802
+   },
+   "provincia": "Navarra",
+   "respuesta": "Navarra > Ávila > Málaga",
+   "tiempo": 4,
+   "voz_q": "Ronda tres.",
+   "voz_a": "¡Navarra, Ávila y Málaga!",
+   "dificultad": 3,
+   "pausa_a": 0.8,
+   "motivo": "2.494 km² entre la primera y la última",
+   "dato": "Navarra 9.802 · Ávila 8.049 · Málaga 7.308 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Sevilla",
+    "Burgos",
+    "Albacete"
+   ],
+   "orden": [
+    "Albacete",
+    "Sevilla",
+    "Burgos"
+   ],
+   "km2": {
+    "Sevilla": 14036,
+    "Burgos": 14022,
+    "Albacete": 14923
+   },
+   "provincia": "Albacete",
+   "respuesta": "Albacete > Sevilla > Burgos",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro.",
+   "voz_a": "¡Albacete, Sevilla y Burgos!",
+   "dificultad": 4,
+   "pausa_a": 0.8,
+   "motivo": "901 km² entre la primera y la última",
+   "dato": "Albacete 14.923 · Sevilla 14.036 · Burgos 14.022 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "A Coruña",
+    "Valladolid",
+    "Palencia"
+   ],
+   "orden": [
+    "Valladolid",
+    "Palencia",
+    "A Coruña"
+   ],
+   "km2": {
+    "A Coruña": 7954,
+    "Valladolid": 8111,
+    "Palencia": 8052
+   },
+   "provincia": "Valladolid",
+   "respuesta": "Valladolid > Palencia > A Coruña",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema.",
+   "voz_a": "¡Valladolid, Palencia y A Coruña!",
+   "dificultad": 5,
+   "pausa_a": 0.8,
+   "motivo": "157 km² entre la primera y la última",
+   "dato": "Valladolid 8.111 · Palencia 8.052 · A Coruña 7.954 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}
