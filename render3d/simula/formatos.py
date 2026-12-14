@@ -137,7 +137,16 @@ def texto_conquista(temporada, ep):
         cuerpo = "El primer pueblo que comente empieza ganando."
     else:
         lid = P[0]
-        cab = f"Episodio {ep} de Tu pueblo conquista España: {lid['nombre']} va primero con {lid['votos']} voto{'s' if lid['votos'] != 1 else ''}."
+        noticia = noticia_conquista(st)
+        vv = f"{lid['votos']} voto{'s' if lid['votos'] != 1 else ''}"
+        if noticia and noticia.startswith(lid["nombre"] + " ") and not noticia.startswith(lid["nombre"] + " pasa"):
+            cab = f"Episodio {ep} de Tu pueblo conquista España: {noticia[:-1]} y sigue primero con {vv}."
+        elif noticia and not noticia.startswith(lid["nombre"] + " pasa"):
+            cab = f"Episodio {ep} de Tu pueblo conquista España: {noticia} {lid['nombre']} sigue primero con {vv}."
+        elif noticia:
+            cab = f"Episodio {ep} de Tu pueblo conquista España: {noticia}"
+        else:
+            cab = f"Episodio {ep} de Tu pueblo conquista España: {lid['nombre']} va primero con {vv}."
         pct = f"{st['conquistado']:.1f}".replace(".", ",")
         cuerpo = (f"Los votos del episodio anterior se suman en el episodio {ep + 1}. {len(P)} pueblos en juego y el {pct} % de España ya tiene dueño."
                   if st.get("votos_pendientes") else
@@ -147,6 +156,47 @@ def texto_conquista(temporada, ep):
     if pr and ep >= pr.get("desde", 10 ** 6):
         cuerpo += "\n\n" + (pr["texto_anuncio"] if ep == pr["desde"] else pr.get("texto_recuerda", ""))
     return f"{cab}\n\n{cuerpo}\n\n{pide}", ["#tupuebloconquistaespaña", "#españa", "#pueblos", "#mapa"]
+
+
+ORDINAL_TXT = {1: "primer", 2: "segundo", 3: "tercer", 4: "cuarto", 5: "quinto"}
+
+
+def noticia_conquista(st):
+    """14-12 (aprobado): la descripción abre con la misma noticia que el vídeo (la más destacada del episodio),
+    contada con las cifras reales del recuento y sin exagerar. None si el episodio no tiene votos nuevos."""
+    if st.get("votos_pendientes") or not st.get("votos_nuevos"):
+        return None
+    import episodio  # noqa: E402  (mismo criterio que el guion: episodio.elegir_titular)
+    st = dict(st)
+    episodio.guion(st)
+    tit = (st.get("_titular") or ("lider",))[0]
+    P = {p["idx"]: p for p in st["pueblos"]}
+    vot = lambda n: f"{n} voto{'s' if n != 1 else ''}"
+    if tit == "lider":
+        lid = st["pueblos"][0]
+        if lid["puesto_antes"] != 1 and not lid["nuevo"]:
+            return f"{lid['nombre']} pasa a liderar con {vot(lid['votos'])}."
+        return None
+    if tit == "salto" and st.get("_salto") in P:
+        s = P[st["_salto"]]
+        g = s["votos"] - s["votos_antes"]
+        if s["nuevo"]:
+            return f"{s['nombre']} entra en el mapa con {vot(g)}."
+        txt = f"{s['nombre']} suma {vot(g)} nuevos"
+        if s["puesto_antes"] and s["puesto_antes"] > s["puesto"]:
+            txt += (f" y pasa al {ORDINAL_TXT[s['puesto']]} puesto" if s["puesto"] in ORDINAL_TXT
+                    else f" y sube {s['puesto_antes'] - s['puesto']} puesto{'s' if s['puesto_antes'] - s['puesto'] > 1 else ''}")
+        return txt + "."
+    if tit == "invasion" and st.get("invasiones"):
+        inv = st["invasiones"][0]
+        a, d, n = P[inv["atacante"]], P[inv["defensor"]], inv["municipios"]
+        return f"{a['nombre']} le quita {n} municipio{'s' if n != 1 else ''} a {d['nombre']}."
+    if tit == "rivalidad" and st.get("_riv"):
+        a, b = sorted((P[i] for i in st["_riv"]), key=lambda p: -p["votos"])
+        dif = a["votos"] - b["votos"]
+        return (f"{a['nombre']} y {b['nombre']}, empatados a {vot(a['votos'])}." if dif == 0 else
+                f"{a['nombre']} y {b['nombre']}, separados por {vot(dif)}.")
+    return None
 
 
 def _tag(s):
