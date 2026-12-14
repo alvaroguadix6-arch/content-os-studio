@@ -1,0 +1,119 @@
+{
+ "tipo": "niveles",
+ "gancho": "Último reto del año",
+ "titulo_portada": "El último reto del año",
+ "sub": "5 niveles · la provincia de los 34 municipios",
+ "voz_gancho": "Último reto del año.",
+ "cierre": "¿Qué provincia te ha pillado?",
+ "cierre_sub": "Coméntala junto a tu puntuación",
+ "voz_cierre": "¿Qué provincia te ha pillado? Comenta y síguenos.",
+ "descripcion": "Último reto del año 🎮🇪🇸\n\nUna provincia tiene solo 34 municipios: la que menos. ¿La adivinas? Y en el nivel extremo, Soria contra Huelva.\n\n¿Qué provincia te ha pillado? Coméntala 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Las Palmas 34 municipios (Cádiz y Murcia 45)",
+   "fuente": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+   "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Soria 10.303 km² frente a Huelva 10.127 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "experimento": "e7-cta-retos:cta-error",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Asturias",
+   "respuesta": "Asturias",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Asturias!",
+   "motivo": "comunidad de costa conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Cuenca",
+   "respuesta": "Cuenca",
+   "voz_q": "Nivel dos. Sin el mapa completo.",
+   "voz_a": "¡Cuenca!",
+   "motivo": "solo la región; se confunde con Guadalajara o Albacete",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Qué provincia tiene menos municipios?",
+   "provincia": "Las Palmas",
+   "respuesta": "Las Palmas",
+   "voz_q": "Nivel tres. ¿Qué provincia tiene menos municipios?",
+   "voz_a": "¡Las Palmas!",
+   "dato": "34 municipios: la que menos tiene",
+   "motivo": "pregunta trampa: muchos dicen Madrid o una provincia pequeña",
+   "fuente": {
+    "texto": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+    "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Burgos",
+   "respuesta": "Burgos",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Burgos!",
+   "motivo": "silueta sola de una provincia grande de interior",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Huelva",
+    "Soria"
+   ],
+   "provincia": "Soria",
+   "respuesta": "Soria",
+   "dato": "176 km² más que Huelva",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Soria! Por ciento setenta y seis kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 10.303 frente a 10.127 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 19,
+ "tema": "noche"
+}

@@ -17,7 +17,7 @@
   "Ministerio de Agricultura, Pesca y Alimentación: DOP e IGP",
   "Junta de Andalucía · Junta de Extremadura"
  ],
- "outro": "¿Cuántas has acertado? Dímelo en los comentarios.",
+ "outro": "¿Cuántas aciertas? Comenta y síguenos.",
  "preguntas": [
   {
    "q": "¿Qué provincia produce más fresas de España?",
@@ -28,7 +28,7 @@
    ],
    "respuesta": "Huelva",
    "detalle": "Casi todas las fresas de España",
-   "voz_q": "¿Qué provincia produce más fresas de España?",
+   "voz_q": "¿Qué provincia da más fresas?",
    "voz_a": "¡Huelva!"
   },
   {
@@ -40,7 +40,7 @@
    ],
    "respuesta": "Cáceres",
    "detalle": "DOP Cereza del Jerte",
-   "voz_q": "¿Dónde está el valle del Jerte, famoso por sus cerezas?",
+   "voz_q": "¿Dónde está el valle del Jerte?",
    "voz_a": "¡Cáceres!"
   },
   {

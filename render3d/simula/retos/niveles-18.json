@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "Nivel 2: prohibido fallar",
+ "titulo_portada": "Si fallas el nivel 2, empieza otra vez",
+ "sub": "5 niveles · Aragón con trampa",
+ "voz_gancho": "Nivel dos: prohibido fallar.",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "Nivel 2: prohibido fallar 🎮🇪🇸\n\n¿Cuál es la provincia más pequeña de Aragón? Y en el nivel extremo, Segovia contra Castellón.\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Teruel 14.797 km², Huesca 15.627, Zaragoza 17.275; Segovia 6.852 km² frente a Castellón 6.634 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "experimento": "e7-cta-retos:cta-nivel",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Toledo",
+   "respuesta": "Toledo",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Toledo!",
+   "motivo": "provincia conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Cuál es la provincia más pequeña de Aragón?",
+   "provincia": "Teruel",
+   "respuesta": "Teruel",
+   "voz_q": "Nivel dos. ¿Cuál es la provincia más pequeña de Aragón?",
+   "voz_a": "¡Teruel!",
+   "dato": "14.797 km²: menos que Huesca y que Zaragoza",
+   "motivo": "pregunta trampa: muchos dicen Huesca",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Ciudad Real",
+   "respuesta": "Ciudad Real",
+   "voz_q": "Nivel tres. Sin el mapa completo.",
+   "voz_a": "¡Ciudad Real!",
+   "motivo": "solo la región; se confunde con Toledo o Albacete",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Ourense",
+   "respuesta": "Ourense",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Ourense!",
+   "motivo": "silueta sola de una provincia de interior",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Castelló/Castellón",
+    "Segovia"
+   ],
+   "provincia": "Segovia",
+   "respuesta": "Segovia",
+   "dato": "218 km² más que Castellón",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Segovia! Por doscientos dieciocho kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "trampa visual: Castellón parece mayor por su costa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 18,
+ "tema": "volcan"
+}

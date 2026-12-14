@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Pasas del nivel 3?",
+ "titulo_portada": "¿Pasas del nivel 3?",
+ "sub": "5 niveles · el extremo se decide por 33 km²",
+ "voz_gancho": "¿Pasas del nivel tres?",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "¿Pasas del nivel 3? 🎮🇪🇸\n\nLa provincia más grande de Andalucía no es la que dice casi todo el mundo. Y el nivel extremo se decide por 33 km².\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Sevilla 14.036 km², Córdoba 13.772, Jaén 13.486, Granada 12.645; Málaga 7.308 km² frente a Ourense 7.275 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "experimento": "e7-cta-retos:cta-nivel",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Granada",
+   "respuesta": "Granada",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Granada!",
+   "motivo": "provincia conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Navarra",
+   "respuesta": "Navarra",
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Navarra!",
+   "motivo": "silueta sola de una provincia del norte",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la provincia más grande de Andalucía?",
+   "provincia": "Sevilla",
+   "respuesta": "Sevilla",
+   "voz_q": "Nivel tres. ¿Cuál es la provincia más grande de Andalucía?",
+   "voz_a": "¡Sevilla!",
+   "dato": "14.036 km²: más que Córdoba y que Jaén",
+   "motivo": "pregunta trampa: muchos dicen Jaén, Córdoba o Granada",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Teruel",
+   "respuesta": "Teruel",
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Teruel!",
+   "motivo": "solo la región; se confunde con Cuenca o Castellón",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Ourense",
+    "Málaga"
+   ],
+   "provincia": "Málaga",
+   "respuesta": "Málaga",
+   "dato": "Solo 33 km² más que Ourense",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Málaga! Por solo treinta y tres kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 7.308 frente a 7.275 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 14,
+ "tema": "volcan"
+}

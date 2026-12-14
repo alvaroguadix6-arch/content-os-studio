@@ -17,7 +17,7 @@
   "Ministerio de Transportes: puente de la Constitución de 1812 (2015)",
   "Ayuntamientos de Sevilla, Alcántara, Córdoba, Besalú y Cádiz"
  ],
- "outro": "¿Cuántas has acertado? Dímelo en los comentarios.",
+ "outro": "¿Cuántas aciertas? Comenta y síguenos.",
  "preguntas": [
   {
    "q": "¿Dónde está el puente de Triana?",
@@ -40,7 +40,7 @@
    ],
    "respuesta": "Cáceres",
    "detalle": "Construido en tiempos de Trajano",
-   "voz_q": "¿En qué provincia está el puente romano de Alcántara?",
+   "voz_q": "¿Dónde está el puente de Alcántara?",
    "voz_a": "¡Cáceres!"
   },
   {
@@ -52,7 +52,7 @@
    ],
    "respuesta": "Córdoba",
    "detalle": "Puente romano sobre el Guadalquivir",
-   "voz_q": "¿Qué ciudad tiene un puente romano frente a la Mezquita?",
+   "voz_q": "¿Qué puente romano mira a la Mezquita?",
    "voz_a": "¡Córdoba!"
   },
   {
@@ -76,7 +76,7 @@
    ],
    "respuesta": "Cádiz",
    "detalle": "Puente de la Constitución de 1812",
-   "voz_q": "¿Dónde está La Pepa, el puente más largo de España?",
+   "voz_q": "¿Dónde está el puente de La Pepa?",
    "voz_a": "¡Cádiz!"
   }
  ]
