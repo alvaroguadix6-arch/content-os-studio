@@ -1,0 +1,96 @@
+{
+ "tipo": "silueta",
+ "gancho": "¿Reconoces España solo por la silueta?",
+ "titulo_portada": "¿Reconoces España solo por la silueta?",
+ "sub": "Del nivel 1 al 5 · con pista",
+ "voz_gancho": "¿Reconoces España solo por la silueta?",
+ "cierre": "¿Cuál es tu puntuación?",
+ "cierre_sub": "Coméntala: de 0/5 a 5/5",
+ "voz_cierre": "Comenta tu puntuación, de cero a cinco, y síguenos para el próximo reto.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos"
+ ],
+ "descripcion": "¿Reconoces España solo por la silueta? 🧩🇪🇸\n\nCinco provincias, solo su forma y una pista. De la más fácil a la más difícil.\n\nComenta tu puntuación (de 0/5 a 5/5) y mándaselo a quien presuma de saberse el mapa 👇\nSíguenos: cada noche, un quiz o un reto nuevo.",
+ "fuentes": [
+  {
+   "dato": "Badajoz 21.769 km² (la mayor), Toledo 15.369 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Municipios: Cádiz 45, Toledo 204, Segovia 209, Ourense 92",
+   "fuente": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+   "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "provincia": "Badajoz",
+   "respuesta": "Badajoz",
+   "tiempo": 3,
+   "pista": "La más grande de España: 21.769 km²",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Badajoz!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "provincia": "Cádiz",
+   "respuesta": "Cádiz",
+   "tiempo": 3.5,
+   "pista": "Solo tiene 45 municipios",
+   "voz_q": "Nivel dos. ¿Qué provincia es?",
+   "voz_a": "¡Cádiz!",
+   "fuente": {
+    "texto": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+    "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  },
+  {
+   "provincia": "Toledo",
+   "respuesta": "Toledo",
+   "tiempo": 4,
+   "pista": "204 municipios en 15.369 km²",
+   "voz_q": "Nivel tres. ¿Qué provincia es?",
+   "voz_a": "¡Toledo!",
+   "fuente": {
+    "texto": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+    "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  },
+  {
+   "provincia": "Segovia",
+   "respuesta": "Segovia",
+   "tiempo": 4,
+   "pista": "Tiene 209 municipios",
+   "voz_q": "Nivel cuatro. ¿Qué provincia es?",
+   "voz_a": "¡Segovia!",
+   "fuente": {
+    "texto": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+    "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  },
+  {
+   "provincia": "Ourense",
+   "respuesta": "Ourense",
+   "tiempo": 4.5,
+   "pista": "Tiene 92 municipios",
+   "voz_q": "Nivel cinco. ¿Qué provincia es?",
+   "voz_a": "¡Ourense!",
+   "fuente": {
+    "texto": "INE, número de municipios por provincias (Relación de municipios y sus códigos)",
+    "url": "https://www.ine.es/daco/daco42/codmun/cod_num_muni_provincia_ccaa.htm"
+   }
+  }
+ ],
+ "serie_n": 3,
+ "tema": "volcan"
+}

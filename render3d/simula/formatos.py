@@ -90,7 +90,10 @@ def guion_quiz(q):
         g += [[f"q{i}", x.get("voz_q", x["q"])], [f"a{i}", x.get("voz_a", x["respuesta"])]]
         p[f"q{i}"] = 1.4 if sabias else float(x.get("tiempo", cuenta[min(i, 5) - 1]))
         p[f"a{i}"] = 0.6
-    g.append(["outro", q["outro"]])
+    outro = q["outro"]
+    if not sabias and "sígu" not in outro.lower():   # llamada natural a seguir, al final (no resta retención)
+        outro += " Y síguenos: mañana, otro."
+    g.append(["outro", outro])
     p["outro"] = 0.0
     return {"guion": g, "pausas": p}
 
