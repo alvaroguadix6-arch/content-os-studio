@@ -42,7 +42,7 @@
    "pregunta": "¿Qué provincia es?",
    "provincia": "Soria",
    "respuesta": "Soria",
-   "tiempo": 3,
+   "tiempo": 4,
    "pistas": [
     "Tiene 183 municipios",
     "Limita con La Rioja y con Zaragoza",
@@ -59,7 +59,7 @@
    "pregunta": "¿Qué provincia es?",
    "provincia": "Gipuzkoa/Guipúzcoa",
    "respuesta": "Gipuzkoa",
-   "tiempo": 3,
+   "tiempo": 4,
    "pistas": [
     "Tiene 88 municipios",
     "Es la provincia más pequeña de España",
@@ -76,7 +76,7 @@
    "pregunta": "¿Qué provincia es?",
    "provincia": "Cuenca",
    "respuesta": "Cuenca",
-   "tiempo": 3,
+   "tiempo": 4,
    "pistas": [
     "Es la quinta más grande de España",
     "Limita con Valencia y con Teruel",
