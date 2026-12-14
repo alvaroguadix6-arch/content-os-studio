@@ -332,6 +332,13 @@ class Video:
                 d.ellipse([x - r, y - r, x + r, y + r], fill=(46, 52, 128), outline=YEL, width=5)
                 d.text((x, y), n, font=font("Black", max(1, int(60 * a))), fill=(255, 255, 255), anchor="mm")
         d.text((540, CD_Y + 90), "/ 5", font=font("ExtraBold", 40), fill=(220, 210, 255), anchor="mm", stroke_width=4, stroke_fill=(30, 16, 70))
+        u = back((t - t0 - 1.2) / 0.45)   # llamada a seguir: discreta y al final, cuando ya se ha visto todo
+        if u > 0.02:
+            f = font("ExtraBold", max(1, int(34 * min(1.0, u))))
+            txt = "SÍGUENOS · UN QUIZ NUEVO CADA DÍA"
+            w = d.textlength(txt, font=f) + 56
+            d.rounded_rectangle([540 - w / 2, CD_Y + 150, 540 + w / 2, CD_Y + 206], 28, fill=PINK)
+            d.text((540, CD_Y + 178), txt, font=f, fill=(255, 255, 255), anchor="mm")
 
     def progreso(self, d, i, resuelta):
         """Barra de progreso de 5 tramos (fase 2, retención): se ve cuánto falta. Abajo en el centro, fuera del
