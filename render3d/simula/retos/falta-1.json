@@ -1,0 +1,110 @@
+{
+ "tipo": "falta",
+ "gancho": "Falta una provincia. ¿Cuál?",
+ "titulo_portada": "Casi nadie ve la última",
+ "sub": "5 rondas · cada vez más difícil",
+ "voz_gancho": "¿Qué provincia falta?",
+ "cierre": "¿En qué ronda fallaste?",
+ "cierre_sub": "Comenta tu puntuación: solo el número",
+ "voz_cierre": "¿En qué ronda fallaste? Comenta solo el número y síguenos.",
+ "descripcion": "¿Qué provincia falta? 🧩🇪🇸\n\nCinco mapas de España con un hueco. La última casi nadie la ve.\n\n¿En qué ronda fallaste? Comenta solo el número 👇\nSíguenos para el próximo reto.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos"
+ ],
+ "fuentes": [
+  {
+   "dato": "Superficies de Madrid, Asturias, Jaén, Soria y Álava",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "preguntas": [
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Madrid",
+   "respuesta": "Madrid",
+   "tiempo": 3,
+   "voz_q": "Ronda uno. ¿Cuál falta?",
+   "voz_a": "¡Madrid!",
+   "dificultad": 1,
+   "motivo": "hueco en el centro, muy reconocible",
+   "dato": "8.021 km² en el centro de la península",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Asturias",
+   "respuesta": "Asturias",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos. ¿Cuál falta?",
+   "voz_a": "¡Asturias!",
+   "dificultad": 2,
+   "motivo": "costa norte, fácil de situar",
+   "dato": "10.606 km² entre Galicia y Cantabria",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Jaén",
+   "respuesta": "Jaén",
+   "tiempo": 4,
+   "voz_q": "Ronda tres. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Jaén!",
+   "dificultad": 3,
+   "motivo": "interior de Andalucía",
+   "dato": "13.486 km² en el norte de Andalucía",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Soria",
+   "respuesta": "Soria",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro. ¿Cuál falta?",
+   "voz_a": "¡Soria!",
+   "dificultad": 4,
+   "motivo": "interior, poco situada",
+   "dato": "10.303 km² en el este de Castilla y León",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Araba/Álava",
+   "respuesta": "Álava",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Álava!",
+   "dificultad": 5,
+   "motivo": "provincia pequeña en el norte",
+   "dato": "2.968 km²: una de las más pequeñas",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 1,
+ "tema": "oceano"
+}
