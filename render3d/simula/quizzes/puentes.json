@@ -17,7 +17,7 @@
   "Ministerio de Transportes: puente de la Constitución de 1812 (2015)",
   "Ayuntamientos de Sevilla, Alcántara, Córdoba, Besalú y Cádiz"
  ],
- "outro": "¿Cuántas aciertas? Comenta y síguenos.",
+ "outro": "¿Cuántos puentes has acertado? Comenta tu puntuación y síguenos.",
  "preguntas": [
   {
    "q": "¿Dónde está el puente de Triana?",
@@ -40,7 +40,7 @@
    ],
    "respuesta": "Cáceres",
    "detalle": "Construido en tiempos de Trajano",
-   "voz_q": "¿Dónde está el puente de Alcántara?",
+   "voz_q": "¿En qué provincia está el puente de Alcántara?",
    "voz_a": "¡Cáceres!"
   },
   {
