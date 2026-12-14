@@ -200,7 +200,7 @@ def estado(temporada, ep):
                                         -(byid[ab[0]]["votos"] + byid[ab[1]]["votos"])))
     total_area = float(g["area"].sum())
     return dict(
-        temporada=os.path.basename(os.path.abspath(temporada)), episodio=ep, config=c,
+        temporada=os.path.basename(os.path.abspath(temporada)), episodio=ep, config=c, _ruta=temporada,
         pueblos=sorted(pueblos, key=lambda p: (p["puesto"] or 1e9, datos.norm(p["nombre"]))),  # empates: orden alfabético
         votos_total=int(sum(cur.values())), votos_nuevos=int(sum(cur.values()) - sum(prev.values())),
         conquistado=round(100 * float(g["area"][own_cur >= 0].sum()) / total_area, 2),
