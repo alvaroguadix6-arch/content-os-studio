@@ -1,13 +1,13 @@
 {
  "tipo": "falta",
  "gancho": "Falta una provincia. ¿Cuál?",
- "titulo_portada": "¿Qué provincia falta?",
+ "titulo_portada": "Casi nadie ve la última",
  "sub": "5 rondas · cada vez más difícil",
  "voz_gancho": "¿Qué provincia falta?",
- "cierre": "¿Cuál es tu puntuación?",
- "cierre_sub": "Coméntala: de 0/5 a 5/5",
- "voz_cierre": "Comenta tu puntuación y síguenos para el próximo.",
- "descripcion": "¿Qué provincia falta? 🧩🇪🇸\n\nCinco mapas de España con un hueco. La última casi nadie la ve.\n\nComenta tu puntuación (de 0/5 a 5/5) 👇\nSíguenos para el próximo reto.",
+ "cierre": "¿En qué ronda fallaste?",
+ "cierre_sub": "Comenta tu puntuación: solo el número",
+ "voz_cierre": "¿En qué ronda fallaste? Comenta solo el número y síguenos.",
+ "descripcion": "¿Qué provincia falta? 🧩🇪🇸\n\nCinco mapas de España con un hueco. La última casi nadie la ve.\n\n¿En qué ronda fallaste? Comenta solo el número 👇\nSíguenos para el próximo reto.",
  "hashtags": [
   "#quiz",
   "#españa",

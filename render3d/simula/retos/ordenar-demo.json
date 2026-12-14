@@ -1,13 +1,13 @@
 {
  "tipo": "ordenar",
  "gancho": "Ordena de mayor a menor",
- "titulo_portada": "Ordena de mayor a menor",
+ "titulo_portada": "Por solo 31 km²",
  "sub": "3 provincias · 5 rondas",
  "voz_gancho": "¿Cuál es mayor?",
- "cierre": "¿Cuál es tu puntuación?",
- "cierre_sub": "Coméntala: de 0/5 a 5/5",
- "voz_cierre": "Comenta tu puntuación y síguenos.",
- "descripcion": "Ordena de mayor a menor 📏🇪🇸\n\nTres provincias a la misma escala. La última ronda se decide por 31 km².\n\nComenta tu puntuación (de 0/5 a 5/5) 👇\nSíguenos para el próximo reto.",
+ "cierre": "¿Acertaste la última?",
+ "cierre_sub": "Si no, comenta tu orden y puntuación",
+ "voz_cierre": "Si fallaste la última, comenta qué orden dijiste y síguenos.",
+ "descripcion": "Ordena de mayor a menor 📏🇪🇸\n\nTres provincias a la misma escala. La última ronda se decide por 31 km².\n\nSi fallaste la última, ¿qué orden dijiste? Coméntalo 👇\nSíguenos para el próximo reto.",
  "hashtags": [
   "#quiz",
   "#españa",
