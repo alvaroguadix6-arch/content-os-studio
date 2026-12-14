@@ -18,7 +18,9 @@ ese push lanza aquí `conquista-del-dia.yml` (mismo render y controles, con un r
   Solo entran paquetes saneados desde `instagram-agent` (`paquetes/AAAA-Www/*.json`) y votos agregados de Conquista
   (`render3d/conquista/temporada1/votos/epNN.csv`: pueblo, provincia, votos).
 - **No publicar nada** en redes. Los workflows solo generan artefactos descargables (7 días). Sin secretos.
-- Todos los renders son **manuales**, solo desde `main` y con `RENDER`. Coste 0 € (runners gratis en repo público).
+- Renders: manuales (`RENDER`) o pedidos por el **Piloto automático** del repo privado (autorizado por el usuario el
+  14-12-2026): Conquista (`render3d/conquista/pedido.json`) y retos generados con datos oficiales MAPA/IGN
+  (`render3d/simula/retos/pedido-auto.txt` → «Render retos» en main). Mismos controles. Coste 0 €.
 - **No desactivar ni relajar los controles de calidad** (zonas seguras, audio, QC, verificación de descargas).
 - Sin force push. Rama por tarea → PR → squash con `[skip ci]` en el título.
   Si el PR toca `render3d/` o `tools/`, deja al menos un commit **sin** `[skip ci]` para que corra
