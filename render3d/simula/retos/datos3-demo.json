@@ -1,0 +1,96 @@
+{
+ "tipo": "datos3",
+ "provincia": "Burgos",
+ "gancho": "Burgos en 3 datos",
+ "titulo_portada": "Burgos en 3 datos",
+ "sub": "¿Cuántos aciertas?",
+ "voz_gancho": "Burgos en tres datos.",
+ "cierre": "¿Cuántos sabías?",
+ "cierre_sub": "Comenta tu puntuación y tu provincia",
+ "voz_cierre": "¿Cuántos sabías? Comenta tu puntuación y tu provincia, y síguenos.",
+ "descripcion": "Burgos en 3 datos 🏰🇪🇸\n\nSuperficie, municipios y un trozo de Burgos rodeado por otra provincia.\n\n¿Cuántos sabías? Comenta tu puntuación y tu provincia 👇\nSíguenos para el próximo reto.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos",
+  "#burgos"
+ ],
+ "fuentes": [
+  {
+   "dato": "Superficies por provincia",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Número de municipios por provincia",
+   "fuente": "INE, Relación de municipios y códigos por provincias a 1 de enero de 2026",
+   "url": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Enclave de Treviño",
+   "fuente": "Wikipedia (fuente secundaria): Enclave de Treviño",
+   "url": "https://es.wikipedia.org/wiki/Enclave_de_Trevi%C3%B1o",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "serie_n": 1,
+ "tema": "oceano",
+ "preguntas": [
+  {
+   "pregunta": "¿Mide más o menos de 15.000 km²?",
+   "opciones": [
+    "Más",
+    "Menos"
+   ],
+   "respuesta": "Menos",
+   "cifra": 14022,
+   "unidad": "km²",
+   "tiempo": 4,
+   "voz_q": "¿Mide más o menos de quince mil kilómetros cuadrados?",
+   "voz_a": "¡Menos! Mide catorce mil veintidós kilómetros cuadrados, casi el doble que Madrid.",
+   "dato": "14.022 km²: casi el doble que Madrid (8.021)",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "pregunta": "¿Tiene más o menos de 300 municipios?",
+   "opciones": [
+    "Más",
+    "Menos"
+   ],
+   "respuesta": "Más",
+   "cifra": 371,
+   "unidad": "municipios",
+   "tiempo": 4,
+   "voz_q": "¿Tiene más o menos de trescientos municipios?",
+   "voz_a": "¡Más! Trescientos setenta y uno: ninguna provincia de España tiene más.",
+   "dato": "Ninguna provincia tiene más municipios",
+   "fuente": {
+    "texto": "INE, Relación de municipios y códigos por provincias a 1 de enero de 2026",
+    "url": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx"
+   }
+  },
+  {
+   "pregunta": "¿Hay un trozo de Burgos dentro de otra provincia?",
+   "opciones": [
+    "Sí",
+    "No"
+   ],
+   "respuesta": "Sí: Treviño",
+   "tiempo": 4,
+   "voz_q": "¿Hay un trozo de Burgos rodeado por otra provincia?",
+   "voz_a": "¡Sí! El enclave de Treviño es de Burgos, pero está rodeado por Álava.",
+   "dato": "El enclave de Treviño está rodeado por Álava",
+   "fuente": {
+    "texto": "Wikipedia (fuente secundaria): Enclave de Treviño",
+    "url": "https://es.wikipedia.org/wiki/Enclave_de_Trevi%C3%B1o"
+   }
+  }
+ ]
+}

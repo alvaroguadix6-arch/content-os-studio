@@ -1,0 +1,114 @@
+{
+ "tipo": "vf",
+ "gancho": "¿Verdadero o falso?",
+ "titulo_portada": "La última engaña a todos",
+ "sub": "5 afirmaciones · 3 segundos cada una",
+ "voz_gancho": "¿Verdadero o falso?",
+ "cierre": "¿Cuántas acertaste de 5?",
+ "cierre_sub": "Comenta tu puntuación: solo el número",
+ "voz_cierre": "¿Cuántas acertaste? Comenta solo el número y síguenos.",
+ "descripcion": "¿Verdadero o falso? ✅❌🇪🇸\n\nCinco afirmaciones sobre las provincias de España y tres segundos para cada una. La última engaña a casi todos.\n\n¿Cuántas acertaste de 5? Comenta solo el número 👇\nSíguenos para el próximo reto.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos"
+ ],
+ "fuentes": [
+  {
+   "dato": "Superficies por provincia",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Número de municipios por provincia",
+   "fuente": "INE, Relación de municipios y códigos por provincias a 1 de enero de 2026",
+   "url": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "serie_n": 1,
+ "tema": "oceano",
+ "preguntas": [
+  {
+   "pregunta": "Badajoz es la provincia más grande de España",
+   "provincias": [
+    "Badajoz"
+   ],
+   "respuesta": "Verdadero",
+   "tiempo": 3,
+   "voz_q": "Badajoz es la provincia más grande de España.",
+   "voz_a": "¡Verdadero!",
+   "dato": "21.769 km²: la más grande de las 50",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "pregunta": "Madrid es más grande que Palencia",
+   "provincias": [
+    "Madrid",
+    "Palencia"
+   ],
+   "respuesta": "Falso",
+   "tiempo": 3,
+   "voz_q": "Madrid es más grande que Palencia.",
+   "voz_a": "¡Falso! Palencia gana por poco.",
+   "dato": "Palencia 8.052 km² · Madrid 8.021 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "pregunta": "Burgos es la provincia con más municipios",
+   "provincias": [
+    "Burgos"
+   ],
+   "respuesta": "Verdadero",
+   "tiempo": 3,
+   "voz_q": "Burgos es la provincia con más municipios.",
+   "voz_a": "¡Verdadero! Tiene trescientos setenta y uno.",
+   "dato": "371 municipios, más que ninguna otra",
+   "fuente": {
+    "texto": "INE, Relación de municipios y códigos por provincias a 1 de enero de 2026",
+    "url": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx"
+   }
+  },
+  {
+   "pregunta": "Soria es más grande que Asturias",
+   "provincias": [
+    "Soria",
+    "Asturias"
+   ],
+   "respuesta": "Falso",
+   "tiempo": 3,
+   "voz_q": "Soria es más grande que Asturias.",
+   "voz_a": "¡Falso! Asturias es algo mayor.",
+   "dato": "Asturias 10.606 km² · Soria 10.303 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "pregunta": "Lugo es más grande que Navarra",
+   "provincias": [
+    "Lugo",
+    "Navarra"
+   ],
+   "respuesta": "Verdadero",
+   "tiempo": 3,
+   "voz_q": "Última. Lugo es más grande que Navarra.",
+   "voz_a": "¡Verdadero! Por solo cincuenta y seis kilómetros cuadrados.",
+   "dato": "Lugo 9.858 km² · Navarra 9.802 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

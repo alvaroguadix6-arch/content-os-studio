@@ -1,0 +1,93 @@
+{
+ "tipo": "pistas",
+ "gancho": "¿Con cuántas pistas la sacas?",
+ "titulo_portada": "¿La sacas con una pista?",
+ "sub": "3 provincias · 3 pistas cada una",
+ "voz_gancho": "Adivina la provincia.",
+ "cierre": "¿Cuántos puntos has sacado?",
+ "cierre_sub": "Comenta tu puntuación: máximo 9",
+ "voz_cierre": "¿Cuántos puntos has sacado? Comenta tu puntuación y síguenos.",
+ "descripcion": "Adivina la provincia en 3 pistas 🔎🇪🇸\n\nCada pista es más fácil que la anterior: 3 puntos si aciertas con la primera, 2 con la segunda y 1 con la tercera.\n\n¿Cuántos puntos has sacado de 9? Comenta tu puntuación 👇\nSíguenos para el próximo reto.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#provincias",
+  "#retos"
+ ],
+ "fuentes": [
+  {
+   "dato": "Superficies por provincia",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Número de municipios por provincia",
+   "fuente": "INE, Relación de municipios y códigos por provincias a 1 de enero de 2026",
+   "url": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
+   "consultado": "2026-12-14"
+  },
+  {
+   "dato": "Límites y capitales",
+   "fuente": "Wikipedia (fuente secundaria): Provincia de Soria, Provincia de Cuenca",
+   "url": "https://es.wikipedia.org/wiki/Provincia_de_Soria",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "serie_n": 1,
+ "tema": "oceano",
+ "preguntas": [
+  {
+   "pregunta": "¿Qué provincia es?",
+   "provincia": "Soria",
+   "respuesta": "Soria",
+   "tiempo": 3,
+   "pistas": [
+    "Tiene 183 municipios",
+    "Limita con La Rioja y con Zaragoza",
+    "Su capital está a orillas del Duero"
+   ],
+   "voz_q": "Uno: tiene ciento ochenta y tres municipios. Dos: limita con La Rioja y Zaragoza. Tres: su capital está junto al Duero.",
+   "voz_a": "¡Es Soria!",
+   "fuente": {
+    "texto": "INE, Relación de municipios y códigos por provincias a 1 de enero de 2026",
+    "url": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx"
+   }
+  },
+  {
+   "pregunta": "¿Qué provincia es?",
+   "provincia": "Gipuzkoa/Guipúzcoa",
+   "respuesta": "Gipuzkoa",
+   "tiempo": 3,
+   "pistas": [
+    "Tiene 88 municipios",
+    "Es la provincia más pequeña de España",
+    "Su capital es Donostia"
+   ],
+   "voz_q": "Uno: tiene ochenta y ocho municipios. Dos: es la más pequeña de España. Tres: su capital es Donostia.",
+   "voz_a": "¡Es Guipúzcoa!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "pregunta": "¿Qué provincia es?",
+   "provincia": "Cuenca",
+   "respuesta": "Cuenca",
+   "tiempo": 3,
+   "pistas": [
+    "Es la quinta más grande de España",
+    "Limita con Valencia y con Teruel",
+    "Tiene las Casas Colgadas"
+   ],
+   "voz_q": "Uno: es la quinta más grande de España. Dos: limita con Valencia y Teruel. Tres: tiene las Casas Colgadas.",
+   "voz_a": "¡Es Cuenca!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}
