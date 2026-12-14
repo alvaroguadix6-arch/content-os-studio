@@ -1,0 +1,86 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "APODOS",
+ "titulo": "¿Qué ciudad tiene este apodo? Segunda parte",
+ "gancho": [
+  "¿QUÉ CIUDAD",
+  "TIENE *ESTE APODO*? 2"
+ ],
+ "intro": "¿Qué ciudad tiene este apodo? Segunda parte.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#ciudades",
+  "#cultura"
+ ],
+ "fuentes": [
+  "Wikipedia, «Vetusta» (La Regenta, de Clarín, trasunto de Oviedo): https://es.wikipedia.org/wiki/Vetusta",
+  "Wikipedia, «Zamora» (sobrenombre «la bien cercada»): https://es.wikipedia.org/wiki/Zamora",
+  "Wikipedia, «Valencia» (apodo «El Cap i Casal»): https://es.wikipedia.org/wiki/Valencia",
+  "Wikipedia, «Villa y Corte» (denominación histórica de Madrid; Plano de Espinosa): https://es.wikipedia.org/wiki/Villa_y_Corte",
+  "Wikipedia, «Toledo» (apodos «Ciudad Imperial» y «Ciudad de las Tres Culturas»): https://es.wikipedia.org/wiki/Toledo"
+ ],
+ "outro": "¿Cuál te ha pillado? Comenta y síguenos.",
+ "preguntas": [
+  {
+   "q": "¿Qué ciudad es la Villa y Corte?",
+   "prov": "Madrid",
+   "punto": [
+    -3.703,
+    40.417
+   ],
+   "respuesta": "Madrid",
+   "detalle": "Villa con la Corte del rey",
+   "voz_q": "¿Qué ciudad es la Villa y Corte?",
+   "voz_a": "¡Madrid!"
+  },
+  {
+   "q": "¿Cuál es la Ciudad de las Tres Culturas?",
+   "prov": "Toledo",
+   "punto": [
+    -4.027,
+    39.857
+   ],
+   "respuesta": "Toledo",
+   "detalle": "También, Ciudad Imperial",
+   "voz_q": "¿Cuál es la Ciudad de las Tres Culturas?",
+   "voz_a": "¡Toledo!"
+  },
+  {
+   "q": "¿A qué ciudad llaman Cap i Casal?",
+   "prov": "València/Valencia",
+   "punto": [
+    -0.376,
+    39.47
+   ],
+   "respuesta": "Valencia",
+   "detalle": "Cabeza y casa del antiguo reino",
+   "voz_q": "¿A qué ciudad llaman Cap i Casal?",
+   "voz_a": "¡Valencia!"
+  },
+  {
+   "q": "¿Qué ciudad es la Bien Cercada?",
+   "prov": "Zamora",
+   "punto": [
+    -5.745,
+    41.503
+   ],
+   "respuesta": "Zamora",
+   "detalle": "Por sus murallas junto al Duero",
+   "voz_q": "¿Qué ciudad es la Bien Cercada?",
+   "voz_a": "¡Zamora!"
+  },
+  {
+   "q": "¿Qué ciudad se esconde tras Vetusta?",
+   "prov": "Asturias",
+   "punto": [
+    -5.845,
+    43.361
+   ],
+   "respuesta": "Oviedo",
+   "detalle": "Así la llamó Clarín en La Regenta",
+   "voz_q": "¿Qué ciudad se esconde tras Vetusta?",
+   "voz_a": "¡Oviedo!"
+  }
+ ]
+}
