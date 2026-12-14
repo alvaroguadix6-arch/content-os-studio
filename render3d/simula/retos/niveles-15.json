@@ -48,7 +48,7 @@
    "provincia": "Araba/Álava",
    "respuesta": "Álava",
    "voz_q": "Nivel dos. ¿Cuál es la provincia más grande del País Vasco?",
-   "voz_a": "¡Álava!",
+   "voz_a": "¡La provincia de Álava!",
    "dato": "2.968 km²: más que Bizkaia y que Gipuzkoa",
    "motivo": "pregunta trampa: muchos dicen Bizkaia",
    "fuente": {
@@ -92,14 +92,14 @@
    "dificultad": 5,
    "pregunta": "¿Cuál es más grande?",
    "opciones": [
-    "Lleida",
-    "Guadalajara"
+    "Guadalajara",
+    "Lleida"
    ],
    "provincia": "Guadalajara",
    "respuesta": "Guadalajara",
    "dato": "Solo 5 km² más que Lleida",
    "voz_q": "Nivel extremo. ¿Cuál es más grande?",
-   "voz_a": "¡Guadalajara! Por solo cinco kilómetros cuadrados.",
+   "voz_a": "¡Guadalajara, por solo cinco kilómetros cuadrados!",
    "pausa_a": 0.9,
    "motivo": "casi empate: 12.168 frente a 12.163 km²",
    "fuente": {
