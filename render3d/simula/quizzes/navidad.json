@@ -17,7 +17,7 @@
   "Ayuntamientos de Madrid, Alcoi, Málaga, Barcelona e Ibi",
   "Fira de Santa Llúcia (Barcelona, desde 1786) · Cabalgata de Reyes de Alcoi"
  ],
- "outro": "¿Cuántas has acertado? Dímelo en los comentarios.",
+ "outro": "¿Cuántas aciertas? Comenta y síguenos.",
  "preguntas": [
   {
    "q": "¿Dónde suenan las campanadas más famosas?",
@@ -29,7 +29,7 @@
    "respuesta": "Madrid",
    "detalle": "Reloj de la Puerta del Sol",
    "voz_q": "¿Dónde suenan las campanadas más famosas?",
-   "voz_a": "¡Madrid! En la Puerta del Sol."
+   "voz_a": "¡Madrid!"
   },
   {
    "q": "¿Dónde está la cabalgata de Reyes más antigua?",
@@ -40,8 +40,8 @@
    ],
    "respuesta": "Alcoy",
    "detalle": "Alcoi · considerada la más antigua de España",
-   "voz_q": "¿Dónde está la cabalgata de Reyes más antigua de España?",
-   "voz_a": "¡En Alcoy, Alicante!"
+   "voz_q": "¿Dónde está la cabalgata más antigua?",
+   "voz_a": "¡Alcoy, en Alicante!"
   },
   {
    "q": "¿Dónde se baila la fiesta de los Verdiales?",
@@ -64,7 +64,7 @@
    ],
    "respuesta": "Barcelona",
    "detalle": "Mercado navideño desde 1786",
-   "voz_q": "¿Dónde está la Fira de Santa Llúcia?",
+   "voz_q": "¿Dónde es la Fira de Santa Llúcia?",
    "voz_a": "¡Barcelona!"
   },
   {
@@ -76,8 +76,8 @@
    ],
    "respuesta": "Ibi",
    "detalle": "Els Enfarinats · 28 de diciembre",
-   "voz_q": "¿Dónde se pelean con harina el día de los Inocentes?",
-   "voz_a": "¡En Ibi, Alicante!"
+   "voz_q": "¿Dónde se pelean con harina en Inocentes?",
+   "voz_a": "¡Ibi, en Alicante!"
   }
  ]
 }

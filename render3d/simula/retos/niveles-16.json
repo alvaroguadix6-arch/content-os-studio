@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Llegas al nivel 5?",
+ "titulo_portada": "Nivel 5: solo para los que se saben el mapa",
+ "sub": "5 niveles · trampa valenciana",
+ "voz_gancho": "¿Llegas al nivel cinco?",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "¿Llegas al nivel 5? 🎮🇪🇸\n\n¿Cuál es la provincia más pequeña de la Comunidad Valenciana? Y en el nivel extremo, Albacete contra Teruel.\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Alicante 5.818 km² frente a Castellón 6.634 km²; Albacete 14.923 km² frente a Teruel 14.797 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "experimento": "e7-cta-retos:cta-nivel",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Murcia",
+   "respuesta": "Murcia",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Murcia!",
+   "motivo": "provincia de costa conocida, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Zamora",
+   "respuesta": "Zamora",
+   "voz_q": "Nivel dos. Sin el mapa completo.",
+   "voz_a": "¡Zamora!",
+   "motivo": "solo la región; se confunde con León o Salamanca",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Lleida",
+   "respuesta": "Lleida",
+   "voz_q": "Nivel tres. ¿De quién es esta silueta?",
+   "voz_a": "¡Lleida!",
+   "motivo": "silueta sola de una provincia de interior",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Cuál es la provincia más pequeña de la Comunidad Valenciana?",
+   "provincia": "Alacant/Alicante",
+   "respuesta": "Alicante",
+   "voz_q": "Nivel cuatro. ¿Cuál es la provincia más pequeña de la Comunidad Valenciana?",
+   "voz_a": "¡Alicante!",
+   "dato": "5.818 km²: menos que Castellón",
+   "motivo": "pregunta trampa: muchos dicen Castellón",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Teruel",
+    "Albacete"
+   ],
+   "provincia": "Albacete",
+   "respuesta": "Albacete",
+   "dato": "126 km² más que Teruel",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Albacete! Por ciento veintiséis kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 14.923 frente a 14.797 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 16,
+ "tema": "noche"
+}

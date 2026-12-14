@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "Solo parece fácil",
+ "titulo_portada": "Parece fácil. No lo es",
+ "sub": "5 niveles · el extremo se decide por 5 km²",
+ "voz_gancho": "Solo parece fácil.",
+ "cierre": "¿Qué provincia te ha pillado?",
+ "cierre_sub": "Coméntala junto a tu puntuación",
+ "voz_cierre": "¿Qué provincia te ha pillado? Comenta y síguenos.",
+ "descripcion": "Solo parece fácil 🎮🇪🇸\n\nLa provincia más grande del País Vasco no es Bizkaia. Y en el nivel extremo, dos provincias separadas por solo 5 km².\n\n¿Qué provincia te ha pillado? Coméntala 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Álava 2.968 km², Bizkaia 2.216, Gipuzkoa 1.909; Guadalajara 12.168 km² frente a Lleida 12.163 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "experimento": "e7-cta-retos:cta-error",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Cáceres",
+   "respuesta": "Cáceres",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Cáceres!",
+   "motivo": "provincia grande, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Cuál es la provincia más grande del País Vasco?",
+   "provincia": "Araba/Álava",
+   "respuesta": "Álava",
+   "voz_q": "Nivel dos. ¿Cuál es la provincia más grande del País Vasco?",
+   "voz_a": "¡Álava!",
+   "dato": "2.968 km²: más que Bizkaia y que Gipuzkoa",
+   "motivo": "pregunta trampa: muchos dicen Bizkaia",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Segovia",
+   "respuesta": "Segovia",
+   "voz_q": "Nivel tres. Sin el mapa completo.",
+   "voz_a": "¡Segovia!",
+   "motivo": "solo la región; se confunde con Ávila o Valladolid",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Cantabria",
+   "respuesta": "Cantabria",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Cantabria!",
+   "motivo": "silueta sola de una comunidad de costa",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Lleida",
+    "Guadalajara"
+   ],
+   "provincia": "Guadalajara",
+   "respuesta": "Guadalajara",
+   "dato": "Solo 5 km² más que Lleida",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Guadalajara! Por solo cinco kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 12.168 frente a 12.163 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 15,
+ "tema": "bosque"
+}

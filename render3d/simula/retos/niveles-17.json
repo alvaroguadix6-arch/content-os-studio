@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "¿Aciertas la última?",
+ "titulo_portada": "Casi nadie acierta la última",
+ "sub": "5 niveles · Canarias con trampa",
+ "voz_gancho": "¿Aciertas la última?",
+ "cierre": "¿Qué provincia te ha pillado?",
+ "cierre_sub": "Coméntala junto a tu puntuación",
+ "voz_cierre": "¿Qué provincia te ha pillado? Comenta y síguenos.",
+ "descripcion": "¿Aciertas la última? 🎮🇪🇸\n\n¿Cuál es la provincia más grande de Canarias? Y en el nivel extremo, Girona contra Alicante.\n\n¿Qué provincia te ha pillado? Coméntala 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "Las Palmas 4.070 km² frente a Santa Cruz de Tenerife 3.376 km²; Girona 5.908 km² frente a Alicante 5.818 km²",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-14"
+  }
+ ],
+ "experimento": "e7-cta-retos:cta-error",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Badajoz",
+   "respuesta": "Badajoz",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Badajoz!",
+   "motivo": "la provincia más grande, iluminada en el mapa completo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "La Rioja",
+   "respuesta": "La Rioja",
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡La Rioja!",
+   "motivo": "silueta sola de una comunidad de interior",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la provincia más grande de Canarias?",
+   "provincia": "Las Palmas",
+   "respuesta": "Las Palmas",
+   "voz_q": "Nivel tres. ¿Cuál es la provincia más grande de Canarias?",
+   "voz_a": "¡Las Palmas!",
+   "dato": "4.070 km²: más que Santa Cruz de Tenerife",
+   "motivo": "pregunta trampa: muchos dicen Santa Cruz de Tenerife",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Palencia",
+   "respuesta": "Palencia",
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Palencia!",
+   "motivo": "solo la región; se confunde con Burgos o Valladolid",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Alacant/Alicante",
+    "Girona"
+   ],
+   "provincia": "Girona",
+   "respuesta": "Girona",
+   "dato": "90 km² más que Alicante",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Girona! Por noventa kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 5.908 frente a 5.818 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ],
+ "serie_n": 17,
+ "tema": "oceano"
+}

@@ -1,0 +1,86 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "APODOS",
+ "titulo": "¿Qué ciudad tiene este apodo? Tercera parte",
+ "gancho": [
+  "¿QUÉ CIUDAD",
+  "TIENE *ESTE APODO*? 3"
+ ],
+ "intro": "¿Qué ciudad tiene este apodo? Tercera parte.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#ciudades",
+  "#cultura"
+ ],
+ "fuentes": [
+  "Wikipedia, «Bilbao» (apodo «el Botxo»): https://es.wikipedia.org/wiki/Bilbao",
+  "Wikipedia, «Salamanca» (conocida en la literatura como «Roma la Chica»): https://es.wikipedia.org/wiki/Salamanca",
+  "Wikipedia, «Burgos» (lema del escudo: «Caput Castellae», Cabeza de Castilla): https://es.wikipedia.org/wiki/Burgos",
+  "Wikipedia, «Málaga» (apodo «la Capital de la Costa del Sol»): https://es.wikipedia.org/wiki/M%C3%A1laga",
+  "Wikipedia, «Zaragoza» (títulos de Muy Heroica, Siempre Heroica e Inmortal, tras los Sitios): https://es.wikipedia.org/wiki/Zaragoza"
+ ],
+ "outro": "¿Cuál te ha pillado? Comenta y síguenos.",
+ "preguntas": [
+  {
+   "q": "¿Qué ciudad es el Botxo?",
+   "prov": "Bizkaia/Vizcaya",
+   "punto": [
+    -2.935,
+    43.263
+   ],
+   "respuesta": "Bilbao",
+   "detalle": "«El agujero»: está en un valle",
+   "voz_q": "¿Qué ciudad es el Botxo?",
+   "voz_a": "¡Bilbao!"
+  },
+  {
+   "q": "¿A qué ciudad llaman Roma la Chica?",
+   "prov": "Salamanca",
+   "punto": [
+    -5.664,
+    40.965
+   ],
+   "respuesta": "Salamanca",
+   "detalle": "Por sus iglesias y su universidad",
+   "voz_q": "¿A qué ciudad llaman Roma la Chica?",
+   "voz_a": "¡Salamanca!"
+  },
+  {
+   "q": "¿Qué ciudad es Cabeza de Castilla?",
+   "prov": "Burgos",
+   "punto": [
+    -3.7,
+    42.344
+   ],
+   "respuesta": "Burgos",
+   "detalle": "«Caput Castellae», en su escudo",
+   "voz_q": "¿Qué ciudad es Cabeza de Castilla?",
+   "voz_a": "¡Burgos!"
+  },
+  {
+   "q": "¿Cuál es la capital de la Costa del Sol?",
+   "prov": "Málaga",
+   "punto": [
+    -4.421,
+    36.721
+   ],
+   "respuesta": "Málaga",
+   "detalle": "Capital de la provincia y de su costa",
+   "voz_q": "¿Cuál es la capital de la Costa del Sol?",
+   "voz_a": "¡Málaga!"
+  },
+  {
+   "q": "¿Qué ciudad es la Inmortal?",
+   "prov": "Zaragoza",
+   "punto": [
+    -0.889,
+    41.649
+   ],
+   "respuesta": "Zaragoza",
+   "detalle": "Título ganado en los Sitios de 1808",
+   "voz_q": "¿Qué ciudad es la Inmortal?",
+   "voz_a": "¡Zaragoza!"
+  }
+ ]
+}
