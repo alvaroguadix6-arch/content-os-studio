@@ -48,7 +48,7 @@
    "respuesta": "Vizcaya",
    "detalle": "Guggenheim · Bilbao",
    "voz_q": "¿En qué provincia está el Museo Guggenheim?",
-   "voz_a": "¡Vizcaya! En Bilbao."
+   "voz_a": "¡Vizcaya!"
   },
   {
    "q": "¿Dónde está el Teatro Romano de Mérida?",
@@ -63,5 +63,5 @@
    "voz_a": "¡Badajoz!"
   }
  ],
- "outro": "Comenta cuántas aciertas y reta a alguien."
+ "outro": "Comenta tu nota y síguenos."
 }

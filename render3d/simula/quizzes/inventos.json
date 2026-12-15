@@ -6,7 +6,7 @@
   "INVENTOS",
   "*ESPAÑOLES*"
  ],
- "intro": "Cosas que usas cada día y que salieron de España. ¿Sabes de dónde? Cinco preguntas.",
+ "intro": "Cinco preguntas.",
  "hashtags": [
   "#quiz",
   "#españa",
@@ -24,7 +24,7 @@
    "respuesta": "Barcelona",
    "detalle": "Enric Bernat · años 50",
    "voz_q": "¿En qué ciudad nació el Chupa Chups?",
-   "voz_a": "¡En Barcelona!"
+   "voz_a": "¡Barcelona!"
   },
   {
    "q": "¿Dónde empezó a fabricarse la fregona?",
@@ -36,7 +36,7 @@
    "respuesta": "Zaragoza",
    "detalle": "Manuel Jalón · años 50",
    "voz_q": "¿Dónde empezó a fabricarse la fregona?",
-   "voz_a": "¡En Zaragoza!"
+   "voz_a": "¡Zaragoza!"
   },
   {
    "q": "¿De dónde era Isaac Peral, el del submarino?",
@@ -48,7 +48,7 @@
    "respuesta": "Cartagena · Murcia",
    "detalle": "Submarino Peral · 1888",
    "voz_q": "¿De dónde era Isaac Peral, el del submarino?",
-   "voz_a": "¡De Cartagena!"
+   "voz_a": "¡Cartagena!"
   },
   {
    "q": "Alejandro Finisterre patentó un futbolín en 1937. ¿De dónde era?",
@@ -60,7 +60,7 @@
    "respuesta": "Fisterra · A Coruña",
    "detalle": "Tomó el nombre de su pueblo",
    "voz_q": "Alejandro Finisterre patentó un futbolín en 1937. ¿De dónde era?",
-   "voz_a": "¡De Fisterra, en A Coruña!"
+   "voz_a": "¡Fisterra!"
   },
   {
    "q": "¿De dónde era Torres Quevedo, pionero del mando a distancia?",
@@ -72,7 +72,7 @@
    "respuesta": "Cantabria",
    "detalle": "El telekino · 1903",
    "voz_q": "¿De dónde era Torres Quevedo, pionero del mando a distancia?",
-   "voz_a": "¡De Cantabria!"
+   "voz_a": "¡Cantabria!"
   }
  ],
  "fuentes": [
@@ -80,5 +80,5 @@
   "Telefónica: inventos españoles que cambiaron el mundo",
   "Real Academia de la Historia, DB~e: Isaac Peral, Leonardo Torres Quevedo, Manuel Jalón Corominas"
  ],
- "outro": "¿Cuántas has acertado? Dímelo en los comentarios."
+ "outro": "Comenta tu nota y síguenos."
 }
