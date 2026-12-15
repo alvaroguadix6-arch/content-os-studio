@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "Cádiz o Ourense: ¿cuál es más grande?",
+ "titulo_portada": "Cádiz o Ourense: ¿cuál es más grande?",
+ "sub": "5 niveles · el extremo se decide por 165 km²",
+ "voz_gancho": "¿Llegas al nivel cinco?",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "Cádiz o Ourense: ¿cuál es más grande? 🎮🇪🇸\n\nMapa, silueta, la provincia más pequeña de Galicia y un duelo de tamaños que se decide por 165 km².\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-15"
+  }
+ ],
+ "serie_n": 23,
+ "tema": "oceano",
+ "generado": "automático 2026-12-15 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Alacant/Alicante",
+   "respuesta": "Alicante",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Alicante!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "provincia conocida, iluminada en el mapa completo"
+  },
+  {
+   "vista": "region",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Gipuzkoa/Guipúzcoa",
+   "respuesta": "Guipúzcoa",
+   "voz_q": "Nivel dos. Sin el mapa completo.",
+   "voz_a": "¡Guipúzcoa, en el País Vasco!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "region de una provincia menos conocida"
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la provincia más pequeña de Galicia?",
+   "provincia": "Pontevedra",
+   "respuesta": "Pontevedra",
+   "voz_q": "Nivel tres. ¿Cuál es la provincia más pequeña de Galicia?",
+   "voz_a": "¡Pontevedra!",
+   "dato": "4.497 km²: menos que Ourense y que A Coruña",
+   "motivo": "pregunta trampa: muchos dicen Ourense",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Ciudad Real",
+   "respuesta": "Ciudad Real",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Ciudad Real!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "silueta: provincia difícil de situar"
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Ourense",
+    "Cádiz"
+   ],
+   "provincia": "Cádiz",
+   "respuesta": "Cádiz",
+   "dato": "Solo 165 km² más que Ourense",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Cádiz! Por solo ciento sesenta y cinco kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 7.440 frente a 7.275 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

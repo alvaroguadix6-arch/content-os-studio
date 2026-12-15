@@ -1,0 +1,191 @@
+{
+ "tipo": "ordenar",
+ "gancho": "¿Cuál es mayor? La última ronda, por 165 km²",
+ "titulo_portada": "Por solo 165 km²",
+ "sub": "3 provincias · 5 rondas",
+ "voz_gancho": "¿Cuál es mayor?",
+ "cierre": "¿Acertaste la última?",
+ "cierre_sub": "Si no, comenta tu orden y puntuación",
+ "voz_cierre": "Si fallaste la última, comenta qué orden dijiste y síguenos.",
+ "descripcion": "¿Cuál es mayor? La última ronda, por 165 km² 📏🇪🇸\n\nTres provincias a la misma escala. La última ronda se decide por 165 km².\n\nSi fallaste la última, ¿qué orden dijiste? Coméntalo 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-15"
+  }
+ ],
+ "serie_n": 4,
+ "tema": "noche",
+ "generado": "automático 2026-12-15 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Almería",
+    "Lleida",
+    "Huesca"
+   ],
+   "orden": [
+    "Huesca",
+    "Lleida",
+    "Almería"
+   ],
+   "km2": {
+    "Almería": 8773,
+    "Lleida": 12163,
+    "Huesca": 15627
+   },
+   "provincia": "Huesca",
+   "respuesta": "Huesca > Lleida > Almería",
+   "tiempo": 3.5,
+   "voz_q": "Ronda uno.",
+   "voz_a": "¡Huesca, Lleida y Almería!",
+   "dificultad": 1,
+   "pausa_a": 0.8,
+   "motivo": "6.854 km² entre la primera y la última",
+   "dato": "Huesca 15.627 · Lleida 12.163 · Almería 8.773 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Tarragona",
+    "Murcia",
+    "Lugo"
+   ],
+   "orden": [
+    "Murcia",
+    "Lugo",
+    "Tarragona"
+   ],
+   "km2": {
+    "Tarragona": 6306,
+    "Murcia": 11316,
+    "Lugo": 9858
+   },
+   "provincia": "Murcia",
+   "respuesta": "Murcia > Lugo > Tarragona",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos.",
+   "voz_a": "¡Murcia, Lugo y Tarragona!",
+   "dificultad": 2,
+   "pausa_a": 0.8,
+   "motivo": "5.010 km² entre la primera y la última",
+   "dato": "Murcia 11.316 · Lugo 9.858 · Tarragona 6.306 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Zaragoza",
+    "Albacete",
+    "Cuenca"
+   ],
+   "orden": [
+    "Zaragoza",
+    "Cuenca",
+    "Albacete"
+   ],
+   "km2": {
+    "Zaragoza": 17275,
+    "Albacete": 14923,
+    "Cuenca": 17139
+   },
+   "provincia": "Zaragoza",
+   "respuesta": "Zaragoza > Cuenca > Albacete",
+   "tiempo": 4,
+   "voz_q": "Ronda tres.",
+   "voz_a": "¡Zaragoza, Cuenca y Albacete!",
+   "dificultad": 3,
+   "pausa_a": 0.8,
+   "motivo": "2.352 km² entre la primera y la última",
+   "dato": "Zaragoza 17.275 · Cuenca 17.139 · Albacete 14.923 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Cantabria",
+    "La Rioja",
+    "Pontevedra"
+   ],
+   "orden": [
+    "Cantabria",
+    "La Rioja",
+    "Pontevedra"
+   ],
+   "km2": {
+    "Cantabria": 5261,
+    "La Rioja": 5028,
+    "Pontevedra": 4497
+   },
+   "provincia": "Cantabria",
+   "respuesta": "Cantabria > La Rioja > Pontevedra",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro.",
+   "voz_a": "¡Cantabria, La Rioja y Pontevedra!",
+   "dificultad": 4,
+   "pausa_a": 0.8,
+   "motivo": "764 km² entre la primera y la última",
+   "dato": "Cantabria 5.261 · La Rioja 5.028 · Pontevedra 4.497 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Cádiz",
+    "Málaga",
+    "Ourense"
+   ],
+   "orden": [
+    "Cádiz",
+    "Málaga",
+    "Ourense"
+   ],
+   "km2": {
+    "Cádiz": 7440,
+    "Málaga": 7308,
+    "Ourense": 7275
+   },
+   "provincia": "Cádiz",
+   "respuesta": "Cádiz > Málaga > Ourense",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema.",
+   "voz_a": "¡Cádiz, Málaga y Ourense!",
+   "dificultad": 5,
+   "pausa_a": 0.8,
+   "motivo": "165 km² entre la primera y la última",
+   "dato": "Cádiz 7.440 · Málaga 7.308 · Ourense 7.275 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

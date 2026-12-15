@@ -1,0 +1,111 @@
+{
+ "tipo": "falta",
+ "gancho": "Un hueco en el mapa. ¿Cuál es?",
+ "titulo_portada": "Casi nadie ve la última",
+ "sub": "5 rondas · cada vez más difícil",
+ "voz_gancho": "¿Qué provincia falta?",
+ "cierre": "¿En qué ronda fallaste?",
+ "cierre_sub": "Comenta tu puntuación: solo el número",
+ "voz_cierre": "¿En qué ronda fallaste? Comenta solo el número y síguenos.",
+ "descripcion": "Un hueco en el mapa. ¿Cuál es? 🧩🇪🇸\n\nCinco mapas de España con un hueco. La última casi nadie la ve.\n\n¿En qué ronda fallaste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-15"
+  }
+ ],
+ "serie_n": 3,
+ "tema": "noche",
+ "generado": "automático 2026-12-15 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Málaga",
+   "respuesta": "Málaga",
+   "tiempo": 3,
+   "voz_q": "Ronda uno. ¿Cuál falta?",
+   "voz_a": "¡Falta Málaga!",
+   "dificultad": 1,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "7.308 km² en Andalucía",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Huesca",
+   "respuesta": "Huesca",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos. ¿Cuál falta?",
+   "voz_a": "¡Falta Huesca!",
+   "dificultad": 2,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "15.627 km² en Aragón",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Lugo",
+   "respuesta": "Lugo",
+   "tiempo": 4,
+   "voz_q": "Ronda tres. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Lugo!",
+   "dificultad": 3,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "9.858 km² en Galicia",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Albacete",
+   "respuesta": "Albacete",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Albacete!",
+   "dificultad": 4,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "14.923 km² en Castilla-La Mancha",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Araba/Álava",
+   "respuesta": "Álava",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Álava!",
+   "dificultad": 5,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "2.968 km² en el País Vasco",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

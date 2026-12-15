@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "Barcelona o Cádiz: ¿cuál es más grande?",
+ "titulo_portada": "Barcelona o Cádiz: ¿cuál es más grande?",
+ "sub": "5 niveles · el extremo se decide por 294 km²",
+ "voz_gancho": "¿Sabes geografía?",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "Barcelona o Cádiz: ¿cuál es más grande? 🎮🇪🇸\n\nMapa, silueta, la provincia más pequeña del País Vasco y un duelo de tamaños que se decide por 294 km².\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-15"
+  }
+ ],
+ "serie_n": 26,
+ "tema": "bosque",
+ "generado": "automático 2026-12-15 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Granada",
+   "respuesta": "Granada",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Granada!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "provincia conocida, iluminada en el mapa completo"
+  },
+  {
+   "vista": "region",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Lleida",
+   "respuesta": "Lleida",
+   "voz_q": "Nivel dos. Sin el mapa completo.",
+   "voz_a": "¡Lleida, en Cataluña!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "region de una provincia menos conocida"
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la provincia más pequeña del País Vasco?",
+   "provincia": "Gipuzkoa/Guipúzcoa",
+   "respuesta": "Guipúzcoa",
+   "voz_q": "Nivel tres. ¿Cuál es la provincia más pequeña del País Vasco?",
+   "voz_a": "¡Guipúzcoa!",
+   "dato": "1.909 km²: menos que Vizcaya y que Álava",
+   "motivo": "pregunta trampa: muchos dicen Vizcaya",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Tarragona",
+   "respuesta": "Tarragona",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Tarragona!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "silueta: provincia difícil de situar"
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Barcelona",
+    "Cádiz"
+   ],
+   "provincia": "Barcelona",
+   "respuesta": "Barcelona",
+   "dato": "Solo 294 km² más que Cádiz",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Barcelona! Por solo doscientos noventa y cuatro kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 7.734 frente a 7.440 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}
