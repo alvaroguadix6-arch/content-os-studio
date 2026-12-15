@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "CIUDADES",
+ "titulo": "Duelo de ciudades: ¿cuál tiene más habitantes?",
+ "gancho": [
+  "¿CUÁL TIENE",
+  "*MÁS GENTE*?"
+ ],
+ "intro": "Dos ciudades, una pregunta: ¿cuál tiene más habitantes?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#ciudades"
+ ],
+ "preguntas": [
+  {
+   "q": "¿Cuál tiene más habitantes: El Ejido o Rivas-Vaciamadrid?",
+   "prov": "Madrid",
+   "punto": [
+    -3.527,
+    40.341
+   ],
+   "respuesta": "Rivas-Vaciamadrid",
+   "detalle": "104.919 frente a 93.234",
+   "voz_q": "¿El Ejido o Rivas-Vaciamadrid?",
+   "voz_a": "¡Rivas-Vaciamadrid!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Boadilla del Monte o Getxo?",
+   "prov": "Bizkaia/Vizcaya",
+   "punto": [
+    -3.008,
+    43.356
+   ],
+   "respuesta": "Getxo",
+   "detalle": "75.513 frente a 67.615",
+   "voz_q": "¿Boadilla del Monte o Getxo?",
+   "voz_a": "¡Getxo!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Sant Cugat del Vallès o Telde?",
+   "prov": "Las Palmas",
+   "punto": [
+    -15.429,
+    27.984
+   ],
+   "respuesta": "Telde",
+   "detalle": "104.900 frente a 98.727",
+   "voz_q": "¿Sant Cugat del Vallès o Telde?",
+   "voz_a": "¡Telde!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Huesca o San Bartolomé de Tirajana?",
+   "prov": "Huesca",
+   "punto": [
+    -0.43,
+    42.129
+   ],
+   "respuesta": "Huesca",
+   "detalle": "55.960 frente a 54.520",
+   "voz_q": "¿Huesca o San Bartolomé de Tirajana?",
+   "voz_a": "¡Huesca!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Tres Cantos o Eivissa?",
+   "prov": "Madrid",
+   "punto": [
+    -3.728,
+    40.612
+   ],
+   "respuesta": "Tres Cantos",
+   "detalle": "56.075 frente a 55.205",
+   "voz_q": "¿Tres Cantos o Eivissa?",
+   "voz_a": "¡Tres Cantos!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2026-12-15): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "¿Cuántas has acertado? Comenta y síguenos.",
+ "auto": {
+  "formato": "duelo",
+  "claves": [
+   [
+    "duelo",
+    "04902-28123"
+   ],
+   [
+    "duelo",
+    "28022-48044"
+   ],
+   [
+    "duelo",
+    "08205-35026"
+   ],
+   [
+    "duelo",
+    "22125-35019"
+   ],
+   [
+    "duelo",
+    "07026-28903"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2026-12-15"
+ }
+}
