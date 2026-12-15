@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "PUEBLOS",
+ "titulo": "¿En qué provincia está cada municipio?",
+ "gancho": [
+  "¿DE QUÉ",
+  "*PROVINCIA*?"
+ ],
+ "intro": "Cinco municipios. ¿En qué provincia está cada uno?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#pueblos"
+ ],
+ "preguntas": [
+  {
+   "q": "¿En qué provincia está El Puerto de Santa María?",
+   "prov": "Cádiz",
+   "punto": [
+    -6.235,
+    36.632
+   ],
+   "respuesta": "Cádiz",
+   "detalle": "Andalucía · 90.021 habitantes",
+   "voz_q": "¿En qué provincia está El Puerto de Santa María?",
+   "voz_a": "¡Cádiz!"
+  },
+  {
+   "q": "¿En qué provincia está Alcoy?",
+   "prov": "Alacant/Alicante",
+   "punto": [
+    -0.516,
+    38.683
+   ],
+   "respuesta": "Alicante",
+   "detalle": "Comunidad Valenciana · 62.322 habitantes",
+   "voz_q": "¿En qué provincia está Alcoy?",
+   "voz_a": "¡Alicante!"
+  },
+  {
+   "q": "¿En qué provincia está Sant Pere de Ribes?",
+   "prov": "Barcelona",
+   "punto": [
+    1.776,
+    41.262
+   ],
+   "respuesta": "Barcelona",
+   "detalle": "Cataluña · 33.113 habitantes",
+   "voz_q": "¿En qué provincia está Sant Pere de Ribes?",
+   "voz_a": "¡Barcelona!"
+  },
+  {
+   "q": "¿En qué provincia está Yecla?",
+   "prov": "Murcia",
+   "punto": [
+    -1.15,
+    38.606
+   ],
+   "respuesta": "Murcia",
+   "detalle": "37.189 habitantes",
+   "voz_q": "¿En qué provincia está Yecla?",
+   "voz_a": "¡Murcia!"
+  },
+  {
+   "q": "¿En qué provincia está Llodio?",
+   "prov": "Araba/Álava",
+   "punto": [
+    -2.978,
+    43.139
+   ],
+   "respuesta": "Álava",
+   "detalle": "País Vasco · 18.075 habitantes",
+   "voz_q": "¿En qué provincia está Llodio?",
+   "voz_a": "¡Álava!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2026-12-15): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "¿Cuántas has acertado? Comenta y síguenos.",
+ "auto": {
+  "formato": "pueblo",
+  "claves": [
+   [
+    "pueblo",
+    "11027"
+   ],
+   [
+    "pueblo",
+    "03009"
+   ],
+   [
+    "pueblo",
+    "08231"
+   ],
+   [
+    "pueblo",
+    "30043"
+   ],
+   [
+    "pueblo",
+    "01036"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2026-12-15"
+ }
+}

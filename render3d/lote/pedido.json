@@ -1,10 +1,11 @@
 {
- "semana": "2026-W52",
+ "semana": "2026-W51",
  "lotes": [
   {
-   "temas": "",
-   "paquetes": "paquetes/2026-W52/2026-12-25-el-submarino-de-isaac-peral.json"
+   "temas": "auto_segunda_1,auto_pueblo_1,auto_duelo_1",
+   "paquetes": ""
   }
  ],
- "pedido": "2026-11-27T11:52:53Z"
+ "pedido": "2026-12-15T08:54:10Z",
+ "origen": "piloto (quiz automáticos)"
 }
