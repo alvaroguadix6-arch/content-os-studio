@@ -40,7 +40,7 @@
    ],
    "respuesta": "Málaga",
    "detalle": "Costa del Sol oriental",
-   "voz_q": "¿Dónde está la cueva de Nerja?",
+   "voz_q": "¿Y la cueva de Nerja?",
    "voz_a": "¡Málaga!"
   },
   {
@@ -76,7 +76,7 @@
    ],
    "respuesta": "Huelva",
    "detalle": "Aracena",
-   "voz_q": "¿Dónde está la Gruta de las Maravillas?",
+   "voz_q": "¿Y la Gruta de las Maravillas?",
    "voz_a": "¡Huelva!"
   }
  ]
