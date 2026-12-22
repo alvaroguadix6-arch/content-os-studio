@@ -741,6 +741,8 @@ class Video:
             sx, sy = cam.to_screen(wx, wy)
             if not (130 < sx < 950 and 600 < sy < 1290):
                 continue
+            if ZS.inseguro((sx - 9, sy - 9, sx + 9, sy + 9)):   # el punto del pueblo también, no solo su nombre
+                continue                                         # (21-12: punto de Tarazona bajo los iconos)
             size = clamp(30 + 6 * cam.z + 3 * math.log1p(p["votos"]), 30, 66) * (0.6 + 0.4 * a)
             name = p["nombre"].split("/")[-1].upper()
             fw = d.textlength(name, font=font("Black", size))
