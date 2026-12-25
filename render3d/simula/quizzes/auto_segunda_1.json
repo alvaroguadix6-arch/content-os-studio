@@ -35,7 +35,7 @@
    ],
    "respuesta": "Santiago de Compostela",
    "detalle": "101.694 habitantes",
-   "voz_q": "¿El segundo municipio con más habitantes de A Coruña?",
+   "voz_q": "¿Y en A Coruña?",
    "voz_a": "¡Santiago de Compostela!"
   },
   {
@@ -47,7 +47,7 @@
    ],
    "respuesta": "Cartagena",
    "detalle": "221.398 habitantes",
-   "voz_q": "¿El segundo municipio con más habitantes de Murcia?",
+   "voz_q": "¿Y en Murcia?",
    "voz_a": "¡Cartagena!"
   },
   {
@@ -59,7 +59,7 @@
    ],
    "respuesta": "Almazán",
    "detalle": "5.643 habitantes",
-   "voz_q": "¿El segundo municipio con más habitantes de Soria?",
+   "voz_q": "¿Y en Soria?",
    "voz_a": "¡Almazán!"
   },
   {
@@ -71,7 +71,7 @@
    ],
    "respuesta": "Santa Marta de Tormes",
    "detalle": "15.113 habitantes",
-   "voz_q": "¿El segundo municipio con más habitantes de Salamanca?",
+   "voz_q": "¿Y en Salamanca?",
    "voz_a": "¡Santa Marta de Tormes!"
   }
  ],
