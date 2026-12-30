@@ -1,11 +1,11 @@
 {
- "semana": "2026-W52",
+ "semana": "2026-W53",
  "lotes": [
   {
-   "temas": "auto_segunda_1",
+   "temas": "auto_segunda_2",
    "paquetes": ""
   }
  ],
- "origen": "piloto (quiz automáticos)",
- "pedido": "2026-12-25T16:28:46Z"
+ "pedido": "2026-12-30T14:36:51Z",
+ "origen": "piloto (quiz automáticos)"
 }

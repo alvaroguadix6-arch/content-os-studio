@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "Granada o Salamanca: ¿cuál es más grande?",
+ "titulo_portada": "El nivel 5 se decide por 298 km²",
+ "sub": "5 niveles · el extremo se decide por 298 km²",
+ "voz_gancho": "¿Sabes geografía?",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "Granada o Salamanca: ¿cuál es más grande? 🎮🇪🇸\n\nMapa, silueta, la segunda provincia más pequeña de Castilla y León y un duelo de tamaños que se decide por 298 km².\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-30"
+  }
+ ],
+ "serie_n": 28,
+ "tema": "volcan",
+ "generado": "automático 2026-12-30 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "León",
+   "respuesta": "León",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡León!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "provincia conocida, iluminada en el mapa completo"
+  },
+  {
+   "vista": "region",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Castelló/Castellón",
+   "respuesta": "Castellón",
+   "voz_q": "Nivel dos. Sin el mapa completo.",
+   "voz_a": "¡Castellón, en la Comunidad Valenciana!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "region de una provincia menos conocida"
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la segunda provincia más pequeña de Castilla y León?",
+   "provincia": "Ávila",
+   "respuesta": "Ávila",
+   "voz_q": "Nivel tres. ¿Cuál es la segunda provincia más pequeña de Castilla y León?",
+   "voz_a": "¡Ávila!",
+   "dato": "8.049 km²: solo Segovia es más pequeña",
+   "motivo": "pregunta trampa: muchos dicen Segovia",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Guadalajara",
+   "respuesta": "Guadalajara",
+   "voz_q": "Nivel cuatro. ¿De quién es esta silueta?",
+   "voz_a": "¡Guadalajara!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "silueta: provincia difícil de situar"
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Salamanca",
+    "Granada"
+   ],
+   "provincia": "Granada",
+   "respuesta": "Granada",
+   "dato": "Solo 298 km² más que Salamanca",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Granada! Por solo doscientos noventa y ocho kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 12.645 frente a 12.347 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

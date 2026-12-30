@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "MUNICIPIOS",
+ "titulo": "El segundo municipio más poblado de cada provincia · parte 2",
+ "gancho": [
+  "LA MEDALLA",
+  "DE *PLATA*"
+ ],
+ "intro": "¿Quién va segundo en habitantes?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#municipios"
+ ],
+ "preguntas": [
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Málaga?",
+   "prov": "Málaga",
+   "punto": [
+    -4.877,
+    36.514
+   ],
+   "respuesta": "Marbella",
+   "detalle": "161.718 habitantes",
+   "voz_q": "¿El segundo municipio más poblado de Málaga?",
+   "voz_a": "¡Marbella!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Badajoz?",
+   "prov": "Badajoz",
+   "punto": [
+    -6.409,
+    38.975
+   ],
+   "respuesta": "Mérida",
+   "detalle": "60.713 habitantes",
+   "voz_q": "¿Y en Badajoz?",
+   "voz_a": "¡Mérida!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Castellón?",
+   "prov": "Castelló/Castellón",
+   "punto": [
+    -0.13,
+    39.933
+   ],
+   "respuesta": "Vila-real",
+   "detalle": "54.215 habitantes",
+   "voz_q": "¿Y en Castellón?",
+   "voz_a": "¡Vila-real!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Cuenca?",
+   "prov": "Cuenca",
+   "punto": [
+    -3.006,
+    39.996
+   ],
+   "respuesta": "Tarancón",
+   "detalle": "16.894 habitantes",
+   "voz_q": "¿Y en Cuenca?",
+   "voz_a": "¡Tarancón!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Lugo?",
+   "prov": "Lugo",
+   "punto": [
+    -7.493,
+    42.518
+   ],
+   "respuesta": "Monforte de Lemos",
+   "detalle": "19.336 habitantes",
+   "voz_q": "¿Y en Lugo?",
+   "voz_a": "¡Monforte de Lemos!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2026-12-30): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "Di tu nota en comentarios.",
+ "auto": {
+  "formato": "segunda",
+  "claves": [
+   [
+    "segunda",
+    "29"
+   ],
+   [
+    "segunda",
+    "06"
+   ],
+   [
+    "segunda",
+    "12"
+   ],
+   [
+    "segunda",
+    "16"
+   ],
+   [
+    "segunda",
+    "27"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2026-12-30"
+ }
+}

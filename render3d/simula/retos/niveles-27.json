@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "Madrid o A Coruña: ¿cuál es más grande?",
+ "titulo_portada": "Madrid o A Coruña: ¿cuál es más grande?",
+ "sub": "5 niveles · el extremo se decide por 67 km²",
+ "voz_gancho": "Falla una y fuera.",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "Madrid o A Coruña: ¿cuál es más grande? 🎮🇪🇸\n\nMapa, silueta, la segunda provincia más grande de Galicia y un duelo de tamaños que se decide por 67 km².\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-30"
+  }
+ ],
+ "serie_n": 27,
+ "tema": "oceano",
+ "generado": "automático 2026-12-30 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Burgos",
+   "respuesta": "Burgos",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Burgos!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "provincia conocida, iluminada en el mapa completo"
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Bizkaia/Vizcaya",
+   "respuesta": "Vizcaya",
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Vizcaya!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "silueta de una provincia menos conocida"
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la segunda provincia más grande de Galicia?",
+   "provincia": "A Coruña",
+   "respuesta": "A Coruña",
+   "voz_q": "Nivel tres. ¿Cuál es la segunda provincia más grande de Galicia?",
+   "voz_a": "¡A Coruña!",
+   "dato": "7.954 km²: solo Lugo es más grande",
+   "motivo": "pregunta trampa: muchos dicen Lugo",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Ávila",
+   "respuesta": "Ávila",
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Ávila, en Castilla y León!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "region: provincia difícil de situar"
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "A Coruña",
+    "Madrid"
+   ],
+   "provincia": "Madrid",
+   "respuesta": "Madrid",
+   "dato": "Solo 67 km² más que A Coruña",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Madrid! Por solo sesenta y siete kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 8.021 frente a 7.954 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

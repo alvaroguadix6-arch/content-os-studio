@@ -1,0 +1,191 @@
+{
+ "tipo": "ordenar",
+ "gancho": "Ordena estas provincias: la última por 303 km²",
+ "titulo_portada": "Por solo 303 km²",
+ "sub": "3 provincias · 5 rondas",
+ "voz_gancho": "¿Cuál es mayor?",
+ "cierre": "¿Acertaste la última?",
+ "cierre_sub": "Si no, comenta tu orden y puntuación",
+ "voz_cierre": "Si fallaste la última, comenta qué orden dijiste y síguenos.",
+ "descripcion": "Ordena estas provincias: la última por 303 km² 📏🇪🇸\n\nTres provincias a la misma escala. La última ronda se decide por 303 km².\n\nSi fallaste la última, ¿qué orden dijiste? Coméntalo 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2026-12-30"
+  }
+ ],
+ "serie_n": 5,
+ "tema": "bosque",
+ "generado": "automático 2026-12-30 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Badajoz",
+    "Palencia",
+    "Zaragoza"
+   ],
+   "orden": [
+    "Badajoz",
+    "Zaragoza",
+    "Palencia"
+   ],
+   "km2": {
+    "Badajoz": 21769,
+    "Palencia": 8052,
+    "Zaragoza": 17275
+   },
+   "provincia": "Badajoz",
+   "respuesta": "Badajoz > Zaragoza > Palencia",
+   "tiempo": 3.5,
+   "voz_q": "Ronda uno.",
+   "voz_a": "¡Badajoz, Zaragoza y Palencia!",
+   "dificultad": 1,
+   "pausa_a": 0.8,
+   "motivo": "13.717 km² entre la primera y la última",
+   "dato": "Badajoz 21.769 · Zaragoza 17.275 · Palencia 8.052 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Madrid",
+    "Pontevedra",
+    "Barcelona"
+   ],
+   "orden": [
+    "Madrid",
+    "Barcelona",
+    "Pontevedra"
+   ],
+   "km2": {
+    "Madrid": 8021,
+    "Pontevedra": 4497,
+    "Barcelona": 7734
+   },
+   "provincia": "Madrid",
+   "respuesta": "Madrid > Barcelona > Pontevedra",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos.",
+   "voz_a": "¡Madrid, Barcelona y Pontevedra!",
+   "dificultad": 2,
+   "pausa_a": 0.8,
+   "motivo": "3.524 km² entre la primera y la última",
+   "dato": "Madrid 8.021 · Barcelona 7.734 · Pontevedra 4.497 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Teruel",
+    "Sevilla",
+    "Salamanca"
+   ],
+   "orden": [
+    "Teruel",
+    "Sevilla",
+    "Salamanca"
+   ],
+   "km2": {
+    "Teruel": 14797,
+    "Sevilla": 14036,
+    "Salamanca": 12347
+   },
+   "provincia": "Teruel",
+   "respuesta": "Teruel > Sevilla > Salamanca",
+   "tiempo": 4,
+   "voz_q": "Ronda tres.",
+   "voz_a": "¡Teruel, Sevilla y Salamanca!",
+   "dificultad": 3,
+   "pausa_a": 0.8,
+   "motivo": "2.450 km² entre la primera y la última",
+   "dato": "Teruel 14.797 · Sevilla 14.036 · Salamanca 12.347 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Tarragona",
+    "Málaga",
+    "Segovia"
+   ],
+   "orden": [
+    "Málaga",
+    "Segovia",
+    "Tarragona"
+   ],
+   "km2": {
+    "Tarragona": 6306,
+    "Málaga": 7308,
+    "Segovia": 6852
+   },
+   "provincia": "Málaga",
+   "respuesta": "Málaga > Segovia > Tarragona",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro.",
+   "voz_a": "¡Málaga, Segovia y Tarragona!",
+   "dificultad": 4,
+   "pausa_a": 0.8,
+   "motivo": "1.002 km² entre la primera y la última",
+   "dato": "Málaga 7.308 · Segovia 6.852 · Tarragona 6.306 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "ordenar",
+   "pregunta": "Ordena de mayor a menor",
+   "opciones": [
+    "Soria",
+    "Zamora",
+    "Asturias"
+   ],
+   "orden": [
+    "Asturias",
+    "Zamora",
+    "Soria"
+   ],
+   "km2": {
+    "Soria": 10303,
+    "Zamora": 10561,
+    "Asturias": 10606
+   },
+   "provincia": "Asturias",
+   "respuesta": "Asturias > Zamora > Soria",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema.",
+   "voz_a": "¡Asturias, Zamora y Soria!",
+   "dificultad": 5,
+   "pausa_a": 0.8,
+   "motivo": "303 km² entre la primera y la última",
+   "dato": "Asturias 10.606 · Zamora 10.561 · Soria 10.303 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}
