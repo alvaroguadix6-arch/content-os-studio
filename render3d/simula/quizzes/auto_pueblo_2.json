@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "PUEBLOS",
+ "titulo": "¿En qué provincia está cada municipio? · parte 2",
+ "gancho": [
+  "¿DÓNDE",
+  "ESTÁ *ESTO*?"
+ ],
+ "intro": "¿En qué provincia está cada uno?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#pueblos"
+ ],
+ "preguntas": [
+  {
+   "q": "¿En qué provincia está San Sebastián de los Reyes?",
+   "prov": "Madrid",
+   "punto": [
+    -3.601,
+    40.575
+   ],
+   "respuesta": "Madrid",
+   "detalle": "100.530 habitantes",
+   "voz_q": "¿En qué provincia está San Sebastián de los Reyes?",
+   "voz_a": "¡Madrid!"
+  },
+  {
+   "q": "¿En qué provincia está Sant Boi de Llobregat?",
+   "prov": "Barcelona",
+   "punto": [
+    2.042,
+    41.334
+   ],
+   "respuesta": "Barcelona",
+   "detalle": "Cataluña · 86.380 habitantes",
+   "voz_q": "¿Y Sant Boi de Llobregat?",
+   "voz_a": "¡Barcelona!"
+  },
+  {
+   "q": "¿En qué provincia está Andújar?",
+   "prov": "Jaén",
+   "punto": [
+    -4.05,
+    38.223
+   ],
+   "respuesta": "Jaén",
+   "detalle": "Andalucía · 35.551 habitantes",
+   "voz_q": "¿Y Andújar?",
+   "voz_a": "¡Jaén!"
+  },
+  {
+   "q": "¿En qué provincia está Camargo?",
+   "prov": "Cantabria",
+   "punto": [
+    -3.874,
+    43.412
+   ],
+   "respuesta": "Cantabria",
+   "detalle": "30.735 habitantes",
+   "voz_q": "¿Y Camargo?",
+   "voz_a": "¡Cantabria!"
+  },
+  {
+   "q": "¿En qué provincia está La Nucia?",
+   "prov": "Alacant/Alicante",
+   "punto": [
+    -0.119,
+    38.601
+   ],
+   "respuesta": "Alicante",
+   "detalle": "Comunidad Valenciana · 19.373 habitantes",
+   "voz_q": "¿Y La Nucia?",
+   "voz_a": "¡Alicante!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2027-01-01): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "Di tu nota en comentarios.",
+ "auto": {
+  "formato": "pueblo",
+  "claves": [
+   [
+    "pueblo",
+    "28134"
+   ],
+   [
+    "pueblo",
+    "08200"
+   ],
+   [
+    "pueblo",
+    "23005"
+   ],
+   [
+    "pueblo",
+    "39016"
+   ],
+   [
+    "pueblo",
+    "03094"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2027-01-01"
+ }
+}

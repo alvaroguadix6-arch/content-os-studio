@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "MUNICIPIOS",
+ "titulo": "El segundo municipio más poblado de cada provincia · parte 3",
+ "gancho": [
+  "¿QUIÉN VA",
+  "*SEGUNDO*?"
+ ],
+ "intro": "¿Quién va segundo en habitantes?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#municipios"
+ ],
+ "preguntas": [
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Barcelona?",
+   "prov": "Barcelona",
+   "punto": [
+    2.113,
+    41.358
+   ],
+   "respuesta": "L'Hospitalet de Llobregat",
+   "detalle": "298.535 habitantes",
+   "voz_q": "¿El segundo municipio más poblado de Barcelona?",
+   "voz_a": "¡L'Hospitalet de Llobregat!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Toledo?",
+   "prov": "Toledo",
+   "punto": [
+    -4.849,
+    39.954
+   ],
+   "respuesta": "Talavera de la Reina",
+   "detalle": "84.757 habitantes",
+   "voz_q": "¿Y en Toledo?",
+   "voz_a": "¡Talavera de la Reina!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Cantabria?",
+   "prov": "Cantabria",
+   "punto": [
+    -4.041,
+    43.335
+   ],
+   "respuesta": "Torrelavega",
+   "detalle": "51.883 habitantes",
+   "voz_q": "¿Y en Cantabria?",
+   "voz_a": "¡Torrelavega!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Las Palmas?",
+   "prov": "Las Palmas",
+   "punto": [
+    -15.429,
+    27.984
+   ],
+   "respuesta": "Telde",
+   "detalle": "104.900 habitantes",
+   "voz_q": "¿Y en Las Palmas?",
+   "voz_a": "¡Telde!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Segovia?",
+   "prov": "Segovia",
+   "punto": [
+    -4.224,
+    40.73
+   ],
+   "respuesta": "El Espinar",
+   "detalle": "10.765 habitantes",
+   "voz_q": "¿Y en Segovia?",
+   "voz_a": "¡El Espinar!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2027-01-01): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "Comenta tu nota y síguenos.",
+ "auto": {
+  "formato": "segunda",
+  "claves": [
+   [
+    "segunda",
+    "08"
+   ],
+   [
+    "segunda",
+    "45"
+   ],
+   [
+    "segunda",
+    "39"
+   ],
+   [
+    "segunda",
+    "35"
+   ],
+   [
+    "segunda",
+    "40"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2027-01-01"
+ }
+}

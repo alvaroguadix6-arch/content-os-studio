@@ -1,0 +1,111 @@
+{
+ "tipo": "falta",
+ "gancho": "Si ves el hueco de la ronda 3, eres de los pocos",
+ "titulo_portada": "Casi nadie ve la última",
+ "sub": "5 rondas · cada vez más difícil",
+ "voz_gancho": "¿Qué provincia falta?",
+ "cierre": "¿En qué ronda fallaste?",
+ "cierre_sub": "Comenta tu puntuación: solo el número",
+ "voz_cierre": "¿En qué ronda fallaste? Comenta solo el número y síguenos.",
+ "descripcion": "Si ves el hueco de la ronda 3, eres de los pocos 🧩🇪🇸\n\nCinco mapas de España con un hueco. La última casi nadie la ve.\n\n¿En qué ronda fallaste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2027-01-01"
+  }
+ ],
+ "serie_n": 6,
+ "tema": "volcan",
+ "generado": "automático 2027-01-01 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Barcelona",
+   "respuesta": "Barcelona",
+   "tiempo": 3,
+   "voz_q": "Ronda uno. ¿Cuál falta?",
+   "voz_a": "¡Falta Barcelona!",
+   "dificultad": 1,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "7.734 km² en Cataluña",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Burgos",
+   "respuesta": "Burgos",
+   "tiempo": 3.5,
+   "voz_q": "Ronda dos. ¿Cuál falta?",
+   "voz_a": "¡Falta Burgos!",
+   "dificultad": 2,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "14.022 km² en Castilla y León",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Ciudad Real",
+   "respuesta": "Ciudad Real",
+   "tiempo": 4,
+   "voz_q": "Ronda tres. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Ciudad Real!",
+   "dificultad": 3,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "19.813 km² en Castilla-La Mancha",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Cáceres",
+   "respuesta": "Cáceres",
+   "tiempo": 4,
+   "voz_q": "Ronda cuatro. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Cáceres!",
+   "dificultad": 4,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "19.865 km² en Extremadura",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "falta",
+   "pregunta": "¿Qué provincia falta?",
+   "provincia": "Bizkaia/Vizcaya",
+   "respuesta": "Vizcaya",
+   "tiempo": 4.5,
+   "voz_q": "Ronda extrema. ¿Cuál falta?",
+   "voz_a": "¡Falta la provincia de Vizcaya!",
+   "dificultad": 5,
+   "motivo": "dificultad creciente: de conocida a poco situada",
+   "dato": "2.216 km² en el País Vasco",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}

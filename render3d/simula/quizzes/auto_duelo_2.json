@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "CIUDADES",
+ "titulo": "Duelo de ciudades: ¿cuál tiene más habitantes? · parte 2",
+ "gancho": [
+  "DUELO DE",
+  "*CIUDADES*"
+ ],
+ "intro": "¿Cuál tiene más habitantes?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#ciudades"
+ ],
+ "preguntas": [
+  {
+   "q": "¿Cuál tiene más habitantes: Alcalá de Guadaíra o Castelldefels?",
+   "prov": "Sevilla",
+   "punto": [
+    -5.806,
+    37.291
+   ],
+   "respuesta": "Alcalá de Guadaíra",
+   "detalle": "78.237 frente a 70.230",
+   "voz_q": "¿Alcalá de Guadaíra o Castelldefels?",
+   "voz_a": "¡Alcalá de Guadaíra!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Palencia o Pontevedra?",
+   "prov": "Pontevedra",
+   "punto": [
+    -8.62,
+    42.437
+   ],
+   "respuesta": "Pontevedra",
+   "detalle": "83.932 frente a 78.414",
+   "voz_q": "¿Palencia o Pontevedra?",
+   "voz_a": "¡Pontevedra!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Coslada o Gandia?",
+   "prov": "València/Valencia",
+   "punto": [
+    -0.216,
+    38.983
+   ],
+   "respuesta": "Gandia",
+   "detalle": "84.746 frente a 79.954",
+   "voz_q": "¿Coslada o Gandia?",
+   "voz_a": "¡Gandia!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Figueres o Rincón de la Victoria?",
+   "prov": "Málaga",
+   "punto": [
+    -4.272,
+    36.73
+   ],
+   "respuesta": "Rincón de la Victoria",
+   "detalle": "52.410 frente a 50.549",
+   "voz_q": "¿Figueres o Rincón de la Victoria?",
+   "voz_a": "¡Rincón de la Victoria!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Tres Cantos o San Bartolomé de Tirajana?",
+   "prov": "Madrid",
+   "punto": [
+    -3.728,
+    40.612
+   ],
+   "respuesta": "Tres Cantos",
+   "detalle": "56.075 frente a 54.520",
+   "voz_q": "¿Tres Cantos o San Bartolomé de Tirajana?",
+   "voz_a": "¡Tres Cantos!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2027-01-01): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "Di tu nota en comentarios.",
+ "auto": {
+  "formato": "duelo",
+  "claves": [
+   [
+    "duelo",
+    "08056-41004"
+   ],
+   [
+    "duelo",
+    "34120-36038"
+   ],
+   [
+    "duelo",
+    "28049-46131"
+   ],
+   [
+    "duelo",
+    "17066-29082"
+   ],
+   [
+    "duelo",
+    "28903-35019"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2027-01-01"
+ }
+}

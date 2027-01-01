@@ -1,0 +1,113 @@
+{
+ "tipo": "niveles",
+ "gancho": "Sevilla o Córdoba: ¿cuál es más grande?",
+ "titulo_portada": "Sevilla o Córdoba: ¿cuál es más grande?",
+ "sub": "5 niveles · el extremo se decide por 264 km²",
+ "voz_gancho": "¿Pasas del nivel tres?",
+ "cierre": "¿En qué nivel caíste?",
+ "cierre_sub": "Comenta solo el número de tu puntuación",
+ "voz_cierre": "¿En qué nivel caíste? Comenta solo el número y síguenos.",
+ "descripcion": "Sevilla o Córdoba: ¿cuál es más grande? 🎮🇪🇸\n\nMapa, silueta, la segunda provincia más grande de Andalucía y un duelo de tamaños que se decide por 264 km².\n\n¿En qué nivel caíste? Comenta solo el número 👇\nCada día, un reto nuevo: síguenos para no perderte el siguiente.",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#retos",
+  "#provincias"
+ ],
+ "fuentes": [
+  {
+   "dato": "superficies por provincia (km²)",
+   "fuente": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+   "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf",
+   "consultado": "2027-01-01"
+  }
+ ],
+ "serie_n": 29,
+ "tema": "noche",
+ "generado": "automático 2027-01-01 (generar_retos.py, datos MAPA 2025/IGN)",
+ "preguntas": [
+  {
+   "vista": "mapa",
+   "tiempo": 3,
+   "dificultad": 1,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Cantabria",
+   "respuesta": "Cantabria",
+   "voz_q": "Nivel uno. ¿Qué provincia es?",
+   "voz_a": "¡Cantabria!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "provincia conocida, iluminada en el mapa completo"
+  },
+  {
+   "vista": "silueta",
+   "tiempo": 3,
+   "dificultad": 2,
+   "pregunta": "¿De qué provincia es esta silueta?",
+   "provincia": "Pontevedra",
+   "respuesta": "Pontevedra",
+   "voz_q": "Nivel dos. ¿De quién es esta silueta?",
+   "voz_a": "¡Pontevedra!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "silueta de una provincia menos conocida"
+  },
+  {
+   "vista": "pregunta",
+   "tiempo": 3.5,
+   "dificultad": 3,
+   "pregunta": "¿Cuál es la segunda provincia más grande de Andalucía?",
+   "provincia": "Córdoba",
+   "respuesta": "Córdoba",
+   "voz_q": "Nivel tres. ¿Cuál es la segunda provincia más grande de Andalucía?",
+   "voz_a": "¡Córdoba!",
+   "dato": "13.772 km²: solo Sevilla es más grande",
+   "motivo": "pregunta trampa: muchos dicen Sevilla",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  },
+  {
+   "vista": "region",
+   "tiempo": 4,
+   "dificultad": 4,
+   "pregunta": "¿Qué provincia está iluminada?",
+   "provincia": "Lugo",
+   "respuesta": "Lugo",
+   "voz_q": "Nivel cuatro. Sin el mapa completo.",
+   "voz_a": "¡Lugo, en Galicia!",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   },
+   "motivo": "region: provincia difícil de situar"
+  },
+  {
+   "vista": "comparar",
+   "tiempo": 4,
+   "dificultad": 5,
+   "pregunta": "¿Cuál es más grande?",
+   "opciones": [
+    "Sevilla",
+    "Córdoba"
+   ],
+   "provincia": "Sevilla",
+   "respuesta": "Sevilla",
+   "dato": "Solo 264 km² más que Córdoba",
+   "voz_q": "Nivel extremo. ¿Cuál es más grande?",
+   "voz_a": "¡Sevilla! Por solo doscientos sesenta y cuatro kilómetros cuadrados.",
+   "pausa_a": 0.9,
+   "motivo": "casi empate: 14.036 frente a 13.772 km²",
+   "fuente": {
+    "texto": "Anuario de Estadística MAPA 2025, tabla 1.1 (superficie por provincias, datos del IGN)",
+    "url": "https://www.mapa.gob.es/estadistica/pags/anuario/2025/FORMATO%20PDF/AE25-C01/1.1.pdf"
+   }
+  }
+ ]
+}
