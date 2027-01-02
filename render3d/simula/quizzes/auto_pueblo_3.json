@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "PUEBLOS",
+ "titulo": "¿En qué provincia está cada municipio? · parte 3",
+ "gancho": [
+  "¿DÓNDE",
+  "ESTÁ *ESTO*?"
+ ],
+ "intro": "¿En qué provincia está cada uno?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#pueblos"
+ ],
+ "preguntas": [
+  {
+   "q": "¿En qué provincia está Avilés?",
+   "prov": "Asturias",
+   "punto": [
+    -5.92,
+    43.558
+   ],
+   "respuesta": "Asturias",
+   "detalle": "76.111 habitantes",
+   "voz_q": "¿En qué provincia está Avilés?",
+   "voz_a": "¡Asturias!"
+  },
+  {
+   "q": "¿En qué provincia está Roquetas de Mar?",
+   "prov": "Almería",
+   "punto": [
+    -2.616,
+    36.779
+   ],
+   "respuesta": "Almería",
+   "detalle": "Andalucía · 113.793 habitantes",
+   "voz_q": "¿Y Roquetas de Mar?",
+   "voz_a": "¡Almería!"
+  },
+  {
+   "q": "¿En qué provincia está Santa Pola?",
+   "prov": "Alacant/Alicante",
+   "punto": [
+    -0.579,
+    38.202
+   ],
+   "respuesta": "Alicante",
+   "detalle": "Comunidad Valenciana · 41.021 habitantes",
+   "voz_q": "¿Y Santa Pola?",
+   "voz_a": "¡Alicante!"
+  },
+  {
+   "q": "¿En qué provincia está Don Benito?",
+   "prov": "Badajoz",
+   "punto": [
+    -5.899,
+    38.906
+   ],
+   "respuesta": "Badajoz",
+   "detalle": "Extremadura · 38.441 habitantes",
+   "voz_q": "¿Y Don Benito?",
+   "voz_a": "¡Badajoz!"
+  },
+  {
+   "q": "¿En qué provincia está Cangas?",
+   "prov": "Pontevedra",
+   "punto": [
+    -8.809,
+    42.278
+   ],
+   "respuesta": "Pontevedra",
+   "detalle": "Galicia · 26.754 habitantes",
+   "voz_q": "¿Y Cangas?",
+   "voz_a": "¡Pontevedra!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2027-01-02): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "Comenta tu nota y síguenos.",
+ "auto": {
+  "formato": "pueblo",
+  "claves": [
+   [
+    "pueblo",
+    "33004"
+   ],
+   [
+    "pueblo",
+    "04079"
+   ],
+   [
+    "pueblo",
+    "03121"
+   ],
+   [
+    "pueblo",
+    "06044"
+   ],
+   [
+    "pueblo",
+    "36008"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2027-01-02"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "MUNICIPIOS",
+ "titulo": "El segundo municipio más poblado de cada provincia · parte 5",
+ "gancho": [
+  "EL *NÚMERO 2*",
+  "DE CADA",
+  "PROVINCIA"
+ ],
+ "intro": "¿Quién va segundo en habitantes?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#municipios"
+ ],
+ "preguntas": [
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Cáceres?",
+   "prov": "Cáceres",
+   "punto": [
+    -6.141,
+    40.015
+   ],
+   "respuesta": "Plasencia",
+   "detalle": "40.413 habitantes",
+   "voz_q": "¿El segundo municipio más poblado de Cáceres?",
+   "voz_a": "¡Plasencia!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Valencia?",
+   "prov": "València/Valencia",
+   "punto": [
+    -0.522,
+    39.418
+   ],
+   "respuesta": "Torrent",
+   "detalle": "93.212 habitantes",
+   "voz_q": "¿Y en Valencia?",
+   "voz_a": "¡Torrent!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Sevilla?",
+   "prov": "Sevilla",
+   "punto": [
+    -5.962,
+    37.257
+   ],
+   "respuesta": "Dos Hermanas",
+   "detalle": "145.169 habitantes",
+   "voz_q": "¿Y en Sevilla?",
+   "voz_a": "¡Dos Hermanas!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Ávila?",
+   "prov": "Ávila",
+   "punto": [
+    -4.721,
+    41.045
+   ],
+   "respuesta": "Arévalo",
+   "detalle": "7.942 habitantes",
+   "voz_q": "¿Y en Ávila?",
+   "voz_a": "¡Arévalo!"
+  },
+  {
+   "q": "¿Cuál es el 2.º municipio más poblado de Zaragoza?",
+   "prov": "Zaragoza",
+   "punto": [
+    -1.624,
+    41.376
+   ],
+   "respuesta": "Calatayud",
+   "detalle": "20.361 habitantes",
+   "voz_q": "¿Y en Zaragoza?",
+   "voz_a": "¡Calatayud!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2027-01-02): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "Di tu nota en comentarios.",
+ "auto": {
+  "formato": "segunda",
+  "claves": [
+   [
+    "segunda",
+    "10"
+   ],
+   [
+    "segunda",
+    "46"
+   ],
+   [
+    "segunda",
+    "41"
+   ],
+   [
+    "segunda",
+    "05"
+   ],
+   [
+    "segunda",
+    "50"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2027-01-02"
+ }
+}

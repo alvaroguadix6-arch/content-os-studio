@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "CIUDADES",
+ "titulo": "Duelo de ciudades: ¿cuál tiene más habitantes? · parte 3",
+ "gancho": [
+  "POR LOS",
+  "*PELOS*"
+ ],
+ "intro": "¿Cuál tiene más habitantes?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#ciudades"
+ ],
+ "preguntas": [
+  {
+   "q": "¿Cuál tiene más habitantes: Rincón de la Victoria o Elda?",
+   "prov": "Alacant/Alicante",
+   "punto": [
+    -0.821,
+    38.476
+   ],
+   "respuesta": "Elda",
+   "detalle": "56.905 frente a 52.410",
+   "voz_q": "¿Rincón de la Victoria o Elda?",
+   "voz_a": "¡Elda!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Rubí o Paterna?",
+   "prov": "Barcelona",
+   "punto": [
+    2.014,
+    41.501
+   ],
+   "respuesta": "Rubí",
+   "detalle": "83.754 frente a 77.165",
+   "voz_q": "¿Rubí o Paterna?",
+   "voz_a": "¡Rubí!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Sabadell o Pamplona?",
+   "prov": "Barcelona",
+   "punto": [
+    2.104,
+    41.553
+   ],
+   "respuesta": "Sabadell",
+   "detalle": "228.476 frente a 211.402",
+   "voz_q": "¿Sabadell o Pamplona?",
+   "voz_a": "¡Sabadell!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Gandia o Palencia?",
+   "prov": "València/Valencia",
+   "punto": [
+    -0.216,
+    38.983
+   ],
+   "respuesta": "Gandia",
+   "detalle": "84.746 frente a 78.414",
+   "voz_q": "¿Gandia o Palencia?",
+   "voz_a": "¡Gandia!"
+  },
+  {
+   "q": "¿Cuál tiene más habitantes: Tres Cantos o Zamora?",
+   "prov": "Zamora",
+   "punto": [
+    -5.804,
+    41.517
+   ],
+   "respuesta": "Zamora",
+   "detalle": "60.256 frente a 56.075",
+   "voz_q": "¿Tres Cantos o Zamora?",
+   "voz_a": "¡Zamora!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2027-01-02): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "Comenta tu nota y síguenos.",
+ "auto": {
+  "formato": "duelo",
+  "claves": [
+   [
+    "duelo",
+    "03066-29082"
+   ],
+   [
+    "duelo",
+    "08184-46190"
+   ],
+   [
+    "duelo",
+    "08187-31201"
+   ],
+   [
+    "duelo",
+    "34120-46131"
+   ],
+   [
+    "duelo",
+    "28903-49275"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2027-01-02"
+ }
+}

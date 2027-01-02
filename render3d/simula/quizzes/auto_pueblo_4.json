@@ -1,0 +1,110 @@
+{
+ "etiqueta": "QUIZ DE ESPAÑA",
+ "tema": "PUEBLOS",
+ "titulo": "¿En qué provincia está cada municipio? · parte 4",
+ "gancho": [
+  "¿DÓNDE",
+  "ESTÁ *ESTO*?"
+ ],
+ "intro": "¿En qué provincia está cada uno?",
+ "hashtags": [
+  "#quiz",
+  "#españa",
+  "#geografia",
+  "#pueblos"
+ ],
+ "preguntas": [
+  {
+   "q": "¿En qué provincia está Getxo?",
+   "prov": "Bizkaia/Vizcaya",
+   "punto": [
+    -3.008,
+    43.356
+   ],
+   "respuesta": "Vizcaya",
+   "detalle": "País Vasco · 75.513 habitantes",
+   "voz_q": "¿En qué provincia está Getxo?",
+   "voz_a": "¡Vizcaya!"
+  },
+  {
+   "q": "¿En qué provincia está Ferrol?",
+   "prov": "A Coruña",
+   "punto": [
+    -8.27,
+    43.51
+   ],
+   "respuesta": "A Coruña",
+   "detalle": "Galicia · 65.380 habitantes",
+   "voz_q": "¿Y Ferrol?",
+   "voz_a": "¡A Coruña!"
+  },
+  {
+   "q": "¿En qué provincia está Torrelavega?",
+   "prov": "Cantabria",
+   "punto": [
+    -4.041,
+    43.335
+   ],
+   "respuesta": "Cantabria",
+   "detalle": "51.883 habitantes",
+   "voz_q": "¿Y Torrelavega?",
+   "voz_a": "¡Cantabria!"
+  },
+  {
+   "q": "¿En qué provincia está Linares?",
+   "prov": "Jaén",
+   "punto": [
+    -3.638,
+    38.097
+   ],
+   "respuesta": "Jaén",
+   "detalle": "Andalucía · 56.447 habitantes",
+   "voz_q": "¿Y Linares?",
+   "voz_a": "¡Jaén!"
+  },
+  {
+   "q": "¿En qué provincia está Alovera?",
+   "prov": "Guadalajara",
+   "punto": [
+    -3.247,
+    40.591
+   ],
+   "respuesta": "Guadalajara",
+   "detalle": "Castilla-La Mancha · 15.538 habitantes",
+   "voz_q": "¿Y Alovera?",
+   "voz_a": "¡Guadalajara!"
+  }
+ ],
+ "fuentes": [
+  "INE, Cifras de población resultantes de la Revisión del Padrón municipal a 1 de enero de 2026 (consultado el 2027-01-02): https://www.ine.es/pob_xls/pobmun.zip",
+  "Situación de cada municipio: término municipal del IGN (es-atlas, códigos INE): https://github.com/martgnz/es-atlas"
+ ],
+ "outro": "¿Cuántas has acertado? Comenta y síguenos.",
+ "auto": {
+  "formato": "pueblo",
+  "claves": [
+   [
+    "pueblo",
+    "48044"
+   ],
+   [
+    "pueblo",
+    "15036"
+   ],
+   [
+    "pueblo",
+    "39087"
+   ],
+   [
+    "pueblo",
+    "23055"
+   ],
+   [
+    "pueblo",
+    "19024"
+   ]
+  ],
+  "datos": "INE 2026 (d008db9ebbef405c)",
+  "generado": "2027-01-02"
+ }
+}
